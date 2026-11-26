@@ -1,0 +1,63 @@
+# Pemantau laman (26 Nov 2026): semak setiap jam semua laman NaikGred + pelanggan Hasfi Web Design.
+# Jika ada laman gagal (bukan 200, atau tanda wajib hilang), buka/kemas kini issue "Laman jatuh" -> GitHub e-mel pemilik.
+# Bila semua pulih, issue ditutup sendiri.
+name: Pantau laman
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+permissions:
+  issues: write
+jobs:
+  pantau:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Semak laman
+        id: semak
+        run: |
+          set +e
+          # URL | teks wajib dalam halaman
+          cat > laman.txt <<'EOF'
+          https://naikgred.com/|NaikGred
+          https://naikgred.com/anak/|NaikGred
+          https://jejaktpsains.naikgred.com/landing.html|Jejak TP
+          https://jejaktpmath.naikgred.com/landing.html|Jejak TP
+          https://jejaktpsejarah.naikgred.com/landing.html|Jejak TP
+          https://jejaktpenglish.naikgred.com/landing.html|Jejak TP
+          https://jejaktpkimia.naikgred.com/landing.html|Jejak TP
+          https://jejaktpfizik.naikgred.com/landing.html|Jejak TP
+          https://jejaktpbiologi.naikgred.com/landing.html|Jejak TP
+          https://jejaktpsains.naikgred.com/|Jejak TP
+          https://minyakmasakterpakaipenang.com/|wa.me
+          https://minyakmasakterpakaiperak.com/|wa.me
+          https://ladangismail.com/|wa.me
+          https://sirehjunjungbanquethall.com/|wa.me
+          https://nizzmanwzs.com/|wa.me
+          EOF
+          : > gagal.txt
+          while IFS='|' read -r url teks; do
+            url=$(echo "$url" | xargs); [ -z "$url" ] && continue
+            ok=0
+            for cuba in 1 2 3; do
+              kod=$(curl -s -L -o halaman.html -w '%{http_code}' --max-time 30 "$url")
+              if [ "$kod" = "200" ] && grep -q "$teks" halaman.html; then ok=1; break; fi
+              sleep 20
+            done
+            [ $ok = 1 ] || echo "- $url (kod $kod)" >> gagal.txt
+          done < laman.txt
+          cat gagal.txt
+          if [ -s gagal.txt ]; then echo "ada=1" >> "$GITHUB_OUTPUT"; else echo "ada=0" >> "$GITHUB_OUTPUT"; fi
+      - name: Buka atau tutup issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          no=$(gh issue list --state open --label laman-jatuh --json number --jq '.[0].number')
+          if [ "${{ steps.semak.outputs.ada }}" = "1" ]; then
+            badan="Laman gagal disemak pada $(TZ=Asia/Kuala_Lumpur date '+%d %b %Y %H:%M'):"$'\n\n'"$(cat gagal.txt)"
+            gh label create laman-jatuh --color B60205 2>/dev/null || true
+            if [ -z "$no" ]; then gh issue create --title "Laman jatuh" --label laman-jatuh --body "$badan"
+            else gh issue comment "$no" --body "$badan"; fi
+          elif [ -n "$no" ]; then
+            gh issue close "$no" --comment "Semua laman pulih $(TZ=Asia/Kuala_Lumpur date '+%d %b %Y %H:%M')."
+          fi
