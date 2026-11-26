@@ -227,6 +227,8 @@ footer code{font-family:var(--f-data);color:var(--ink);user-select:all}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.js-sedia .muncul{opacity:1;transform:none}}
 </style>
+<!-- schema NaikGred -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://naikgred.com/#org", "name": "NaikGred", "url": "https://naikgred.com/", "logo": "https://naikgred.com/aset/apple-touch-icon.png", "sameAs": ["https://www.facebook.com/NaikGred", "https://www.instagram.com/naikgred/"], "description": "NaikGred membina alat pembelajaran mengikut DSKP untuk guru dan ibu bapa di Malaysia. Sains, Matematik, Sejarah dan Bahasa Inggeris KSSM, Tingkatan 1 hingga 5."}, {"@type": "WebSite", "@id": "https://naikgred.com/#web", "url": "https://naikgred.com/", "name": "NaikGred", "inLanguage": "ms", "publisher": {"@id": "https://naikgred.com/#org"}}]}</script>
 </head>
 <body>
 
@@ -333,7 +335,7 @@ footer code{font-family:var(--f-data);color:var(--ink);user-select:all}
         <p id="c-1"></p>
         <p id="c-2"></p>
         <p id="c-3"></p>
-        <div class="tandatangan"><img src="aset/muka-sains.jpg" alt="" width="52" height="52" loading="lazy"><div><b id="c-nama"></b><small id="c-peranan"></small></div></div>
+        <div class="tandatangan"><img src="aset/muka-sains.webp" alt="" width="52" height="52" loading="lazy"><div><b id="c-nama"></b><small id="c-peranan"></small></div></div>
       </div>
     </div>
   </section>
@@ -586,7 +588,7 @@ const senaraiCiri = xs => xs.map(([ik, t, d]) => `<li><span class="ik"><svg view
 const PANAH = `<svg class="anak-panah" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>`;
 
 const VIDEO = ["sains","math","sejarah","english","kimia","fizik","biologi","anak"];
-const MUKA = {sains:"aset/muka-sains.jpg", math:"aset/muka-math.jpg", sejarah:"aset/muka-sejarah.jpg", english:"aset/muka-english.jpg", kimia:"aset/muka-kimia.jpg", fizik:"aset/muka-fizik.jpg", biologi:"aset/muka-biologi.jpg", anak:"aset/muka-anak.jpg", planner:"aset/muka-planner.jpg"};
+const MUKA = {sains:"aset/muka-sains.webp", math:"aset/muka-math.webp", sejarah:"aset/muka-sejarah.webp", english:"aset/muka-english.webp", kimia:"aset/muka-kimia.webp", fizik:"aset/muka-fizik.webp", biologi:"aset/muka-biologi.webp", anak:"aset/muka-anak.webp", planner:"aset/muka-planner.webp"};
 const mukaKad = k => MUKA[k] ? `<img class="muka" src="${MUKA[k]}" alt="" width="56" height="56" loading="lazy" decoding="async">` : `<span class="muka ikon" aria-hidden="true">Aa</span>`;
 function mediaKad(k, L) {
   const lk = L.langkah[k === "anak" ? "anak" : "subjek"];
@@ -743,7 +745,7 @@ function ping(jenis, nota) {
 function jejak(n) { try { if (sessionStorage.getItem("ng3-" + n)) return; sessionStorage.setItem("ng3-" + n, "1"); } catch (e) {} ping("utama-klik", "web3d-" + n); }
 try { if (!sessionStorage.getItem("ng-lawat")) { sessionStorage.setItem("ng-lawat", "1"); ping("utama-lawat", DARI === "web" ? "" : DARI); } } catch (e) {}
 document.addEventListener("click", e => { const a = e.target.closest && e.target.closest("[data-jejak]"); if (a) jejak(a.dataset.jejak); });
-if (DI_LAMAN && !BOT) { const s = document.createElement("script"); s.src = "https://naikgred.com/aset/piksel.js"; s.defer = true; document.head.appendChild(s); }
+if (DI_LAMAN && !BOT) { const s = document.createElement("script"); s.src = "https://naikgred.com/aset/piksel.js"; s.defer = true; document.head.appendChild(s);  const s2 = document.createElement("script"); s2.src = "https://naikgred.com/aset/analitik.js"; s2.defer = true; document.head.appendChild(s2); }
 
 function angkaHidup() {
   if (!DI_LAMAN) return;
