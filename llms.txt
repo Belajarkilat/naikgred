@@ -1,0 +1,19 @@
+# NaikGred
+
+> NaikGred membina alat pembelajaran mengikut DSKP untuk guru dan ibu bapa di Malaysia. Murid menjawab soalan di telefon; Tahap Penguasaan (TP) dan ulasan PBD setiap murid dicadangkan secara automatik dan disahkan oleh guru. Sains, Matematik, Sejarah, English, Kimia, Fizik dan Biologi KSSM, Tingkatan 1 hingga 5.
+
+- Percuma: Bab 1 dan Bab 2 semua subjek
+- Guru: RM23 setahun setiap subjek sehingga 31 Disember 2026; RM59 mulai 2027
+- Ibu bapa (Anak NaikGred): RM32 setahun
+- Hubungi: WhatsApp 010-664 0353, belajarkilatofficial@gmail.com
+
+## Halaman
+- [Laman utama](https://naikgred.com/)
+- [Anak NaikGred untuk ibu bapa](https://naikgred.com/anak/)
+- [Jejak TP Sains](https://jejaktpsains.naikgred.com/landing.html) dan [contoh soalan setiap bab](https://jejaktpsains.naikgred.com/bab/)
+- [Jejak TP Matematik](https://jejaktpmath.naikgred.com/landing.html) dan [contoh soalan setiap bab](https://jejaktpmath.naikgred.com/bab/)
+- [Jejak TP Sejarah](https://jejaktpsejarah.naikgred.com/landing.html) dan [contoh soalan setiap bab](https://jejaktpsejarah.naikgred.com/bab/)
+- [Jejak TP English](https://jejaktpenglish.naikgred.com/landing.html) dan [contoh soalan setiap bab](https://jejaktpenglish.naikgred.com/bab/)
+- [Jejak TP Kimia](https://jejaktpkimia.naikgred.com/landing.html)
+- [Jejak TP Fizik](https://jejaktpfizik.naikgred.com/landing.html)
+- [Jejak TP Biologi](https://jejaktpbiologi.naikgred.com/landing.html)
