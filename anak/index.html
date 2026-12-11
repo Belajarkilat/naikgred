@@ -87,6 +87,10 @@ h1 mark{background:linear-gradient(transparent 60%,rgba(232,163,61,.45) 60%);col
 :root[data-theme="dark"] .btn.utama{color:#1A0A12}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn.utama{color:#1A0A12}}
 .btn.kedua{background:var(--surface);color:var(--ink);border:2px solid var(--teal-line)}
+.pilih-sub{margin-top:16px}.pilih-sub p{margin:0 0 8px;font-size:15px;font-weight:600;color:var(--ink)}
+.pilih-sub nav{display:flex;flex-wrap:wrap;gap:8px}
+.pilih-sub a{display:inline-flex;align-items:center;min-height:44px;padding:0 15px;border-radius:999px;background:var(--surface);color:var(--ink);border:2px solid var(--teal-line);font-weight:700;font-size:15px;text-decoration:none}
+.pilih-sub a:hover{border-color:var(--teal-deep)}
 .harga-kecil{margin-top:16px;font-size:15px;color:var(--ink2)}
 .harga-kecil b{color:var(--ink)}
 
@@ -204,6 +208,18 @@ footer .ng-logo.gelap{display:none}
       <a class="btn utama daftar-app" href="https://jejaktpsains.naikgred.com/?keluarga=1">Daftar percuma</a>
       <a class="btn kedua" href="#harga">RM32 setahun untuk 5 anak</a>
     </div>
+    <div class="pilih-sub">
+      <p>Satu akaun untuk 7 subjek. Mula dengan subjek anak anda:</p>
+      <nav aria-label="Pilih subjek untuk mula">
+        <a class="daftar-app" href="https://jejaktpsains.naikgred.com/?keluarga=1">Sains</a>
+        <a class="daftar-app" href="https://jejaktpmath.naikgred.com/?keluarga=1">Matematik</a>
+        <a class="daftar-app" href="https://jejaktpsejarah.naikgred.com/?keluarga=1">Sejarah</a>
+        <a class="daftar-app" href="https://jejaktpenglish.naikgred.com/?keluarga=1">English</a>
+        <a class="daftar-app" href="https://jejaktpkimia.naikgred.com/?keluarga=1">Kimia</a>
+        <a class="daftar-app" href="https://jejaktpfizik.naikgred.com/?keluarga=1">Fizik</a>
+        <a class="daftar-app" href="https://jejaktpbiologi.naikgred.com/?keluarga=1">Biologi</a>
+      </nav>
+    </div>
     <div><a class="dlp-pil" href="#dlp"><b>DLP</b>Sains Tingkatan 1 hingga 3 kini dalam Bahasa Inggeris <span>Lihat →</span></a></div>
     <div class="bukti" id="bukti" hidden></div>
     <p class="harga-kecil">Cuba percuma untuk seorang anak (Bab 1). Bayaran balik penuh dalam 7 hari.</p>
@@ -273,7 +289,7 @@ footer .ng-logo.gelap{display:none}
     <h2>Cara bermula</h2>
     <p class="intro">Satu akaun dan satu langganan untuk Sains, Matematik, Sejarah, English, Kimia, Fizik dan Biologi. Daftar sekali sahaja, di subjek mana pun.</p>
     <div class="langkah">
-      <div><h3>Daftar dan tambah anak</h3><p>Daftar percuma dan tambah seorang anak (langgan untuk sehingga 5 anak). Anak yang ditambah sekali terus ada dalam kelima-lima subjek, dengan PIN yang sama.</p></div>
+      <div><h3>Daftar dan tambah anak</h3><p>Daftar percuma dan tambah seorang anak (langgan untuk sehingga 5 anak). Anak yang ditambah sekali terus ada dalam ketujuh-tujuh subjek, dengan PIN yang sama.</p></div>
       <div><h3>Anak bermain</h3><p>Anak membuka pautan di telefon, memilih namanya dan bermain bab demi bab.</p></div>
       <div><h3>Anda melihat bab yang lemah</h3><p>Setiap kad anak menunjukkan status bermain, markah setiap bab dan satu cadangan untuk minggu ini.</p></div>
     </div>
@@ -339,7 +355,7 @@ footer .ng-logo.gelap{display:none}
 <section class="sec lembut soalan">
   <div class="wrap">
     <h2>Soalan lazim</h2>
-    <details><summary>Berapa harganya?</summary><p>Akaun percuma untuk seorang anak, Bab 1 setiap subjek. Langganan keluarga RM32 setahun, untuk sehingga 5 anak dan kelima-lima subjek. Ini harga <i>Early Bird</i> sehingga 31 Disember 2026. Keluarga yang melanggan sebelum 31 Disember 2026 kekal membayar RM32 setiap tahun, selagi langganan disambung dalam masa 30 hari selepas tamat. Mulai 1 Januari 2027, harga biasa ialah RM59 setahun.</p></details>
+    <details><summary>Berapa harganya?</summary><p>Akaun percuma untuk seorang anak, Bab 1 setiap subjek. Langganan keluarga RM32 setahun, untuk sehingga 5 anak dan ketujuh-tujuh subjek. Ini harga <i>Early Bird</i> sehingga 31 Disember 2026. Keluarga yang melanggan sebelum 31 Disember 2026 kekal membayar RM32 setiap tahun, selagi langganan disambung dalam masa 30 hari selepas tamat. Mulai 1 Januari 2027, harga biasa ialah RM59 setahun.</p></details>
     <details><summary>Berapa peranti boleh digunakan?</summary><p>Tiada had. Anak masuk dengan kod dan PIN di mana-mana telefon, tablet atau komputer, dan kemajuannya tetap disimpan pada nama yang sama. Ibu dan bapa boleh log masuk dengan e-mel yang sama untuk melihat kemajuan anak.</p></details>
     <details><summary>Adakah versi Bahasa Inggeris untuk murid DLP?</summary><p>Ya, bagi Sains Tingkatan 1 hingga 3 (32 bab). Anak menekan butang EN di bahagian atas skrin, atau anda menyalin pautan versi English (DLP) daripada kad anak dalam paparan ibu bapa. Rekod markah kekal sama dalam kedua-dua bahasa, dan tiada bayaran tambahan. Matematik, Sejarah dan Sains Tingkatan 4 dan 5 masih dalam Bahasa Melayu.</p></details>
     <details><summary>Bagaimana membuka Matematik, Sejarah, English, Kimia, Fizik dan Biologi?</summary><p>Bayar sekali di Anak NaikGred Sains. Kemudian tekan butang subjek dalam paparan ibu bapa dan log masuk dengan e-mel yang sama (atau Google). Akaun, anak dan langganan keluarga sudah tersedia di sana; anda tidak perlu mendaftar atau menambah anak semula.</p></details>
