@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anak NaikGred · Papan keluarga</title>
+<meta name="description" content="Satu skrin untuk lihat kemajuan anak dalam 7 subjek KSSM: Sains, Matematik, Sejarah, English, Kimia, Fizik dan Biologi.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://naikgred.com/anak/papan/">
+<meta name="theme-color" content="#C2185B">
+<link rel="icon" href="../../aset/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Lexend:wght@400;600;700&display=swap">
+<style>
+:root{
+  --paper:#FFF8FB; --surface:#FFFFFF; --mint:#FCE4EE;
+  --ink:#33121F; --ink2:#7A4A5C; --line:#F4C9DA;
+  --teal:#C2185B; --teal-deep:#7D0F3A;
+  --shadow:0 18px 40px -22px rgba(125,15,58,.35);
+  --hijau:#0E8C7F; --hijau2:#6B9E3A; --kuning:#B8860B; --merah:#C8102E;
+}
+@media (prefers-color-scheme:dark){
+  :root{ --paper:#1A0A12; --surface:#2A121E; --mint:#3A1828; --ink:#FBEAF1; --ink2:#D9A8BD; --line:#4A2234;
+         --teal:#D81B60; --teal-deep:#F48FB1; --shadow:0 18px 40px -22px rgba(0,0,0,.6);
+         --hijau:#3CC4B4; --hijau2:#9CCB6B; --kuning:#E6B84A; --merah:#FF6B7F; }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.5 Lexend,system-ui,sans-serif}
+a{color:var(--teal-deep)}
+.bungkus{max-width:760px;margin:0 auto;padding:16px 16px 60px}
+header.atas{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 0 14px}
+header.atas a.logo{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font:800 21px/1 "Baloo 2",sans-serif}
+header.atas a.logo img{height:30px;width:auto}
+.anak-lbl{font:800 13px Lexend,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:var(--teal);border-radius:999px;padding:3px 10px}
+.belum-sub{margin:12px 0 0}
+.belum-sub p{margin:0 0 6px;font-size:13.5px;color:var(--ink2);font-weight:600}
+.belum-sub nav{display:flex;flex-wrap:wrap;gap:6px}
+.belum-sub a{display:inline-flex;align-items:center;gap:5px;min-height:40px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);text-decoration:none;font-weight:600;font-size:14px}
+.belum-sub a[aria-busy=true]{opacity:.55}
+h1,h2,h3{font-family:"Baloo 2",sans-serif;line-height:1.15;margin:0}
+h1{font-size:28px}h2{font-size:22px}h3{font-size:19px}
+.kad{background:var(--surface);border:1.5px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow);margin:0 0 16px}
+.nota{color:var(--ink2);font-size:14.5px;margin:6px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:999px;border:2px solid var(--teal);
+  background:var(--teal);color:#fff;font:700 16px Lexend,sans-serif;cursor:pointer;text-decoration:none}
+.btn.kedua{background:transparent;color:var(--teal-deep);border-color:var(--line)}
+.btn.penuh{width:100%}
+.btn[disabled]{opacity:.6;cursor:wait}
+.btn:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--teal-deep);outline-offset:2px}
+.pautan{background:none;border:0;padding:6px 0;color:var(--teal-deep);font:600 14.5px Lexend,sans-serif;text-decoration:underline;cursor:pointer}
+label{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
+input[type=email],input[type=password],input[type=text]{width:100%;min-height:48px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);
+  background:var(--paper);color:var(--ink);font:400 16px Lexend,sans-serif}
+.ralat{background:#FDECEE;color:#8A0B1E;border-radius:12px;padding:10px 12px;margin:12px 0 0;font-size:14.5px}
+.berjaya{background:#E6F6F3;color:#0A5C53;border-radius:12px;padding:10px 12px;margin:12px 0 0;font-size:14.5px}
+@media (prefers-color-scheme:dark){.ralat{background:#4A1520;color:#FFC9D1}.berjaya{background:#123A35;color:#BFEDE6}}
+.atau{display:flex;align-items:center;gap:10px;color:var(--ink2);font-size:13.5px;margin:16px 0}
+.atau::before,.atau::after{content:"";flex:1;height:1px;background:var(--line)}
+.google{background:var(--surface);color:var(--ink);border-color:var(--line)}
+.google svg{width:20px;height:20px}
+.memuat{text-align:center;padding:60px 0;color:var(--ink2)}
+/* Kepala keluarga */
+.kep{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.kep .eb{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--teal)}
+.lencana{display:inline-block;margin-top:8px;padding:4px 12px;border-radius:999px;font-size:13.5px;font-weight:700;background:var(--mint);color:var(--teal-deep)}
+/* Grid subjek */
+.subjek{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-top:12px}
+.subjek a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:74px;padding:8px 6px;border-radius:14px;
+  background:var(--paper);border:1.5px solid var(--line);color:var(--ink);text-decoration:none;font-weight:700;font-size:14.5px;text-align:center}
+.subjek a .i{font-size:22px;line-height:1}
+.subjek a[aria-busy=true]{opacity:.55}
+/* Kad anak */
+.anak-kep{display:flex;align-items:center;gap:12px}
+.av{flex:none;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font:800 20px "Baloo 2",sans-serif}
+.st{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--ink2);margin:2px 0 0}
+.st i{width:10px;height:10px;border-radius:50%;flex:none}
+.tindak{background:var(--mint);border-radius:12px;padding:10px 12px;margin:14px 0 4px;font-size:15px}
+.baris{display:flex;align-items:center;gap:10px;padding:11px 4px;border-top:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.baris:first-of-type{border-top:0}
+.baris .i{flex:none;width:30px;font-size:21px;text-align:center}
+.baris .t{flex:1;min-width:0}
+.baris .t b{display:block;font-size:15.5px}
+.baris .t small{display:block;font-size:13.5px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.baris .m{flex:none;text-align:right;font-weight:800;font-size:16px;min-width:64px}
+.baris .m small{display:block;font-size:12px;font-weight:700}
+.baris .m.belum{color:var(--ink2);font-weight:600;font-size:13.5px}
+.baris .ke{flex:none;color:var(--ink2)}
+.senarai-sub{margin-top:8px}
+details.lagi{margin-top:10px}
+details.lagi>summary{cursor:pointer;color:var(--ink2);font-size:14.5px;padding:6px 0}
+.pin{font-size:14px;color:var(--ink2);margin:8px 0}
+.pin code{font:700 15px ui-monospace,monospace;color:var(--ink)}
+.dua{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.dua>*{flex:1 1 200px}
+.pilihan-masuk{display:flex;flex-direction:column;align-items:center;gap:2px;margin-top:14px;text-align:center}
+.kaki{text-align:center;color:var(--ink2);font-size:13.5px;margin-top:24px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="bungkus">
+  <header class="atas">
+    <a class="logo" href="../" aria-label="Anak NaikGred, halaman utama"><picture><source srcset="../naikgred-logo-gelap.svg" media="(prefers-color-scheme: dark)"><img src="../naikgred-logo.svg" alt="NaikGred" height="30"></picture><span class="anak-lbl">Anak</span></a>
+    <button type="button" class="pautan" id="keluar" hidden>Log keluar</button>
+  </header>
+  <main id="utama" aria-live="polite"><p class="memuat">Memuatkan…</p></main>
+  <p class="kaki">Perlu bantuan? <a href="https://wa.me/60106640353">WhatsApp kami</a> · <a href="../privasi.html">Privasi</a> · <a href="../terma.html">Terma</a></p>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js"></script>
+<script>
+/* Papan Anak NaikGred (12 Dis 2026). Satu log masuk, satu skrin untuk 7 subjek.
+   Log masuk di projek Sains (cqokow). Data 7 subjek dari fungsi tepi kel-masuk (mod papan/daftar/tambah).
+   Tekan subjek -> kel-masuk mod ibu -> app subjek #kel_th (log masuk automatik). */
+(function(){
+"use strict";
+var AWAN={url:"https://cqokowzzgseuvhcgpktj.supabase.co",
+  kunci:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNxb2tvd3p6Z3NldXZoY2dwa3RqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODY5NzE5MDgsImV4cCI6MjEwMjU0NzkwOH0.AjFtow8RscN0KpIrWNrHCQu-cztcjd_ojTKZyY5GTg8"};
+var FN=AWAN.url+"/functions/v1/kel-masuk";
+var SUB=[
+  {a:"lo",n:"Sains",i:"🔬",u:"https://jejaktpsains.naikgred.com"},
+  {a:"jm",n:"Matematik",i:"➗",u:"https://jejaktpmath.naikgred.com"},
+  {a:"js",n:"Sejarah",i:"📜",u:"https://jejaktpsejarah.naikgred.com"},
+  {a:"je",n:"English",i:"🔤",u:"https://jejaktpenglish.naikgred.com"},
+  {a:"jk",n:"Kimia",i:"⚗️",u:"https://jejaktpkimia.naikgred.com"},
+  {a:"jf",n:"Fizik",i:"🧲",u:"https://jejaktpfizik.naikgred.com"},
+  {a:"jb",n:"Biologi",i:"🧬",u:"https://jejaktpbiologi.naikgred.com"}];
+var SB=supabase.createClient(AWAN.url,AWAN.kunci,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:"pkce",storageKey:"ng-papan"}});
+var SESI=null, DATA=null, BAB={}, UTAMA=document.getElementById("utama"), KELUAR=document.getElementById("keluar");
+var DARI=(function(){ try{ var d=new URL(location.href).searchParams.get("dari"); if(d){ localStorage.setItem("ng-dari",d.slice(0,60)); return d; } return localStorage.getItem("ng-dari")||""; }catch(e){ return ""; } })();
+var ASAL=location.origin+location.pathname;
+
+fetch("bab.json",{cache:"force-cache"}).then(function(r){ return r.json(); }).then(function(j){ BAB=j||{}; if(DATA) papar(); }).catch(function(){});
+
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function el(t,c,h){ var e=document.createElement(t); if(c) e.className=c; if(h!=null) e.innerHTML=h; return e; }
+function kosong(){ UTAMA.innerHTML=""; }
+function ralatTeks(e){
+  var m=String(e&&(e.message||e.msg||e.error_description||e)||"");
+  if(/Invalid login/i.test(m)) return "E-mel atau kata laluan salah. Jika anda daftar dengan Google, tekan butang Google. Jika lupa kata laluan, tekan “Hantar pautan log masuk ke e-mel”.";
+  if(/already registered|already been registered/i.test(m)) return "E-mel ini sudah berdaftar. Tekan “Log masuk” dan masukkan kata laluan anda.";
+  if(/Password should be/i.test(m)) return "Kata laluan perlu sekurang-kurangnya 6 aksara.";
+  if(/rate limit|security purposes/i.test(m)) return "Terlalu banyak cubaan. Tunggu seminit dan cuba lagi.";
+  if(/fetch|network/i.test(m)) return "Tiada sambungan internet. Semak sambungan dan cuba lagi.";
+  return m||"Ralat tidak dijangka. Cuba lagi.";
+}
+function panggil(isi){
+  return fetch(FN,{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+SESI.access_token},body:JSON.stringify(isi)})
+    .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ if(!r.ok){ var e=new Error(j.ralat||("Ralat "+r.status)); e.kod=j.ralat; e.had=j.had; throw e; } return j; }); });
+}
+
+/* ---------- Log masuk ---------- */
+function skrinMasuk(mod, mesej){
+  mod=mod||"daftar"; kosong(); KELUAR.hidden=true;
+  var k=el("section","kad");
+  k.appendChild(el("h1",null,mod==="daftar"?"Daftar percuma":"Log masuk"));
+  k.appendChild(el("p","nota","Satu akaun untuk 7 subjek: Sains, Matematik, Sejarah, English, Kimia, Fizik dan Biologi. Percuma untuk seorang anak (Bab 1 setiap tingkatan)."));
+  var g=el("button","btn google penuh",'<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Teruskan dengan Google');
+  g.type="button"; g.style.marginTop="16px";
+  g.onclick=function(){ g.disabled=true; SB.auth.signInWithOAuth({provider:"google",options:{redirectTo:ASAL}}).then(function(r){ if(r.error){ g.disabled=false; tunjukRalat(r.error); } }); };
+  k.appendChild(g);
+  k.appendChild(el("div","atau","atau dengan e-mel"));
+  var f=el("form"); f.noValidate=true;
+  f.innerHTML='<label for="emel">E-mel</label><input id="emel" type="email" autocomplete="email" inputmode="email" required>'+
+    '<label for="kata">Kata laluan'+(mod==="daftar"?" (sekurang-kurangnya 6 aksara)":"")+'</label><input id="kata" type="password" autocomplete="'+(mod==="daftar"?"new-password":"current-password")+'" minlength="6" required>';
+  var b=el("button","btn penuh",mod==="daftar"?"Daftar":"Log masuk"); b.type="submit"; b.style.marginTop="16px"; f.appendChild(b);
+  var kotak=el("div"); f.appendChild(kotak);
+  function tunjukRalat(e){ kotak.innerHTML=""; kotak.appendChild(el("p","ralat",esc(ralatTeks(e)))); }
+  if(mesej) kotak.appendChild(el("p","berjaya",esc(mesej)));
+  f.onsubmit=function(ev){
+    ev.preventDefault();
+    var emel=f.emel.value.trim().toLowerCase(), kata=f.kata.value;
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emel)) return tunjukRalat("Masukkan e-mel yang sah.");
+    if(kata.length<6) return tunjukRalat("Password should be at least 6");
+    b.disabled=true;
+    var kerja=mod==="daftar"?SB.auth.signUp({email:emel,password:kata,options:{emailRedirectTo:ASAL,data:{keluarga:true}}})
+                            :SB.auth.signInWithPassword({email:emel,password:kata});
+    kerja.then(function(r){
+      b.disabled=false;
+      if(r.error) return tunjukRalat(r.error);
+      if(!r.data.session) skrinMasuk("masuk","Semak e-mel anda dan tekan pautan pengesahan, kemudian log masuk.");
+    });
+  };
+  k.appendChild(f);
+  var tukar=el("button","pautan",mod==="daftar"?"Sudah ada akaun? Log masuk":"Belum ada akaun? Daftar percuma"); tukar.type="button";
+  tukar.onclick=function(){ skrinMasuk(mod==="daftar"?"masuk":"daftar"); };
+  var pautan=el("button","pautan","Hantar pautan log masuk ke e-mel (tanpa kata laluan)"); pautan.type="button";
+  pautan.onclick=function(){
+    var emel=f.emel.value.trim().toLowerCase();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emel)){ tunjukRalat("Masukkan e-mel anda dahulu, kemudian tekan pautan ini."); f.emel.focus(); return; }
+    pautan.disabled=true;
+    SB.auth.signInWithOtp({email:emel,options:{emailRedirectTo:ASAL,shouldCreateUser:true,data:{keluarga:true}}}).then(function(r){
+      pautan.disabled=false;
+      if(r.error) return tunjukRalat(r.error);
+      kotak.innerHTML=""; kotak.appendChild(el("p","berjaya","Pautan log masuk dihantar ke "+esc(emel)+". Buka e-mel dan tekan pautan itu pada telefon ini."));
+    });
+  };
+  var w=el("div","pilihan-masuk"); w.appendChild(tukar); w.appendChild(pautan); k.appendChild(w);
+  UTAMA.appendChild(k);
+}
+
+/* ---------- Daftar keluarga (kali pertama) ---------- */
+function skrinDaftar(){
+  kosong(); KELUAR.hidden=false;
+  var md=(SESI.user&&SESI.user.user_metadata)||{};
+  var k=el("section","kad");
+  k.appendChild(el("h1",null,"Satu langkah lagi"));
+  k.appendChild(el("p","nota","Akaun anda akan terus dibuka untuk 7 subjek. Anak boleh ditambah kemudian."));
+  var f=el("form"); f.noValidate=true;
+  f.innerHTML='<label for="nama">Nama anda</label><input id="nama" type="text" autocomplete="name" maxlength="60" required>'+
+    '<label for="anak">Nama anak (nama panggilan pun boleh)</label><input id="anak" type="text" autocomplete="off" maxlength="40" required>';
+  f.nama.value=md.full_name||md.name||md.nama||"";
+  var b=el("button","btn penuh","Buka 7 subjek"); b.type="submit"; b.style.marginTop="16px"; f.appendChild(b);
+  var kotak=el("div"); f.appendChild(kotak);
+  f.onsubmit=function(ev){
+    ev.preventDefault();
+    var nama=f.nama.value.trim(), anak=f.anak.value.trim();
+    if(!nama||!anak){ kotak.innerHTML='<p class="ralat">Isi nama anda dan nama anak.</p>'; return; }
+    b.disabled=true; b.textContent="Menyediakan 7 subjek…";
+    panggil({mod:"daftar",nama:nama,anak:anak}).then(function(j){ DATA=j; ping("anak-klik","papan-daftar"); papar(); })
+      .catch(function(e){ b.disabled=false; b.textContent="Buka 7 subjek"; kotak.innerHTML=""; kotak.appendChild(el("p","ralat",esc(ralatTeks(e)))); });
+  };
+  k.appendChild(f); UTAMA.appendChild(k); f.nama.value?f.anak.focus():f.nama.focus();
+}
+
+/* ---------- Kiraan ---------- */
+function ringkas(app, no){
+  var s=DATA.subjek&&DATA.subjek[app], rows=(s&&s.cubaan||[]).filter(function(c){ return String(c.no)===String(no); });
+  var bab=[], akhir=0, jum=0, ada=0;
+  rows.forEach(function(c){
+    var m=c.jumlah?Math.round(100*c.betul/c.jumlah):null;
+    bab.push({bab:c.bab,markah:m,kali:c.kali||0}); if(m!=null){ jum+=m; ada++; } if((+c.akhir||0)>akhir) akhir=+c.akhir;
+  });
+  var lemah=bab.filter(function(r){ return r.markah!=null&&r.markah<60; }).sort(function(a,b){ return a.markah-b.markah||b.kali-a.kali; });
+  return {dicuba:bab.length,purata:ada?Math.round(jum/ada):null,akhir:akhir,lemah:lemah[0]||null};
+}
+function labelBab(id){
+  var m=/^[a-z](\d)b(\d+)$/.exec(id||""); if(!m) return id;
+  var n=BAB[id]||"";
+  if(/^Unit\s|^Grammar/i.test(n)) return "T"+m[1]+" · "+n;
+  return "T"+m[1]+" Bab "+m[2]+(n?" · "+n:"");
+}
+function labelMarkah(m){ return m>=80?{t:"Cemerlang",w:"var(--hijau)"}:m>=60?{t:"Baik",w:"var(--hijau2)"}:m>=40?{t:"Sederhana",w:"var(--kuning)"}:{t:"Perlu bantuan",w:"var(--merah)"}; }
+function status(ms){
+  if(!ms) return {w:"var(--merah)",t:"Belum mula bermain"};
+  var j=(Date.now()-ms)/36e5;
+  if(j<24) return {w:"var(--hijau)",t:"Bermain dalam 24 jam lepas"};
+  var h=Math.floor(j/24);
+  if(h<7) return {w:"var(--kuning)",t:"Terakhir bermain "+h+" hari lalu"};
+  return {w:"var(--merah)",t:"Sudah "+h+" hari tidak bermain"};
+}
+var WARNA=["#C2185B","#0E8C7F","#6A1B9A","#E65100","#1565C0"];
+function warna(n){ var h=0; String(n).split("").forEach(function(c){ h=(h*31+c.charCodeAt(0))>>>0; }); return WARNA[h%WARNA.length]; }
+function tarikh(iso){ try{ return new Date(iso).toLocaleDateString("ms-MY",{day:"numeric",month:"long",year:"numeric"}); }catch(e){ return iso; } }
+function pautanAnak(a){ return "https://jejaktpsains.naikgred.com/?kel="+encodeURIComponent(DATA.kod)+"&m="+encodeURIComponent(a.no)+"&p="+encodeURIComponent(a.pin); }
+
+/* ---------- Buka subjek tanpa log masuk semula ---------- */
+function bukaSubjek(app, a){
+  var s=SUB.filter(function(x){ return x.a===app; })[0]; if(!s) return;
+  if(a){ a.setAttribute("aria-busy","true"); }
+  ping("anak-klik","papan-"+app);
+  panggil({mod:"ibu",dari:"lo",ke:app}).then(function(j){
+    location.href=s.u+"/?keluarga=1"+(j&&j.th?"#kel_th="+encodeURIComponent(j.th):"");
+  }).catch(function(){ location.href=s.u+"/?keluarga=1"; });
+}
+function pautanSub(app, isi, kelas){
+  var s=SUB.filter(function(x){ return x.a===app; })[0];
+  var a=el("a",kelas,isi); a.href=s.u+"/?keluarga=1";
+  a.addEventListener("click",function(ev){ ev.preventDefault(); bukaSubjek(app,a); });
+  return a;
+}
+
+/* ---------- Papan ---------- */
+function papar(){
+  kosong(); KELUAR.hidden=false;
+  var d=DATA, anak=d.anak||[];
+  var kp=el("section","kad");
+  var kep=el("div","kep");
+  kep.appendChild(el("div",null,'<p class="eb">Anak NaikGred</p><h1>Keluarga '+esc(d.nama||"")+'</h1>'+
+    (d.premium?'<span class="lencana">Premium aktif hingga '+esc(tarikh(d.premium))+'</span>':'<span class="lencana">Akaun percuma · seorang anak, Bab 1</span>')));
+  kp.appendChild(kep);
+  kp.appendChild(el("p","nota","Tekan subjek untuk membukanya. Tidak perlu log masuk semula."));
+  var g=el("nav","subjek"); g.setAttribute("aria-label","7 subjek");
+  SUB.forEach(function(s){ g.appendChild(pautanSub(s.a,'<span class="i" aria-hidden="true">'+s.i+'</span>'+esc(s.n))); });
+  kp.appendChild(g);
+  UTAMA.appendChild(kp);
+
+  if(!anak.length){
+    var k0=el("section","kad"); k0.appendChild(el("h2",null,"Tambah anak")); k0.appendChild(el("p","nota","Tambah anak untuk mula melihat kemajuannya dalam 7 subjek."));
+    k0.appendChild(borangTambah()); UTAMA.appendChild(k0);
+  }
+  anak.forEach(function(a,i){ UTAMA.appendChild(kadAnak(a,i)); });
+
+  var had=d.premium?5:1;
+  if(anak.length&&anak.length<had){
+    var kt=el("section","kad"); kt.appendChild(el("h2",null,"Tambah anak")); kt.appendChild(el("p","nota","Sehingga 5 anak dalam satu akaun. Anak baharu terus muncul dalam 7 subjek."));
+    kt.appendChild(borangTambah()); UTAMA.appendChild(kt);
+  }
+  if(!d.premium) UTAMA.appendChild(kadLanggan(anak.length));
+}
+function kadAnak(a,idx){
+  var c=el("section","kad");
+  var rs={}, akhir=0, dicuba=0;
+  SUB.forEach(function(s){ var r=rs[s.a]=ringkas(s.a,a.no); if(r.akhir>akhir) akhir=r.akhir; dicuba+=r.dicuba; });
+  var st=status(akhir), huruf=String(a.nama||"?").trim().charAt(0).toUpperCase();
+  c.appendChild(el("div","anak-kep",'<span class="av" style="background:'+WARNA[(idx||0)%WARNA.length]+'" aria-hidden="true">'+esc(huruf)+'</span>'+
+    '<div><h2>'+esc(a.nama)+'</h2><p class="st"><i style="background:'+st.w+'"></i>'+esc(st.t)+'</p></div>'));
+  /* Satu tindakan: bab paling lemah merentas semua subjek */
+  var lemah=null;
+  SUB.forEach(function(s){ var l=rs[s.a].lemah; if(l&&(!lemah||l.markah<lemah.l.markah)) lemah={s:s,l:l}; });
+  var tindak;
+  if(!dicuba) tindak="Hantar pautan di bawah kepada "+esc(a.nama)+" melalui WhatsApp. Satu pautan membuka semua subjek.";
+  else if(lemah) tindak="Minggu ini, minta "+esc(a.nama)+" ulang <b>"+esc(lemah.s.n)+" "+esc(labelBab(lemah.l.bab))+"</b> (kini "+lemah.l.markah+"%).";
+  else tindak="Semua bab yang dicuba sudah 60% ke atas. Minta "+esc(a.nama)+" teruskan ke bab seterusnya.";
+  c.appendChild(el("p","tindak","<b>Satu tindakan:</b> "+tindak));
+  var w=el("div","senarai-sub"), belum=[];
+  SUB.forEach(function(s){
+    var r=rs[s.a];
+    if(!r.dicuba){ belum.push(s); return; }
+    var L=r.purata!=null?labelMarkah(r.purata):null;
+    var kanan='<span class="m"'+(L?' style="color:'+L.w+'"':'')+'>'+(r.purata!=null?r.purata+"%":"–")+(L?'<small>'+L.t+'</small>':'')+'</span>';
+    var bawah=r.dicuba+" bab dicuba"+(r.lemah?" · lemah: "+labelBab(r.lemah.bab):"");
+    w.appendChild(pautanSub(s.a,'<span class="i" aria-hidden="true">'+s.i+'</span><span class="t"><b>'+esc(s.n)+'</b><small>'+esc(bawah)+'</small></span>'+kanan+'<span class="ke" aria-hidden="true">›</span>',"baris"));
+  });
+  if(dicuba) c.appendChild(w);
+  if(belum.length){
+    var bs=el("div","belum-sub");
+    bs.appendChild(el("p",null,dicuba?"Belum mula:":"Belum mula bermain. Subjek tersedia:"));
+    var nv=el("nav"); nv.setAttribute("aria-label","Subjek belum dimulakan oleh "+a.nama);
+    belum.forEach(function(s){ nv.appendChild(pautanSub(s.a,'<span aria-hidden="true">'+s.i+'</span>'+esc(s.n))); });
+    bs.appendChild(nv); c.appendChild(bs);
+  }
+  var u=pautanAnak(a);
+  var wa=el("a","btn penuh","Hantar pautan kepada "+esc(a.nama)+" (WhatsApp)");
+  wa.href="https://wa.me/?text="+encodeURIComponent("Ini pautan NaikGred "+a.nama+". Tekan untuk main, semua subjek dalam satu pautan:\n"+u);
+  wa.target="_blank"; wa.rel="noopener"; wa.style.marginTop="14px";
+  wa.onclick=function(){ ping("anak-klik","papan-wa"); };
+  c.appendChild(wa);
+  var dt=el("details","lagi"); dt.appendChild(el("summary",null,"Pilihan lain"));
+  dt.appendChild(el("p","pin","PIN "+esc(a.nama)+": <code>"+esc(a.pin)+"</code> · nombor <code>"+esc(a.no)+"</code>"));
+  var sl=el("button","btn kedua penuh","Salin pautan"); sl.type="button";
+  sl.onclick=function(){ (navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){ sl.textContent="Pautan disalin"; },function(){ prompt("Salin pautan ini:",u); }); };
+  dt.appendChild(sl); c.appendChild(dt);
+  return c;
+}
+function borangTambah(){
+  var f=el("form"); f.noValidate=true;
+  var id="t"+Math.random().toString(36).slice(2,7);
+  f.innerHTML='<label for="'+id+'">Nama anak</label><input id="'+id+'" type="text" maxlength="40" autocomplete="off" required>';
+  var b=el("button","btn penuh","Tambah anak"); b.type="submit"; b.style.marginTop="12px"; f.appendChild(b);
+  var kotak=el("div"); f.appendChild(kotak);
+  f.onsubmit=function(ev){
+    ev.preventDefault();
+    var n=f.querySelector("input").value.trim(); if(!n){ kotak.innerHTML='<p class="ralat">Isi nama anak.</p>'; return; }
+    b.disabled=true;
+    panggil({mod:"tambah",nama:n}).then(function(j){ DATA=j; papar(); }).catch(function(e){
+      b.disabled=false; kotak.innerHTML="";
+      kotak.appendChild(el("p","ralat",e.kod==="had"?"Akaun percuma untuk seorang anak. Langgan untuk tambah sehingga 5 anak.":esc(ralatTeks(e))));
+    });
+  };
+  return f;
+}
+function kadLanggan(bil){
+  var awal=Date.now()<new Date("2027-01-01T00:00:00+08:00").getTime();
+  var k=el("section","kad");
+  k.appendChild(el("h2",null,"Buka semua bab, 7 subjek"));
+  k.appendChild(el("p","nota",awal?"Harga <i>Early Bird</i> RM32 setahun sehingga 31 Dis 2026, untuk sehingga 5 anak dan semua bab Tingkatan 1 hingga 5 dalam 7 subjek. Kekal RM32 setiap tahun selagi langganan tidak terputus. Bayaran balik penuh dalam 7 hari."
+    :"RM59 setahun untuk sehingga 5 anak dan semua bab Tingkatan 1 hingga 5 dalam 7 subjek. Bayaran balik penuh dalam 7 hari."));
+  var b=el("a","btn penuh",awal?"Langgan RM32 setahun":"Langgan RM59 setahun"); b.href="https://jejaktpsains.naikgred.com/?keluarga=1"; b.style.marginTop="14px";
+  b.addEventListener("click",function(ev){ ev.preventDefault(); ping("anak-klik","papan-langgan"); bukaSubjek("lo",b); });
+  k.appendChild(b);
+  k.appendChild(el("p","nota","Halaman bayaran dibuka dalam akaun yang sama (FPX)."));
+  return k;
+}
+
+/* ---------- Penjejak ringkas (lo_ping, sama seperti landing) ---------- */
+function ping(jenis, nota){
+  try{
+    var p=/Mobi|Android|iPhone/i.test(navigator.userAgent)?"telefon":"komputer";
+    fetch(AWAN.url+"/rest/v1/rpc/lo_ping",{method:"POST",keepalive:true,headers:{apikey:AWAN.kunci,Authorization:"Bearer "+AWAN.kunci,"Content-Type":"application/json"},
+      body:JSON.stringify({p_jenis:jenis,p_peranti:p,p_nota:String(nota||"").slice(0,60),p_rujuk:DARI.slice(0,30)})}).catch(function(){});
+  }catch(e){}
+}
+
+/* ---------- Mula ---------- */
+function muat(){
+  kosong(); UTAMA.appendChild(el("p","memuat","Memuatkan 7 subjek…"));
+  panggil({mod:"papan"}).then(function(j){
+    if(!j.keluarga) return skrinDaftar();
+    DATA=j; papar();
+  }).catch(function(e){
+    if(e.kod==="sesi"){ SB.auth.signOut(); return skrinMasuk("masuk"); }
+    kosong(); var k=el("section","kad"); k.appendChild(el("p","ralat",esc(ralatTeks(e))));
+    var c=el("button","btn penuh","Cuba lagi"); c.type="button"; c.style.marginTop="12px"; c.onclick=muat; k.appendChild(c); UTAMA.appendChild(k);
+  });
+}
+KELUAR.onclick=function(){ SB.auth.signOut().then(function(){ SESI=null; DATA=null; skrinMasuk("masuk"); }); };
+var dahMula=false;
+SB.auth.onAuthStateChange(function(ev, s){
+  var ada=!!(s&&s.access_token), dulu=!!(SESI&&SESI.access_token);
+  SESI=s;
+  if(ada&&(!dahMula||!dulu)){ dahMula=true; muat(); }
+  else if(!ada&&!dahMula){ dahMula=true; skrinMasuk(/[?&]masuk=1/.test(location.search)?"masuk":"daftar"); }
+});
+ping("anak-lawat","papan");
+})();
+</script>
+</body>
+</html>
