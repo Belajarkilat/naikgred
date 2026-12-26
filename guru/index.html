@@ -37,7 +37,7 @@
 
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{background:var(--bg);color:var(--ink);font-family:var(--f-papar);font-size:16px;line-height:1.55;overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-papar);font-size:16px;line-height:1.55;overflow-x:hidden}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
 #dunia{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block;transition:opacity .5s}
 .latar2d{position:fixed;inset:0;z-index:0;pointer-events:none;
@@ -135,7 +135,7 @@ p{margin:14px 0 0;color:var(--mute);max-width:34em}
 .kad::before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:var(--w)}
 .kad.aktif{border-color:var(--w)}
 .kad-kepala{all:unset;box-sizing:border-box;display:grid;grid-template-columns:56px minmax(0,1fr) auto auto;align-items:center;gap:2px 12px;width:100%;padding:12px 14px 12px 20px;cursor:pointer}
-.kad .muka{grid-row:1/4;grid-column:1;width:56px;height:56px;border-radius:14px;object-fit:cover;border:2px solid var(--w);background:#fff;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.kad .muka{grid-row:1/4;grid-column:1;width:56px;height:56px;border-radius:14px;object-fit:cover;border:2px solid var(--w);background:color-mix(in srgb,var(--w) 20%,#fff);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .kad .muka.ikon{display:grid;place-items:center;background:var(--w);color:#fff;font:800 22px var(--f-papar);letter-spacing:-.03em}
 .kad.aktif .muka,.kad:hover .muka{transform:scale(1.06) rotate(-3deg)}
 .kad-kepala:focus-visible{outline:3px solid var(--emas);outline-offset:-3px}
@@ -170,7 +170,7 @@ header{transition:box-shadow .3s}
 .lepas header{box-shadow:0 8px 30px -18px #0006}
 .kad-badan .gbr{display:none}
 .kad-badan .pilih{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.kad-badan .btn{padding:11px 12px;font-size:14px;background:var(--w);box-shadow:none}
+.kad-badan .btn{padding:11px 12px;font-size:14px;background:var(--emas);box-shadow:none}
 .kad-badan .btn.kedua{background:transparent;color:var(--ink)}
 .kad-badan .pautan{font-size:13px;color:var(--mute)}
 .kad-badan .pautan a{color:inherit}
@@ -589,7 +589,7 @@ const senaraiCiri = xs => xs.map(([ik, t, d]) => `<li><span class="ik"><svg view
 const PANAH = `<svg class="anak-panah" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>`;
 
 const VIDEO = ["sains","math","sejarah","english","kimia","fizik","biologi","anak"];
-const MUKA = {sains:"/aset/muka-sains.webp", math:"/aset/muka-math.webp", sejarah:"/aset/muka-sejarah.webp", english:"/aset/muka-english.webp", kimia:"/aset/muka-kimia.webp", fizik:"/aset/muka-fizik.webp", biologi:"/aset/muka-biologi.webp", anak:"/aset/muka-anak.webp", planner:"/aset/muka-planner.webp"};
+const MUKA = {sains:"/aset/ikon-sains.svg", math:"/aset/ikon-math.svg", sejarah:"/aset/ikon-sejarah.svg", english:"/aset/ikon-english.svg", kimia:"/aset/ikon-kimia.svg", fizik:"/aset/ikon-fizik.svg", biologi:"/aset/ikon-biologi.svg", anak:"/aset/muka-anak.webp", planner:"/aset/muka-planner.webp"};
 const mukaKad = k => MUKA[k] ? `<img class="muka" src="${MUKA[k]}" alt="" width="56" height="56" loading="lazy" decoding="async">` : `<span class="muka ikon" aria-hidden="true">Aa</span>`;
 function mediaKad(k, L) {
   const lk = L.langkah[k === "anak" ? "anak" : "subjek"];

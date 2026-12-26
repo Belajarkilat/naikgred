@@ -4,7 +4,7 @@
 <meta name="description" content="Pilih subjek, terus mula. Latihan Tingkatan 1 hingga 5 untuk murid, cadangan TP dan PBD untuk guru, markah anak untuk ibu bapa. Bab 1 dan 2 percuma.">
 <link rel="canonical" href="https://naikgred.com/">
 <meta property="og:type" content="website"><meta property="og:url" content="https://naikgred.com/"><meta property="og:title" content="NaikGred: pilih subjek, terus mula"><meta property="og:description" content="Bab 1 dan 2 percuma untuk semua subjek, Tingkatan 1 hingga 5."><meta property="og:locale" content="ms_MY">
-<meta property="og:image" content="https://naikgred.com/aset/og-naikgred-ungu.jpg?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://naikgred.com/aset/og-naikgred-ungu.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#6C35FF"><meta name="color-scheme" content="light">
 <link rel="icon" href="/aset/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/aset/apple-touch-icon.png"><link rel="manifest" href="/app.webmanifest"><meta name="apple-mobile-web-app-title" content="NaikGred">
 <link rel="stylesheet" href="/aset/fon/fon.css">
@@ -63,15 +63,20 @@ button{border:0;background:none;text-align:left}
 @media (prefers-reduced-motion:no-preference){.skrin.on{animation:m .22s ease-out}@keyframes m{from{transform:translateX(14px)}}}
 [hidden]{display:none!important}
 .sub i{display:grid;place-items:center;background:var(--w)}.sub i img{width:88px;height:88px;object-fit:contain;mix-blend-mode:normal}
+.terma{font-size:14px;color:var(--redup);margin:0 0 14px!important}
+.tajuk2{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px}.tajuk2 h1{margin:0}.tajuk2 img{width:64px;height:64px;background:#fff;border-radius:18px;padding:7px;flex:none}
+#bhs{position:absolute;top:18px;right:20px;color:#fff;text-align:center;font-weight:700}
 .dua{display:block;text-align:center;padding:13px;margin-top:14px;font-weight:700;color:var(--ungu2);border-radius:14px;border:2px solid var(--garis);background:#fff}
 .pautan{display:block;text-align:center;margin-top:18px;min-height:44px;padding:10px;color:var(--ungu2);font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .pilih{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 14px}.pilih label{font-size:14px;color:var(--redup);font-weight:600}
 select{width:100%;min-height:48px;margin-top:4px;border:2px solid var(--garis);border-radius:14px;background:#fff;color:var(--ink);font:600 16px Figtree,system-ui,sans-serif;padding:0 10px}
 .harga p{font-size:14px;color:var(--redup);margin-top:12px}.kaki{font-size:14px;color:var(--redup);text-align:center;line-height:2.1}.kaki a{text-decoration:underline;padding:8px 4px}
-@media (min-width:860px){.app{max-width:none}.atas{padding:26px max(48px,calc(50vw - 492px)) 44px}.atas h1{font-size:50px}.atas p{font-size:18px}.isi{padding:34px 48px;max-width:1080px;margin:auto}
-#utama .isi{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}#utama .kad{margin:0;flex-direction:column;align-items:flex-start;padding:24px;min-height:200px}#utama .simpan,#utama .pautan{grid-column:1/-1}
-.grid{grid-template-columns:repeat(4,1fr);gap:20px}.sub i{height:160px}.sub i img{width:108px;height:108px}.cip{max-width:440px}#ting .isi{max-width:640px}#harga .isi{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}#akaun .isi{max-width:640px}
-.menu{bottom:18px;max-width:460px;border:2px solid var(--ink);border-radius:22px;box-shadow:0 4px 0 var(--ink);padding:8px}.nota{bottom:112px}.skrin{padding-bottom:130px}}
+@media (min-width:860px){.app{max-width:none}.atas{padding:26px max(48px,calc(50vw - 492px)) 44px}.atas h1{font-size:50px}.atas p{font-size:18px}.isi{padding:34px 48px;max-width:1080px;margin:auto}.tajuk2{max-width:560px}
+#utama .isi{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}#utama .kad{margin:0;flex-direction:column;align-items:flex-start;padding:24px;min-height:0}#utama .simpan,#utama .pautan{grid-column:1/-1}
+.grid{grid-template-columns:repeat(4,1fr);gap:20px}.sub i{height:160px}.sub i img{width:108px;height:108px}.cip{max-width:440px}#ting .isi>*,#akaun .isi>*{max-width:560px}#harga .isi{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+#bhs{top:24px;right:max(48px,calc(50vw - 492px))}.menu{position:absolute;bottom:auto;top:22px;left:auto;right:max(112px,calc(50vw - 428px));transform:none;width:auto;max-width:none;background:none;border:0;padding:0;gap:4px}
+.menu button{flex:none;display:flex;align-items:center;gap:8px;min-height:48px;padding:0 16px;font-size:16px;color:#fff}.menu svg{margin:0}.menu button:hover{background:rgba(255,255,255,.14)}.menu button.on{background:#fff;color:var(--ungu2)}
+.nota{bottom:32px}.skrin{padding-bottom:56px}#simpan{display:none}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="logo" viewBox="0 0 64 64"><rect x="6" y="38" width="12" height="18" rx="4.5" fill="#B79CFF"/><rect x="22" y="27" width="12" height="29" rx="4.5" fill="#fff"/><path d="M38 20H32.6Q30 20 31.6 18L41.8 6Q44 3.4 46.2 6L56.4 18Q58 20 55.4 20H50V51.5Q50 56 45.5 56H42.5Q38 56 38 51.5Z" fill="#FFC81E"/></symbol>
@@ -79,7 +84,7 @@ select{width:100%;min-height:48px;margin-top:4px;border:2px solid var(--garis);b
 <div class="app">
 
 <section class="skrin on" id="utama">
- <div class="atas"><div class="bar"><svg width="38" height="38"><use href="#logo"/></svg><span class="nama b">NaikGred</span><button class="bulat" id="bhs">EN</button></div>
+ <div class="atas"><div class="bar"><svg width="38" height="38"><use href="#logo"/></svg><span class="nama b">NaikGred</span></div>
  <h1 data-t="u.h">Siapa yang guna hari ini?</h1><p data-t="u.p">Tekan satu. Terus mula, tak perlu daftar.</p></div>
  <div class="isi">
   <button class="kad utama" data-peranan="guru"><span class="ikon" style="background:#fff;color:#1B1640"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20l4-4 4 4M7.5 11.5l2.5-2.5 2 2 4-4"/></svg></span><span><span class="b" data-t="r.guru">Guru</span><small data-t="r.guruS">TP dicadangkan selepas murid jawab</small></span></button>
@@ -92,37 +97,38 @@ select{width:100%;min-height:48px;margin-top:4px;border:2px solid var(--garis);b
 
 <section class="skrin" id="subjek">
  <div class="atas"><div class="bar"><button class="bulat" data-ke="utama" data-al="kembali"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><span class="nama b" id="tajukPeranan">Murid</span></div>
- <h1 data-t="sb.h">Nak buat subjek apa?</h1><div class="cip"><button class="on" data-kump="a" data-t="sb.a">Tingkatan 1–3</button><button data-kump="b" data-t="sb.b">Tingkatan 4–5</button></div></div>
+ <h1 id="sbTajuk">Nak buat subjek apa?</h1><div class="cip"><button class="on" data-kump="a" data-t="sb.a">Tingkatan 1–3</button><button data-kump="b" data-t="sb.b">Tingkatan 4–5</button></div></div>
  <div class="isi"><div class="grid" id="grid"></div></div>
 </section>
 
 <section class="skrin" id="ting">
- <div class="atas"><div class="bar"><button class="bulat" data-ke="subjek" data-al="kembali"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><span class="nama b" id="tSub"></span></div><h1 data-t="t.h">Tingkatan berapa?</h1></div>
- <div class="isi"><div class="ting" id="tPilih"></div><h2 style="font-size:20px;margin-bottom:10px" data-t="t.mula">Mula di sini</h2><div id="tBab"></div><a class="cta" id="tMula"></a><a class="dua" id="tDua"></a></div>
+ <div class="atas"><div class="bar"><button class="bulat" data-ke="subjek" data-al="kembali"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><span class="nama b" id="tSub"></span></div><div class="tajuk2"><h1 data-t="t.h">Tingkatan berapa?</h1><img id="tIkon" alt="" width="64" height="64"></div></div>
+ <div class="isi"><div class="ting" id="tPilih"></div><a class="cta" id="tMula"></a><a class="dua" id="tDua"></a><a class="pautan" id="tTiga"></a></div>
 </section>
 
 <section class="skrin" id="harga">
  <div class="atas"><div class="bar"><svg width="38" height="38"><use href="#logo"/></svg><span class="nama b" data-t="m.harga">Harga</span></div><h1 data-t="h.h">Bab 1 dan 2 percuma</h1><p data-t="h.p">Semua subjek. Bayar bila nak bab seterusnya.</p></div>
  <div class="isi">
-  <div class="harga"><div class="b" data-t="p.guru">Guru</div><strong id="hGuru"></strong> <span data-t="h.satu">setahun, satu subjek</span><ul id="hGuruL"></ul>
+  <div class="harga"><div class="b" data-t="p.guru">Guru</div><strong id="hGuru"></strong> <span data-t="h.satu">setahun, satu subjek</span><ul id="hGuruL"></ul><p class="terma" id="hgT"></p>
    <div class="pilih"><label><span data-t="h.subjek">Subjek</span><select id="pSub"></select></label><label><span data-t="h.ting">Tingkatan</span><select id="pTing"><option value="rendah">1–3</option><option value="atas">4–5</option></select></label></div>
    <a class="cta" id="beli" data-jejak="beli"></a><p data-t="h.fpx">Bayar melalui FPX (caj FPX RM1).</p></div>
-  <div class="harga"><div class="b" data-t="p.ibubapa">Ibu bapa</div><strong id="hAnak"></strong> <span data-t="h.tahun">setahun</span><ul id="hAnakL"></ul><a class="cta" id="daftarAnak" data-jejak="anak-landing" data-t="h.daftar">Daftar anak saya</a></div>
+  <div class="harga"><div class="b" data-t="p.ibubapa">Ibu bapa</div><strong id="hAnak"></strong> <span data-t="h.tahun">setahun</span><ul id="hAnakL"></ul><p class="terma" id="haT"></p><a class="cta" id="daftarAnak" data-jejak="anak-landing" data-t="h.daftar">Daftar anak saya</a></div>
  </div>
 </section>
 
 <section class="skrin" id="akaun">
  <div class="atas"><div class="bar"><svg width="38" height="38"><use href="#logo"/></svg><span class="nama b" data-t="m.akaun">Akaun</span></div><h1 data-t="a.h">Log masuk ikut peranan</h1></div>
  <div class="isi">
-  <button class="kad" data-log="guru"><span class="ikon" style="background:#E9E1FF;color:#5423DB"><b>G</b></span><span><span class="b" data-t="p.guru">Guru</span><small data-t="a.guru">Kelas, TP dan laporan</small></span></button>
+  <button class="kad" data-log="guru"><span class="ikon" style="background:#E9E1FF;color:#5423DB"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20l4-4 4 4M7.5 11.5l2.5-2.5 2 2 4-4"/></svg></span><span><span class="b" data-t="p.guru">Guru</span><small data-t="a.guru">Kelas, TP dan laporan</small></span></button>
   <div id="logSub" hidden><label style="font-weight:700"><span data-t="a.pilih">Subjek yang cikgu ajar</span><select id="aSub"></select></label><a class="cta" id="aGuru" style="margin:14px 0 20px" data-t="a.masuk" data-jejak="log-guru">Buka ruang guru</a></div>
-  <a class="kad" href="/anak/papan/" data-jejak="papan-anak"><span class="ikon" style="background:#E9E1FF;color:#5423DB"><b>I</b></span><span><span class="b" data-t="p.ibubapa">Ibu bapa</span><small data-t="a.ibubapa">Papan anak, semua subjek</small></span></a>
-  <a class="kad" href="https://wa.me/60106640353" target="_blank" rel="noopener"><span class="ikon" style="background:#D8F5EA;color:#00704F"><b>?</b></span><span><span class="b" data-t="a.tanya">Tanya kami</span><small>WhatsApp 010-664 0353</small></span></a>
+  <a class="kad" href="/anak/papan/" data-jejak="papan-anak"><span class="ikon" style="background:#E9E1FF;color:#5423DB"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="3.5"/><circle cx="17.5" cy="11" r="2.5"/><path d="M2.5 20c0-4 3-6.5 6.5-6.5 2 0 3.6.8 4.8 2M14 20c0-2.6 1.6-4 3.5-4s3.5 1.4 3.5 4"/></svg></span><span><span class="b" data-t="p.ibubapa">Ibu bapa</span><small data-t="a.ibubapa">Papan anak, semua subjek</small></span></a>
+  <a class="kad" href="https://wa.me/60106640353" target="_blank" rel="noopener"><span class="ikon" style="background:#D8F5EA;color:#00704F"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.300-4A8 8 0 1 1 8.300 19z"/><path d="M8.500 12h.01M12 12h.01M15.500 12h.01"/></svg></span><span><span class="b" data-t="a.tanya">Tanya kami</span><small>WhatsApp 010-664 0353</small></span></a>
   <p class="kaki"><a href="/guru/" data-t="a.tentang">Tentang NaikGred</a> <a href="/planner/">Planner Guru 2027</a><br><a href="https://www.facebook.com/NaikGred" target="_blank" rel="noopener">Facebook</a> <a href="https://www.instagram.com/naikgred/" target="_blank" rel="noopener">Instagram</a> <a href="/anak/privasi.html" data-t="a.privasi">Privasi</a> <a href="/anak/terma.html" data-t="a.terma">Terma</a></p>
  </div>
 </section>
 
 <div class="nota" role="status" id="nota"></div>
+<button class="bulat" id="bhs">EN</button>
 <nav class="menu" id="menu">
  <button class="on" data-ke="utama"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 11l8-7 8 7v8.5a1 1 0 0 1-1 1h-4.5V15h-5v5.500H5a1 1 0 0 1-1-1z"/></svg><span data-t="m.utama">Utama</span></button>
  <button data-ke="subjek"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="4" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="1.500"/></svg><span data-t="m.subjek">Subjek</span></button>
@@ -135,10 +141,10 @@ var T={ms:{"u.h":"Siapa yang guna hari ini?","u.p":"Tekan satu. Terus mula, tak 
 "r.murid":"Murid","r.muridS":"Pilih subjek, terus mula","r.guru":"Guru","r.guruS":"TP dicadangkan selepas murid jawab","r.ibubapa":"Ibu bapa","r.ibubapaS":"Nampak bab mana anak masih lemah",
 "p.murid":"Murid","p.guru":"Guru","p.ibubapa":"Ibu bapa","s.h":"Simpan di telefon","s.p":"Buka macam apps lain, percuma",
 "sb.h":"Nak buat subjek apa?","sb.a":"Tingkatan 1–3","sb.b":"Tingkatan 4–5",dk:"T1 ikut DK 2027",t45:"Tingkatan 4 dan 5",
-"t.h":"Tingkatan berapa?","t.mula":"Mula di sini",bab:"Bab",percuma:"Percuma",mula:"Mula Bab 1",demo:"Lihat kelas contoh",kelas:"Daftar kelas saya",anak:"Daftar anak saya",kod:"Ada kod kelas?",cuba:"Cuba Bab 1 dulu",
+"t.h":"Tingkatan berapa?","t.mula":"Mula di sini",bab:"Bab",percuma:"Percuma",mula:"Mula Bab 1",mula2:"Mula Bab 2","sb.murid":"Nak buat subjek apa?","sb.guru":"Cikgu ajar subjek apa?","sb.ibubapa":"Anak nak buat subjek apa?",demo:"Lihat kelas contoh",kelas:"Daftar kelas saya",anak:"Daftar anak saya",kod:"Ada kod kelas?",cuba:"Cuba Bab 1 dulu",
 "h.h":"Bab 1 dan 2 percuma","h.p":"Semua subjek. Bayar bila nak bab seterusnya.","h.satu":"setahun, satu subjek","h.tahun":"setahun","h.subjek":"Subjek","h.ting":"Tingkatan","h.fpx":"Bayar melalui FPX (caj FPX RM1).","h.daftar":"Daftar anak saya",langgan:"Langgan",
-hg:["TP dan ulasan PBD sedia dieksport","Guru semak dan sahkan TP"],hgA:["Harga untuk Tingkatan 1–3 atau 4–5","Pelanggan baharu bayar RM59 mulai 1 Januari 2027","Langgan sebelum itu, kekal RM23 selagi disambung dalam 30 hari selepas tamat"],hgB:["Harga untuk Tingkatan 1–3 atau 4–5"],
-ha:["Markah setiap bab","Bab paling lemah dan apa nak buat minggu ini"],haA:["RM59 mulai 1 Januari 2027"],
+hg:["TP dan ulasan PBD sedia dieksport","Guru semak dan sahkan TP"],hgT:"Naik ke RM59 pada 1 Januari 2027. Langgan sekarang, harga kekal RM23 selagi disambung dalam 30 hari selepas tamat.",haT:"Naik ke RM59 pada 1 Januari 2027.",
+ha:["Markah setiap bab","Bab paling lemah dan apa nak buat minggu ini"],
 "a.h":"Log masuk ikut peranan","a.guru":"Kelas, TP dan laporan","a.ibubapa":"Papan anak, semua subjek","a.tanya":"Tanya kami","a.pilih":"Subjek yang cikgu ajar","a.masuk":"Buka ruang guru","a.tentang":"Tentang NaikGred","a.privasi":"Privasi","a.terma":"Terma",
 "m.utama":"Utama","m.subjek":"Subjek","m.harga":"Harga","m.akaun":"Akaun",kembali:"Kembali",
 ios:"Tekan butang Kongsi, kemudian pilih “Add to Home Screen”.",droid:"Buka menu pelayar (⋮), kemudian pilih “Tambah ke skrin utama”.",siap:"Siap. Ikon NaikGred ada di telefon.",
@@ -147,10 +153,10 @@ en:{"u.h":"Who is using this today?","u.p":"Tap one. Start right away, no sign-u
 "r.murid":"Student","r.muridS":"Pick a subject and start","r.guru":"Teacher","r.guruS":"TP suggested once students answer","r.ibubapa":"Parent","r.ibubapaS":"See which chapters need work",
 "p.murid":"Student","p.guru":"Teacher","p.ibubapa":"Parent","s.h":"Save to your phone","s.p":"Opens like any other app, free",
 "sb.h":"Which subject?","sb.a":"Form 1–3","sb.b":"Form 4–5",dk:"Form 1 follows DK 2027",t45:"Form 4 and 5",
-"t.h":"Which form?","t.mula":"Start here",bab:"Chapter",percuma:"Free",mula:"Start Chapter 1",demo:"See a sample class",kelas:"Set up my class",anak:"Register my child",kod:"Have a class code?",cuba:"Try Chapter 1 first",
+"t.h":"Which form?","t.mula":"Start here",bab:"Chapter",percuma:"Free",mula:"Start Chapter 1",mula2:"Start Chapter 2","sb.murid":"Which subject?","sb.guru":"Which subject do you teach?","sb.ibubapa":"Which subject for your child?",demo:"See a sample class",kelas:"Set up my class",anak:"Register my child",kod:"Have a class code?",cuba:"Try Chapter 1 first",
 "h.h":"Chapters 1 and 2 are free","h.p":"Every subject. Pay when you want the next chapters.","h.satu":"a year, one subject","h.tahun":"a year","h.subjek":"Subject","h.ting":"Form","h.fpx":"Pay by FPX (RM1 FPX fee).","h.daftar":"Register my child",langgan:"Subscribe for",
-hg:["TP and PBD comments ready to export","The teacher checks and confirms each TP"],hgA:["Price covers Form 1–3 or Form 4–5","New subscribers pay RM59 from 1 January 2027","Subscribe before then and stay on RM23 if you renew within 30 days of expiry"],hgB:["Price covers Form 1–3 or Form 4–5"],
-ha:["Marks for every chapter","The weakest chapter and what to do this week"],haA:["RM59 from 1 January 2027"],
+hg:["TP and PBD comments ready to export","The teacher checks and confirms each TP"],hgT:"Goes up to RM59 on 1 January 2027. Subscribe now and stay on RM23 as long as you renew within 30 days of expiry.",haT:"Goes up to RM59 on 1 January 2027.",
+ha:["Marks for every chapter","The weakest chapter and what to do this week"],
 "a.h":"Log in by role","a.guru":"Classes, TP and reports","a.ibubapa":"Your child's board, every subject","a.tanya":"Ask us","a.pilih":"Subject you teach","a.masuk":"Open teacher area","a.tentang":"About NaikGred","a.privasi":"Privacy","a.terma":"Terms",
 "m.utama":"Home","m.subjek":"Subjects","m.harga":"Price","m.akaun":"Account",kembali:"Back",
 ios:"Tap the Share button, then choose “Add to Home Screen”.",droid:"Open the browser menu (⋮), then choose “Add to Home screen”.",siap:"Done. The NaikGred icon is on your phone.",
@@ -195,12 +201,12 @@ function lukis(){var L=T[bhs],k=S[iS][0];document.documentElement.lang=bhs;
  $("grid").innerHTML=S.map(function(s,i){return kump==="a"&&s[3][0]!==1?"":'<button class="sub" style="--w:'+s[2]+'" data-sub="'+i+'"><i><img src="/aset/ikon-'+s[0]+'.svg" alt="" width="96" height="96"></i><span><span class="b">'+L.S[i]+'</span>'+(kump==="a"?'<span class="baru">'+L.dk+'</span>':'<small>'+L.t45+'</small>')+'</span></button>'}).join("");
  $("tSub").textContent=L.S[iS];
  $("tPilih").innerHTML=[1,2,3,4,5].map(function(t){var on=t===ting;return '<button '+(S[iS][3].indexOf(t)<0?"disabled ":"")+(on?'class="on" ':"")+'aria-pressed="'+on+'" data-ting="'+t+'" aria-label="'+(bhs==="ms"?"Tingkatan ":"Form ")+t+'">'+t+'</button>'}).join("");
- $("tBab").innerHTML=[1,2].map(function(n){return '<a class="bab" data-jejak="bab-'+k+'" href="'+app(k,"main&bab="+babId(n))+'"><em>'+n+'</em><span>'+L.bab+' '+n+'</span><small>'+L.percuma+'</small></a>'}).join("");
+ $("tIkon").src="/aset/ikon-"+k+".svg";$("tTiga").hidden=peranan!=="murid";$("sbTajuk").textContent=L["sb."+peranan];
  if(peranan==="guru"){pautan($("tMula"),app(k,"daftar"),L.kelas,"daftar-"+k);pautan($("tDua"),app(k,"demo=cikgu&bab="+babId(1)),L.demo,"demo-"+k)}
  else if(peranan==="ibubapa"){pautan($("tMula"),app(k,"keluarga=1"),L.anak,"anak-"+k);pautan($("tDua"),app(k,"main&bab="+babId(1)),L.cuba,"cuba-"+k)}
- else{pautan($("tMula"),app(k,"main&bab="+babId(1)),L.mula,"mula-"+k);pautan($("tDua"),"https://jejaktp"+k+".naikgred.com/?dari="+DARI,L.kod,"kod-"+k)}
+ else{pautan($("tMula"),app(k,"main&bab="+babId(1)),L.mula,"mula-"+k);pautan($("tDua"),app(k,"main&bab="+babId(2)),L.mula2,"mula2-"+k);pautan($("tTiga"),"https://jejaktp"+k+".naikgred.com/?dari="+DARI,L.kod,"kod-"+k)}
  var hg=LEPAS?"RM59":"RM23";$("hGuru").textContent=hg;$("hAnak").textContent=LEPAS?"RM59":"RM32";
- senarai("hGuruL",L.hg.concat(LEPAS?L.hgB:L.hgA));senarai("hAnakL",L.ha.concat(LEPAS?[]:L.haA));
+ senarai("hGuruL",L.hg);senarai("hAnakL",L.ha);$("hgT").textContent=LEPAS?"":L.hgT;$("haT").textContent=LEPAS?"":L.haT;
  ["pSub","aSub"].forEach(function(id){var v=$(id).value||k;$(id).innerHTML=S.map(function(s,i){return '<option value="'+s[0]+'">'+L.S[i]+'</option>'}).join("");$(id).value=v});
  $("daftarAnak").href="/anak/?dari="+DARI;kemasBeli()}
 function kemasBeli(){var k=$("pSub").value,atas=["kimia","fizik","biologi"].indexOf(k)>=0;$("pTing").options[0].disabled=atas;if(atas)$("pTing").value="atas";
