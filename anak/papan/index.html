@@ -7,33 +7,33 @@
 <meta name="description" content="Satu skrin untuk lihat kemajuan anak dalam 7 subjek KSSM: Sains, Matematik, Sejarah, English, Kimia, Fizik dan Biologi.">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://naikgred.com/anak/papan/">
-<meta name="theme-color" content="#C2185B">
+<meta name="theme-color" content="#6C35FF">
 <link rel="icon" href="../../aset/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Lexend:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Figtree:wght@400;500;600;700;800&display=swap">
 <style>
 :root{
-  --paper:#FFF8FB; --surface:#FFFFFF; --mint:#FCE4EE;
-  --ink:#33121F; --ink2:#7A4A5C; --line:#F4C9DA;
-  --teal:#C2185B; --teal-deep:#7D0F3A;
-  --shadow:0 18px 40px -22px rgba(125,15,58,.35);
+  --paper:#F4F1FF; --surface:#FFFFFF; --mint:#ECE5FF;
+  --ink:#1B1640; --ink2:#4A4568; --line:#D3C8F5;
+  --teal:#6C35FF; --teal-deep:#5423DB;
+  --shadow:0 18px 40px -22px rgba(84,35,219,.35);
   --hijau:#0E8C7F; --hijau2:#6B9E3A; --kuning:#B8860B; --merah:#C8102E;
 }
 @media (prefers-color-scheme:dark){
-  :root{ --paper:#1A0A12; --surface:#2A121E; --mint:#3A1828; --ink:#FBEAF1; --ink2:#D9A8BD; --line:#4A2234;
-         --teal:#D81B60; --teal-deep:#F48FB1; --shadow:0 18px 40px -22px rgba(0,0,0,.6);
+  :root{ --paper:#15142C; --surface:#221F42; --mint:#2C2952; --ink:#F1EFFF; --ink2:#C9C5EA; --line:#4A4580;
+         --teal:#8A5CFF; --teal-deep:#B9A2FF; --shadow:0 18px 40px -22px rgba(0,0,0,.6);
          --hijau:#3CC4B4; --hijau2:#9CCB6B; --kuning:#E6B84A; --merah:#FF6B7F; }
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.5 Lexend,system-ui,sans-serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.5 Figtree,system-ui,sans-serif}
 a{color:var(--teal-deep)}
 .bungkus{max-width:760px;margin:0 auto;padding:16px 16px 60px}
 header.atas{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 0 14px}
 header.atas a.logo{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font:800 21px/1 "Baloo 2",sans-serif}
 header.atas a.logo img{height:30px;width:auto}
-.anak-lbl{font:800 13px Lexend,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:var(--teal);border-radius:999px;padding:3px 10px}
+.anak-lbl{font:800 13px Figtree,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:var(--teal);border-radius:999px;padding:3px 10px}
 .belum-sub{margin:12px 0 0}
 .belum-sub p{margin:0 0 6px;font-size:13.5px;color:var(--ink2);font-weight:600}
 .belum-sub nav{display:flex;flex-wrap:wrap;gap:6px}
@@ -44,18 +44,18 @@ h1{font-size:28px}h2{font-size:22px}h3{font-size:19px}
 .kad{background:var(--surface);border:1.5px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow);margin:0 0 16px}
 .nota{color:var(--ink2);font-size:14.5px;margin:6px 0 0}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:999px;border:2px solid var(--teal);
-  background:var(--teal);color:#fff;font:700 16px Lexend,sans-serif;cursor:pointer;text-decoration:none}
+  background:var(--teal);color:#fff;font:700 16px Figtree,sans-serif;cursor:pointer;text-decoration:none}
 .btn.kedua{background:transparent;color:var(--teal-deep);border-color:var(--line)}
 .btn.penuh{width:100%}
 .btn[disabled]{opacity:.6;cursor:wait}
 .btn:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--teal-deep);outline-offset:2px}
-.pautan{background:none;border:0;padding:6px 0;color:var(--teal-deep);font:600 14.5px Lexend,sans-serif;text-decoration:underline;cursor:pointer}
+.pautan{background:none;border:0;padding:6px 0;color:var(--teal-deep);font:600 14.5px Figtree,sans-serif;text-decoration:underline;cursor:pointer}
 label{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
 input[type=email],input[type=password],input[type=text]{width:100%;min-height:48px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);
-  background:var(--paper);color:var(--ink);font:400 16px Lexend,sans-serif}
+  background:var(--paper);color:var(--ink);font:400 16px Figtree,sans-serif}
 .ralat{background:#FDECEE;color:#8A0B1E;border-radius:12px;padding:10px 12px;margin:12px 0 0;font-size:14.5px}
 .berjaya{background:#E6F6F3;color:#0A5C53;border-radius:12px;padding:10px 12px;margin:12px 0 0;font-size:14.5px}
-@media (prefers-color-scheme:dark){.ralat{background:#4A1520;color:#FFC9D1}.berjaya{background:#123A35;color:#BFEDE6}}
+@media (prefers-color-scheme:dark){.ralat{background:#4A1520;color:#DDD0FF}.berjaya{background:#123A35;color:#BFEDE6}}
 .atau{display:flex;align-items:center;gap:10px;color:var(--ink2);font-size:13.5px;margin:16px 0}
 .atau::before,.atau::after{content:"";flex:1;height:1px;background:var(--line)}
 .google{background:var(--surface);color:var(--ink);border-color:var(--line)}
@@ -97,12 +97,22 @@ details.lagi>summary{cursor:pointer;color:var(--ink2);font-size:14.5px;padding:6
 .pilihan-masuk{display:flex;flex-direction:column;align-items:center;gap:2px;margin-top:14px;text-align:center}
 .kaki{text-align:center;color:var(--ink2);font-size:13.5px;margin-top:24px}
 [hidden]{display:none!important}
+
+/* Gaya NaikGred (ungu + kuning), 26 Dis 2026 */
+.btn.utama,.topbar .cta,.bar-lekat .utama{background:#FFC81E;color:#1B1640;border:2px solid #1B1640;box-shadow:0 3px 0 #1B1640;font-family:"Baloo 2",sans-serif;font-weight:700}
+.atas{background:#6C35FF;color:#fff;border-bottom:0;border-image:conic-gradient(#6C35FF 0 0) fill 0/0/0 100vmax}
+header.atas{margin:-16px 0 18px;padding:14px 0}
+header.atas .pautan{color:#fff}
+.anak-lbl{background:rgba(255,255,255,.2)}
+.btn:not(.kedua){background:#FFC81E;color:#1B1640;border:2px solid #1B1640;box-shadow:0 3px 0 #1B1640;border-radius:16px;font-family:"Baloo 2",sans-serif}
+.btn.kedua{border-radius:16px}
+.btn.google{background:var(--surface);color:var(--ink);border-color:var(--line);box-shadow:none}
 </style>
 </head>
 <body>
 <div class="bungkus">
   <header class="atas">
-    <a class="logo" href="../" aria-label="Anak NaikGred, halaman utama"><picture><source srcset="../naikgred-logo-gelap.svg" media="(prefers-color-scheme: dark)"><img src="../naikgred-logo.svg" alt="NaikGred" height="30"></picture><span class="anak-lbl">Anak</span></a>
+    <a class="logo" href="../" aria-label="Anak NaikGred, halaman utama"><img src="../naikgred-logo-gelap.svg" alt="NaikGred" height="30"><span class="anak-lbl">Anak</span></a>
     <button type="button" class="pautan" id="keluar" hidden>Log keluar</button>
   </header>
   <main id="utama" aria-live="polite"><p class="memuat">Memuatkan…</p></main>
@@ -251,7 +261,7 @@ function status(ms){
   if(h<7) return {w:"var(--kuning)",t:"Terakhir bermain "+h+" hari lalu"};
   return {w:"var(--merah)",t:"Sudah "+h+" hari tidak bermain"};
 }
-var WARNA=["#C2185B","#0E8C7F","#6A1B9A","#E65100","#1565C0"];
+var WARNA=["#6C35FF","#0E8C7F","#6A1B9A","#E65100","#1565C0"];
 function warna(n){ var h=0; String(n).split("").forEach(function(c){ h=(h*31+c.charCodeAt(0))>>>0; }); return WARNA[h%WARNA.length]; }
 function tarikh(iso){ try{ return new Date(iso).toLocaleDateString("ms-MY",{day:"numeric",month:"long",year:"numeric"}); }catch(e){ return iso; } }
 function pautanAnak(a){ return "https://jejaktpsains.naikgred.com/?kel="+encodeURIComponent(DATA.kod)+"&m="+encodeURIComponent(a.no)+"&p="+encodeURIComponent(a.pin); }

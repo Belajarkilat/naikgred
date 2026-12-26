@@ -13,30 +13,30 @@
 <meta property="og:locale" content="ms_MY">
 <meta property="og:image" content="https://naikgred.com/planner/pratonton-comel-kulit.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#6C35FF">
 <link rel="icon" href="../aset/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../aset/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Figtree:wght@400;500;600;700;800&display=swap">
 <style>
 :root{
-  --bg:#FFFFFF; --soft:#F5F5F7; --card:#FFFFFF; --ink:#1D1D1F; --muted:#6E6E73; --line:#E8E8ED;
-  --brand:#0C6B5E; --brand-ink:#FFFFFF; --brand-soft:#EAF6F2; --gold:#F0A62F; --board:#0C3B34;
+  --bg:#FFFFFF; --soft:#F4F1FF; --card:#FFFFFF; --ink:#1B1640; --muted:#5D587A; --line:#E0DAF5;
+  --brand:#6C35FF; --brand-ink:#FFFFFF; --brand-soft:#ECE5FF; --gold:#FFC81E; --board:#2A1A66;
   --nav:rgba(255,255,255,.86);
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-    --bg:#0B0F0E; --soft:#141A19; --card:#1A2220; --ink:#F2F5F4; --muted:#9FB3AE; --line:#24302D;
-    --brand:#56B39B; --brand-ink:#06201B; --brand-soft:#16302A; --board:#081F1B; --nav:rgba(11,15,14,.82);
+    --bg:#15142C; --soft:#1D1B3A; --card:#221F42; --ink:#F1EFFF; --muted:#C9C5EA; --line:#37335F;
+    --brand:#B9A2FF; --brand-ink:#1B1640; --brand-soft:#2A2256; --board:#1B1640; --nav:rgba(21,20,44,.82);
   }
 }
 :root[data-theme="dark"]{
-  --bg:#0B0F0E; --soft:#141A19; --card:#1A2220; --ink:#F2F5F4; --muted:#9FB3AE; --line:#24302D;
-  --brand:#56B39B; --brand-ink:#06201B; --brand-soft:#16302A; --board:#081F1B; --nav:rgba(11,15,14,.82);
+  --bg:#15142C; --soft:#1D1B3A; --card:#221F42; --ink:#F1EFFF; --muted:#C9C5EA; --line:#37335F;
+  --brand:#B9A2FF; --brand-ink:#1B1640; --brand-soft:#2A2256; --board:#1B1640; --nav:rgba(21,20,44,.82);
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 "Figtree",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:var(--brand)}
 h1,h2,h3,p{margin:0}
 .wrap{max-width:1040px;margin:0 auto;padding-inline:max(20px,env(safe-area-inset-left,0px))}
@@ -44,7 +44,7 @@ h1,h2,h3,p{margin:0}
 .nav .wrap{height:56px;display:flex;align-items:center;justify-content:space-between}
 .mark{display:flex;align-items:center;gap:8px;text-decoration:none;font-weight:800;font-size:19px;letter-spacing:-.03em;color:var(--brand)}
 .mark svg{width:26px;height:26px}
-.mark span{color:#E09517;margin-left:-8px}
+.mark span{color:var(--brand);margin-left:-8px}
 
 .hero{padding-block:64px 24px;text-align:center}
 .eyebrow{font-size:16px;font-weight:600;color:var(--brand)}
@@ -98,11 +98,16 @@ input[type=text]:focus,input[type=email]:focus{outline:none;border-color:var(--b
 footer{border-top:1px solid var(--line);padding-block:28px;font-size:14px;color:var(--muted)}
 footer .wrap{display:flex;flex-direction:column;gap:6px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.nav{background:#6C35FF;border-bottom:0;-webkit-backdrop-filter:none;backdrop-filter:none}
+.nav .mark,.nav .mark span{color:#fff}
+h1,h2,h3,legend,.mark,.butang{font-family:"Baloo 2","Figtree",sans-serif}
+.hero h1{letter-spacing:-.015em}
+.butang{background:#FFC81E;color:#1B1640;border:2px solid #1B1640;box-shadow:0 4px 0 #1B1640;border-radius:18px}
 </style>
 </head>
 <body>
 <header class="nav"><div class="wrap">
-  <a class="mark" href="../" aria-label="NaikGred, laman utama"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="38" width="12" height="18" rx="4.5" fill="#86CEBD"/><rect x="22" y="27" width="12" height="29" rx="4.5" fill="#0C6B5E"/><path d="M38 20 L32.6 20 Q30 20 31.6 18 L41.8 6 Q44 3.4 46.2 6 L56.4 18 Q58 20 55.4 20 L50 20 L50 51.5 Q50 56 45.5 56 L42.5 56 Q38 56 38 51.5 Z" fill="#F0A62F"/></svg>Naik<span>Gred</span></a>
+  <a class="mark" href="../" aria-label="NaikGred, laman utama"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="38" width="12" height="18" rx="4.5" fill="#B79CFF"/><rect x="22" y="27" width="12" height="29" rx="4.5" fill="#fff"/><path d="M38 20 L32.6 20 Q30 20 31.6 18 L41.8 6 Q44 3.4 46.2 6 L56.4 18 Q58 20 55.4 20 L50 20 L50 51.5 Q50 56 45.5 56 L42.5 56 Q38 56 38 51.5 Z" fill="#FFC81E"/></svg>Naik<span>Gred</span></a>
 </div></header>
 
 <main>
