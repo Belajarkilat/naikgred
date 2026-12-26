@@ -63,6 +63,8 @@ button{border:0;background:none;text-align:left}
 @media (prefers-reduced-motion:no-preference){.skrin.on{animation:m .22s ease-out}@keyframes m{from{transform:translateX(14px)}}}
 [hidden]{display:none!important}
 .sub i{display:grid;place-items:center;background:var(--w)}.sub i img{width:88px;height:88px;object-fit:contain;mix-blend-mode:normal}
+.jamin{background:#D8F5EA;color:#00563D;border-radius:12px;padding:10px 12px;font-size:14.5px;font-weight:600;margin:0 0 14px}
+.suara,.siapa{margin:18px 0 0}.suara{background:#fff;border-left:5px solid #FFC81E;border-radius:0 16px 16px 0;padding:14px 16px}.suara blockquote{margin:0;font-weight:600}.suara figcaption,.siapa{font-size:14px;color:var(--redup)}.siapa a{color:#5423DB}
 .terma{font-size:14px;color:var(--redup);margin:0 0 14px!important}
 .tajuk2{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px}.tajuk2 h1{margin:0}.tajuk2 img{width:64px;height:64px;background:#fff;border-radius:18px;padding:7px;flex:none}
 #bhs{position:absolute;top:18px;right:20px;color:#fff;text-align:center;font-weight:700}
@@ -111,8 +113,10 @@ select{width:100%;min-height:48px;margin-top:4px;border:2px solid var(--garis);b
  <div class="isi">
   <div class="harga"><div class="b" data-t="p.guru">Guru</div><strong id="hGuru"></strong> <span data-t="h.satu">setahun, satu subjek</span><ul id="hGuruL"></ul><p class="terma" id="hgT"></p>
    <div class="pilih"><label><span data-t="h.subjek">Subjek</span><select id="pSub"></select></label><label><span data-t="h.ting">Tingkatan</span><select id="pTing"><option value="rendah">1–3</option><option value="atas">4–5</option></select></label></div>
-   <a class="cta" id="beli" data-jejak="beli"></a><p data-t="h.fpx">Bayar melalui FPX (caj FPX RM1).</p></div>
-  <div class="harga"><div class="b" data-t="p.ibubapa">Ibu bapa</div><strong id="hAnak"></strong> <span data-t="h.tahun">setahun</span><ul id="hAnakL"></ul><p class="terma" id="haT"></p><a class="cta" id="daftarAnak" data-jejak="anak-landing" data-t="h.daftar">Daftar anak saya</a></div>
+   <div class="jamin" data-t="h.jamin">Bayaran balik penuh dalam 7 hari, tanpa perlu beri sebab. Tiada caj automatik tahun depan.</div><a class="cta" id="beli" data-jejak="beli"></a><p data-t="h.fpx">Bayar melalui FPX (caj FPX RM1).</p></div>
+  <div class="harga"><div class="b" data-t="p.ibubapa">Ibu bapa</div><strong id="hAnak"></strong> <span data-t="h.tahun">setahun</span><ul id="hAnakL"></ul><p class="terma" id="haT"></p><div class="jamin" data-t="h.jamin">Bayaran balik penuh dalam 7 hari, tanpa perlu beri sebab. Tiada caj automatik tahun depan.</div><a class="cta" id="beliAnak" data-jejak="beli-keluarga"></a><a class="dua" id="daftarAnak" data-jejak="anak-daftar" data-t="h.cubaAnak">Cuba percuma dulu</a><p data-t="h.fpx">Bayar melalui FPX (caj FPX RM1).</p><a class="pautan" href="/anak/" data-jejak="anak-landing" data-t="h.lagi">Apa yang ibu bapa nampak?</a></div>
+  <figure class="suara"><blockquote data-t="h.suara">“Interaktif, soalan yang banyak sesuai untuk latih tubi dan murid suka kerana paparan Jejak TP jelas dan tidak terlalu padat.”</blockquote><figcaption data-t="h.suaraS">Guru Sains, sekolah menengah</figcaption></figure>
+  <p class="siapa"><b data-t="h.siapa">Dibina oleh Cikgu Nani, guru Sains.</b> <span data-t="h.siapaP">NaikGred bermula di kelas beliau sendiri.</span> <a href="/guru/" data-t="h.siapaL">Baca cerita kami</a></p>
  </div>
 </section>
 
@@ -142,9 +146,9 @@ var T={ms:{"u.h":"Siapa yang guna hari ini?","u.p":"Tekan satu. Terus mula, tak 
 "p.murid":"Murid","p.guru":"Guru","p.ibubapa":"Ibu bapa","s.h":"Simpan di telefon","s.p":"Buka macam apps lain, percuma",
 "sb.h":"Nak buat subjek apa?","sb.a":"Tingkatan 1–3","sb.b":"Tingkatan 4–5",dk:"DK 2027",t45:"Tingkatan 4 dan 5",
 "t.h":"Tingkatan berapa?","t.mula":"Mula di sini",bab:"Bab",percuma:"Percuma",mula:"Mula Bab 1",mula2:"Mula Bab 2","sb.murid":"Nak buat subjek apa?","sb.guru":"Cikgu ajar subjek apa?","sb.ibubapa":"Anak nak buat subjek apa?",demo:"Lihat kelas contoh",kelas:"Daftar kelas saya",anak:"Daftar anak saya",kod:"Ada kod kelas?",cuba:"Cuba Bab 1 dulu",
-"h.h":"Bab 1 dan 2 percuma","h.p":"Semua subjek. Bayar bila nak bab seterusnya.","h.satu":"setahun, satu subjek","h.tahun":"setahun","h.subjek":"Subjek","h.ting":"Tingkatan","h.fpx":"Bayar melalui FPX (caj FPX RM1).","h.daftar":"Daftar anak saya",langgan:"Langgan",
-hg:["TP dan ulasan PBD sedia dieksport","Guru semak dan sahkan TP"],hgT:"Naik ke RM59 pada 1 Januari 2027. Langgan sekarang, harga kekal RM23 selagi disambung dalam 30 hari selepas tamat.",haT:"Naik ke RM59 pada 1 Januari 2027.",
-ha:["Markah setiap bab","Bab paling lemah dan apa nak buat minggu ini"],
+"h.h":"Bab 1 dan 2 percuma","h.p":"Semua subjek. Bayar bila nak bab seterusnya.","h.satu":"setahun, satu subjek","h.tahun":"setahun","h.subjek":"Subjek","h.ting":"Tingkatan","h.jamin":"Bayaran balik penuh dalam 7 hari, tanpa perlu beri sebab. Tiada caj automatik tahun depan.","h.cubaAnak":"Cuba percuma dulu","h.lagi":"Apa yang ibu bapa nampak?","h.suara":"“Interaktif, soalan yang banyak sesuai untuk latih tubi dan murid suka kerana paparan Jejak TP jelas dan tidak terlalu padat.”","h.suaraS":"Guru Sains, sekolah menengah","h.siapa":"Dibina oleh Cikgu Nani, guru Sains.","h.siapaP":"NaikGred bermula di kelas beliau sendiri.","h.siapaL":"Baca cerita kami","h.fpx":"Bayar melalui FPX (caj FPX RM1).","h.daftar":"Daftar anak saya",langgan:"Langgan",
+hg:["TP dan ulasan PBD sedia dieksport","Guru semak dan sahkan TP","5 kelas, 60 murid setiap kelas"],hgT:"Naik ke RM59 pada 1 Januari 2027. Langgan sekarang, harga kekal RM23 selagi disambung dalam 30 hari selepas tamat.",haT:"Naik ke RM59 pada 1 Januari 2027.",
+ha:["5 anak, 7 subjek, semua bab","Markah setiap bab","Bab paling lemah dan apa nak buat minggu ini"],
 "a.h":"Log masuk ikut peranan","a.guru":"Kelas, TP dan laporan","a.ibubapa":"Papan anak, semua subjek","a.tanya":"Tanya kami","a.pilih":"Subjek yang cikgu ajar","a.masuk":"Buka ruang guru","a.tentang":"Tentang NaikGred","a.privasi":"Privasi","a.terma":"Terma",
 "m.utama":"Utama","m.subjek":"Subjek","m.harga":"Harga","m.akaun":"Akaun",kembali:"Kembali",
 ios:"Tekan butang Kongsi, kemudian pilih “Add to Home Screen”.",droid:"Buka menu pelayar (⋮), kemudian pilih “Tambah ke skrin utama”.",siap:"Siap. Ikon NaikGred ada di telefon.",
@@ -154,9 +158,9 @@ en:{"u.h":"Who is using this today?","u.p":"Tap one. Start right away, no sign-u
 "p.murid":"Student","p.guru":"Teacher","p.ibubapa":"Parent","s.h":"Save to your phone","s.p":"Opens like any other app, free",
 "sb.h":"Which subject?","sb.a":"Form 1–3","sb.b":"Form 4–5",dk:"DK 2027",t45:"Form 4 and 5",
 "t.h":"Which form?","t.mula":"Start here",bab:"Chapter",percuma:"Free",mula:"Start Chapter 1",mula2:"Start Chapter 2","sb.murid":"Which subject?","sb.guru":"Which subject do you teach?","sb.ibubapa":"Which subject for your child?",demo:"See a sample class",kelas:"Set up my class",anak:"Register my child",kod:"Have a class code?",cuba:"Try Chapter 1 first",
-"h.h":"Chapters 1 and 2 are free","h.p":"Every subject. Pay when you want the next chapters.","h.satu":"a year, one subject","h.tahun":"a year","h.subjek":"Subject","h.ting":"Form","h.fpx":"Pay by FPX (RM1 FPX fee).","h.daftar":"Register my child",langgan:"Subscribe for",
-hg:["TP and PBD comments ready to export","The teacher checks and confirms each TP"],hgT:"Goes up to RM59 on 1 January 2027. Subscribe now and stay on RM23 as long as you renew within 30 days of expiry.",haT:"Goes up to RM59 on 1 January 2027.",
-ha:["Marks for every chapter","The weakest chapter and what to do this week"],
+"h.h":"Chapters 1 and 2 are free","h.p":"Every subject. Pay when you want the next chapters.","h.satu":"a year, one subject","h.tahun":"a year","h.subjek":"Subject","h.ting":"Form","h.jamin":"Full refund within 7 days, no reason needed. No automatic charge next year.","h.cubaAnak":"Try it free first","h.lagi":"What do parents see?","h.suara":"“Interactive, plenty of questions for drilling, and students like it because the Jejak TP display is clear and not cluttered.”","h.suaraS":"Science teacher, secondary school","h.siapa":"Built by Cikgu Nani, a Science teacher.","h.siapaP":"NaikGred started in her own classroom.","h.siapaL":"Read our story","h.fpx":"Pay by FPX (RM1 FPX fee).","h.daftar":"Register my child",langgan:"Subscribe for",
+hg:["TP and PBD comments ready to export","The teacher checks and confirms each TP","5 classes, 60 students per class"],hgT:"Goes up to RM59 on 1 January 2027. Subscribe now and stay on RM23 as long as you renew within 30 days of expiry.",haT:"Goes up to RM59 on 1 January 2027.",
+ha:["5 children, 7 subjects, every chapter","Marks for every chapter","The weakest chapter and what to do this week"],
 "a.h":"Log in by role","a.guru":"Classes, TP and reports","a.ibubapa":"Your child's board, every subject","a.tanya":"Ask us","a.pilih":"Subject you teach","a.masuk":"Open teacher area","a.tentang":"About NaikGred","a.privasi":"Privacy","a.terma":"Terms",
 "m.utama":"Home","m.subjek":"Subjects","m.harga":"Price","m.akaun":"Account",kembali:"Back",
 ios:"Tap the Share button, then choose “Add to Home Screen”.",droid:"Open the browser menu (⋮), then choose “Add to Home screen”.",siap:"Done. The NaikGred icon is on your phone.",
@@ -203,12 +207,12 @@ function lukis(){var L=T[bhs],k=S[iS][0];document.documentElement.lang=bhs;
  $("tPilih").innerHTML=[1,2,3,4,5].map(function(t){var on=t===ting;return '<button '+(S[iS][3].indexOf(t)<0?"disabled ":"")+(on?'class="on" ':"")+'aria-pressed="'+on+'" data-ting="'+t+'" aria-label="'+(bhs==="ms"?"Tingkatan ":"Form ")+t+'">'+t+'</button>'}).join("");
  $("tIkon").src="/aset/ikon-"+k+".svg";$("tTiga").hidden=peranan!=="murid";$("sbTajuk").textContent=L["sb."+peranan];
  if(peranan==="guru"){pautan($("tMula"),app(k,"daftar"),L.kelas,"daftar-"+k);pautan($("tDua"),app(k,"demo=cikgu&bab="+babId(1)),L.demo,"demo-"+k)}
- else if(peranan==="ibubapa"){pautan($("tMula"),app(k,"keluarga=1"),L.anak,"anak-"+k);pautan($("tDua"),app(k,"main&bab="+babId(1)),L.cuba,"cuba-"+k)}
+ else if(peranan==="ibubapa"){pautan($("tMula"),"/anak/papan/?daftar=1&dari="+DARI,L.anak,"anak-"+k);pautan($("tDua"),app(k,"main&bab="+babId(1)),L.cuba,"cuba-"+k)}
  else{pautan($("tMula"),app(k,"main&bab="+babId(1)),L.mula,"mula-"+k);pautan($("tDua"),app(k,"main&bab="+babId(2)),L.mula2,"mula2-"+k);pautan($("tTiga"),"https://jejaktp"+k+".naikgred.com/?dari="+DARI,L.kod,"kod-"+k)}
  var hg=LEPAS?"RM59":"RM23";$("hGuru").textContent=hg;$("hAnak").textContent=LEPAS?"RM59":"RM32";
  senarai("hGuruL",L.hg);senarai("hAnakL",L.ha);$("hgT").textContent=LEPAS?"":L.hgT;$("haT").textContent=LEPAS?"":L.haT;
  ["pSub","aSub"].forEach(function(id){var v=$(id).value||k;$(id).innerHTML=S.map(function(s,i){return '<option value="'+s[0]+'">'+L.S[i]+'</option>'}).join("");$(id).value=v});
- $("daftarAnak").href="/anak/?dari="+DARI;kemasBeli()}
+ $("daftarAnak").href="/anak/papan/?daftar=1&dari="+DARI;pautan($("beliAnak"),"/anak/papan/?daftar=1&langgan=1&dari="+DARI,L.langgan+" "+(LEPAS?"RM59":"RM32"),"beli-keluarga");kemasBeli()}
 function kemasBeli(){var k=$("pSub").value,atas=["kimia","fizik","biologi"].indexOf(k)>=0;$("pTing").options[0].disabled=atas;if(atas)$("pTing").value="atas";
  pautan($("beli"),app(k,"cikgu&naik="+$("pTing").value),T[bhs].langgan+" "+(LEPAS?"RM59":"RM23"),"beli-"+k+"-"+$("pTing").value);$("aGuru").href=app($("aSub").value,"cikgu")}
 $("pSub").onchange=$("pTing").onchange=$("aSub").onchange=kemasBeli;
