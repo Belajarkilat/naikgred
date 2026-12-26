@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Anak NaikGred · Papan keluarga</title>
-<meta name="description" content="Satu skrin untuk lihat kemajuan anak dalam 7 subjek KSSM: Sains, Matematik, Sejarah, English, Kimia, Fizik dan Biologi.">
+<meta name="description" content="Satu skrin untuk lihat kemajuan anak dalam 8 subjek KSSM: Sains, Matematik, Sejarah, English, Kimia, Fizik, Biologi dan Geografi.">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://naikgred.com/anak/papan/">
 <meta name="theme-color" content="#6C35FF">
@@ -122,8 +122,8 @@ header.atas .pautan{color:#fff}
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/dist/umd/supabase.js"></script>
 <script>
-/* Papan Anak NaikGred (12 Dis 2026). Satu log masuk, satu skrin untuk 7 subjek.
-   Log masuk di projek Sains (cqokow). Data 7 subjek dari fungsi tepi kel-masuk (mod papan/daftar/tambah).
+/* Papan Anak NaikGred (12 Dis 2026). Satu log masuk, satu skrin untuk 8 subjek.
+   Log masuk di projek Sains (cqokow). Data 8 subjek dari fungsi tepi kel-masuk (mod papan/daftar/tambah).
    Tekan subjek -> kel-masuk mod ibu -> app subjek #kel_th (log masuk automatik). */
 (function(){
 "use strict";
@@ -137,13 +137,14 @@ var SUB=[
   {a:"je",n:"English",i:"🔤",u:"https://jejaktpenglish.naikgred.com"},
   {a:"jk",n:"Kimia",i:"⚗️",u:"https://jejaktpkimia.naikgred.com"},
   {a:"jf",n:"Fizik",i:"🧲",u:"https://jejaktpfizik.naikgred.com"},
-  {a:"jb",n:"Biologi",i:"🧬",u:"https://jejaktpbiologi.naikgred.com"}];
+  {a:"jb",n:"Biologi",i:"🧬",u:"https://jejaktpbiologi.naikgred.com"},
+  {a:"jg",n:"Geografi",i:"🌍",u:"https://jejaktpgeografi.naikgred.com"}];
 var SB=supabase.createClient(AWAN.url,AWAN.kunci,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:"pkce",storageKey:"ng-papan"}});
 var SESI=null, DATA=null, BAB={}, UTAMA=document.getElementById("utama"), KELUAR=document.getElementById("keluar");
 var DARI=(function(){ try{ var d=new URL(location.href).searchParams.get("dari"); if(d){ localStorage.setItem("ng-dari",d.slice(0,60)); return d; } return localStorage.getItem("ng-dari")||""; }catch(e){ return ""; } })();
 var ASAL=location.origin+location.pathname;
 
-fetch("bab.json",{cache:"force-cache"}).then(function(r){ return r.json(); }).then(function(j){ BAB=j||{}; if(DATA) papar(); }).catch(function(){});
+fetch("bab.json?v=2",{cache:"force-cache"}).then(function(r){ return r.json(); }).then(function(j){ BAB=j||{}; if(DATA) papar(); }).catch(function(){});
 
 function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
 function el(t,c,h){ var e=document.createElement(t); if(c) e.className=c; if(h!=null) e.innerHTML=h; return e; }
@@ -170,9 +171,9 @@ function hargaKel(){ return Date.now()<Date.parse("2027-01-01T00:00:00+08:00")?"
 function skrinMasuk(mod, mesej){
   mod=mod||"daftar"; kosong(); KELUAR.hidden=true;
   var k=el("section","kad");
-  if(mahuLanggan()) UTAMA.appendChild(el("div","pakej",'<b>Anak NaikGred Keluarga</b><strong>'+hargaKel()+' setahun</strong><span>5 anak, 7 subjek, semua bab. Daftar atau log masuk dulu, kemudian bayar. Bayaran balik penuh dalam 7 hari.</span>'));
+  if(mahuLanggan()) UTAMA.appendChild(el("div","pakej",'<b>Anak NaikGred Keluarga</b><strong>'+hargaKel()+' setahun</strong><span>5 anak, 8 subjek, semua bab. Daftar atau log masuk dulu, kemudian bayar. Bayaran balik penuh dalam 7 hari.</span>'));
   k.appendChild(el("h1",null,mod==="daftar"?(mahuLanggan()?"Daftar akaun":"Daftar percuma"):"Log masuk"));
-  k.appendChild(el("p","nota","Satu akaun untuk 7 subjek: Sains, Matematik, Sejarah, English, Kimia, Fizik dan Biologi. Percuma untuk seorang anak (Bab 1 dan 2 setiap tingkatan)."));
+  k.appendChild(el("p","nota","Satu akaun untuk 8 subjek: Sains, Matematik, Sejarah, English, Kimia, Fizik, Biologi dan Geografi. Percuma untuk seorang anak (Bab 1 dan 2 setiap tingkatan)."));
   var g=el("button","btn google penuh",'<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Teruskan dengan Google');
   g.type="button"; g.style.marginTop="16px";
   g.onclick=function(){ g.disabled=true; SB.auth.signInWithOAuth({provider:"google",options:{redirectTo:ASAL}}).then(function(r){ if(r.error){ g.disabled=false; tunjukRalat(r.error); } }); };
@@ -223,20 +224,20 @@ function skrinDaftar(){
   var md=(SESI.user&&SESI.user.user_metadata)||{};
   var k=el("section","kad");
   k.appendChild(el("h1",null,"Satu langkah lagi"));
-  k.appendChild(el("p","nota","Akaun anda akan terus dibuka untuk 7 subjek. Anak boleh ditambah kemudian."));
+  k.appendChild(el("p","nota","Akaun anda akan terus dibuka untuk 8 subjek. Anak boleh ditambah kemudian."));
   var f=el("form"); f.noValidate=true;
   f.innerHTML='<label for="nama">Nama anda</label><input id="nama" type="text" autocomplete="name" maxlength="60" required>'+
     '<label for="anak">Nama anak (nama panggilan pun boleh)</label><input id="anak" type="text" autocomplete="off" maxlength="40" required>';
   f.nama.value=md.full_name||md.name||md.nama||"";
-  var b=el("button","btn penuh","Buka 7 subjek"); b.type="submit"; b.style.marginTop="16px"; f.appendChild(b);
+  var b=el("button","btn penuh","Buka 8 subjek"); b.type="submit"; b.style.marginTop="16px"; f.appendChild(b);
   var kotak=el("div"); f.appendChild(kotak);
   f.onsubmit=function(ev){
     ev.preventDefault();
     var nama=f.nama.value.trim(), anak=f.anak.value.trim();
     if(!nama||!anak){ kotak.innerHTML='<p class="ralat">Isi nama anda dan nama anak.</p>'; return; }
-    b.disabled=true; b.textContent="Menyediakan 7 subjek…";
+    b.disabled=true; b.textContent="Menyediakan 8 subjek…";
     panggil({mod:"daftar",nama:nama,anak:anak}).then(function(j){ DATA=j; ping("anak-klik","papan-daftar"); papar(); })
-      .catch(function(e){ b.disabled=false; b.textContent="Buka 7 subjek"; kotak.innerHTML=""; kotak.appendChild(el("p","ralat",esc(ralatTeks(e)))); });
+      .catch(function(e){ b.disabled=false; b.textContent="Buka 8 subjek"; kotak.innerHTML=""; kotak.appendChild(el("p","ralat",esc(ralatTeks(e)))); });
   };
   k.appendChild(f); UTAMA.appendChild(k); f.nama.value?f.anak.focus():f.nama.focus();
 }
@@ -256,7 +257,8 @@ function labelBab(id){
   var m=/^[a-z](\d)b(\d+)$/.exec(id||""); if(!m) return id;
   var n=BAB[id]||"";
   if(/^Unit\s|^Grammar/i.test(n)) return "T"+m[1]+" · "+n;
-  return "T"+m[1]+" Bab "+m[2]+(n?" · "+n:"");
+  var kp=m[1]==="1"&&+m[2]>20;   /* Tingkatan 1 DK 2027 bermula b21 */
+  return "T"+m[1]+(kp?" (DK 2027) Bab "+(+m[2]-20):" Bab "+m[2])+(n?" · "+n:"");
 }
 function labelMarkah(m){ return m>=80?{t:"Cemerlang",w:"var(--hijau)"}:m>=60?{t:"Baik",w:"var(--hijau2)"}:m>=40?{t:"Sederhana",w:"var(--kuning)"}:{t:"Perlu bantuan",w:"var(--merah)"}; }
 function status(ms){
@@ -299,21 +301,21 @@ function papar(){
     (d.premium?'<span class="lencana">Premium aktif hingga '+esc(tarikh(d.premium))+'</span>':'<span class="lencana">Akaun percuma · seorang anak, Bab 1 dan 2</span>')));
   kp.appendChild(kep);
   kp.appendChild(el("p","nota","Tekan subjek untuk membukanya. Tidak perlu log masuk semula."));
-  var g=el("nav","subjek"); g.setAttribute("aria-label","7 subjek");
+  var g=el("nav","subjek"); g.setAttribute("aria-label","8 subjek");
   SUB.forEach(function(s){ g.appendChild(pautanSub(s.a,'<span class="i" aria-hidden="true">'+s.i+'</span>'+esc(s.n))); });
   kp.appendChild(g);
   UTAMA.appendChild(kp);
 
   var mahu=mahuLanggan()&&!d.premium; if(mahu) UTAMA.appendChild(kadLanggan(anak.length));
   if(!anak.length){
-    var k0=el("section","kad"); k0.appendChild(el("h2",null,"Tambah anak")); k0.appendChild(el("p","nota","Tambah anak untuk mula melihat kemajuannya dalam 7 subjek."));
+    var k0=el("section","kad"); k0.appendChild(el("h2",null,"Tambah anak")); k0.appendChild(el("p","nota","Tambah anak untuk mula melihat kemajuannya dalam 8 subjek."));
     k0.appendChild(borangTambah()); UTAMA.appendChild(k0);
   }
   anak.forEach(function(a,i){ UTAMA.appendChild(kadAnak(a,i)); });
 
   var had=d.premium?5:1;
   if(anak.length&&anak.length<had){
-    var kt=el("section","kad"); kt.appendChild(el("h2",null,"Tambah anak")); kt.appendChild(el("p","nota","Sehingga 5 anak dalam satu akaun. Anak baharu terus muncul dalam 7 subjek."));
+    var kt=el("section","kad"); kt.appendChild(el("h2",null,"Tambah anak")); kt.appendChild(el("p","nota","Sehingga 5 anak dalam satu akaun. Anak baharu terus muncul dalam 8 subjek."));
     kt.appendChild(borangTambah()); UTAMA.appendChild(kt);
   }
   if(!d.premium&&!mahu) UTAMA.appendChild(kadLanggan(anak.length));
@@ -383,9 +385,9 @@ function borangTambah(){
 function kadLanggan(bil){
   var awal=Date.now()<new Date("2027-01-01T00:00:00+08:00").getTime();
   var k=el("section","kad");
-  k.appendChild(el("h2",null,"Buka semua bab, 7 subjek"));
-  k.appendChild(el("p","nota",awal?"Harga <i>Early Bird</i> RM32 setahun sehingga 31 Dis 2026, untuk sehingga 5 anak dan semua bab Tingkatan 1 hingga 5 dalam 7 subjek. Kekal RM32 setiap tahun selagi langganan tidak terputus. Bayaran balik penuh dalam 7 hari."
-    :"RM59 setahun untuk sehingga 5 anak dan semua bab Tingkatan 1 hingga 5 dalam 7 subjek. Bayaran balik penuh dalam 7 hari."));
+  k.appendChild(el("h2",null,"Buka semua bab, 8 subjek"));
+  k.appendChild(el("p","nota",awal?"Harga <i>Early Bird</i> RM32 setahun sehingga 31 Dis 2026, untuk sehingga 5 anak dan semua bab Tingkatan 1 hingga 5 dalam 8 subjek. Kekal RM32 setiap tahun selagi langganan tidak terputus. Bayaran balik penuh dalam 7 hari."
+    :"RM59 setahun untuk sehingga 5 anak dan semua bab Tingkatan 1 hingga 5 dalam 8 subjek. Bayaran balik penuh dalam 7 hari."));
   var b=el("a","btn penuh",awal?"Langgan RM32 setahun":"Langgan RM59 setahun"); b.href="https://jejaktpsains.naikgred.com/?keluarga=1"; b.style.marginTop="14px";
   b.addEventListener("click",function(ev){ ev.preventDefault(); ping("anak-klik","papan-langgan"); try{ localStorage.removeItem("ng-langgan"); }catch(e){} bukaSubjek("lo",b,true); });
   k.appendChild(b);
@@ -404,7 +406,7 @@ function ping(jenis, nota){
 
 /* ---------- Mula ---------- */
 function muat(){
-  kosong(); UTAMA.appendChild(el("p","memuat","Memuatkan 7 subjek…"));
+  kosong(); UTAMA.appendChild(el("p","memuat","Memuatkan 8 subjek…"));
   panggil({mod:"papan"}).then(function(j){
     if(!j.keluarga) return skrinDaftar();
     DATA=j; papar();
