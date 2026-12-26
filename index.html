@@ -165,7 +165,7 @@ ha:["5 children, 8 subjects, every chapter","Marks for every chapter","The weake
 "m.utama":"Home","m.subjek":"Subjects","m.harga":"Price","m.akaun":"Account",kembali:"Back",
 ios:"Tap the Share button, then choose “Add to Home Screen”.",droid:"Open the browser menu (⋮), then choose “Add to Home screen”.",siap:"Done. The NaikGred icon is on your phone.",
 S:["Science","Mathematics","History","English","Chemistry","Physics","Biology","Geography"]}};
-var S=[["sains","t","#BFEFE4",[1,2,3,4,5]],["math","m","#CFE0FF",[1,2,3,4,5]],["sejarah","s","#FFE2B8",[1,2,3,4,5]],["english","e","#E0D6FF",[1,2,3,4,5]],["kimia","k","#FFD3C9",[4,5]],["fizik","f","#CCD9FF",[4,5]],["biologi","b","#D8F0C4",[4,5]],["geografi","g","#CDEBFF",[1]]];
+var S=[["sains","t","#BFEFE4",[1,2,3,4,5]],["math","m","#CFE0FF",[1,2,3,4,5]],["sejarah","s","#FFE2B8",[1,2,3,4,5]],["english","e","#E0D6FF",[1,2,3,4,5]],["kimia","k","#FFD3C9",[4,5]],["fizik","f","#CCD9FF",[4,5]],["biologi","b","#D8F0C4",[4,5]],["geografi","g","#CDEBFF",[1,2,3,4,5]]];
 /* Kod ?dari yang membawa pelawat ke sini diteruskan ke app supaya sumber guru kekal tepat. */
 var DARI=(function(){var m=/[?&]dari=([^&#]*)/.exec(location.search);try{return m?decodeURIComponent(m[1]).toLowerCase().replace(/[^a-z0-9-]/g,"").slice(0,30)||"web":"web"}catch(e){return "web"}})();
 var LEPAS=Date.now()>=Date.parse("2027-01-01T00:00:00+08:00");   /* harga bertukar sendiri pada 1 Jan 2027 */
@@ -213,7 +213,7 @@ function lukis(){var L=T[bhs],k=S[iS][0];document.documentElement.lang=bhs;
  senarai("hGuruL",L.hg);senarai("hAnakL",L.ha);$("hgT").textContent=LEPAS?"":L.hgT;$("haT").textContent=LEPAS?"":L.haT;
  ["pSub","aSub"].forEach(function(id){var v=$(id).value||k;$(id).innerHTML=S.map(function(s,i){return '<option value="'+s[0]+'">'+L.S[i]+'</option>'}).join("");$(id).value=v});
  $("daftarAnak").href="/anak/papan/?daftar=1&dari="+DARI;pautan($("beliAnak"),"/anak/papan/?daftar=1&langgan=1&dari="+DARI,L.langgan+" "+(LEPAS?"RM59":"RM32"),"beli-keluarga");kemasBeli()}
-function kemasBeli(){var k=$("pSub").value,atas=["kimia","fizik","biologi"].indexOf(k)>=0;var rendah=k==="geografi";$("pTing").options[0].disabled=atas;$("pTing").options[1].disabled=rendah;$("pTing").options[0].textContent=rendah?"1":"1–3";if(atas)$("pTing").value="atas";if(rendah)$("pTing").value="rendah";
+function kemasBeli(){var k=$("pSub").value,atas=["kimia","fizik","biologi"].indexOf(k)>=0;$("pTing").options[0].disabled=atas;if(atas)$("pTing").value="atas";
  pautan($("beli"),app(k,"cikgu&naik="+$("pTing").value),T[bhs].langgan+" "+(LEPAS?"RM59":"RM23"),"beli-"+k+"-"+$("pTing").value);$("aGuru").href=app($("aSub").value,"cikgu")}
 $("pSub").onchange=$("pTing").onchange=$("aSub").onchange=kemasBeli;
 
