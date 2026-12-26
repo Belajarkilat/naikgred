@@ -9,6 +9,7 @@
 
 ## Halaman
 - [Laman utama](https://naikgred.com/)
+- [NaikGred untuk guru, dengan soalan lazim](https://naikgred.com/guru/)
 - [Anak NaikGred untuk ibu bapa](https://naikgred.com/anak/)
 - [Jejak TP Sains](https://jejaktpsains.naikgred.com/landing.html) dan [contoh soalan setiap bab](https://jejaktpsains.naikgred.com/bab/)
 - [Jejak TP Matematik](https://jejaktpmath.naikgred.com/landing.html) dan [contoh soalan setiap bab](https://jejaktpmath.naikgred.com/bab/)

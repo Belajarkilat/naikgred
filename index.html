@@ -1,1342 +1,235 @@
 <!doctype html>
-<html lang="ms">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>NaikGred: tahu bab yang sudah dikuasai dan yang masih lemah</title>
-<meta name="description" content="NaikGred membina alat pembelajaran mengikut DSKP untuk guru dan ibu bapa di Malaysia. Sains, Matematik, Sejarah dan Bahasa Inggeris KSSM, Tingkatan 1 hingga 5.">
+<html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>NaikGred: latihan setiap bab untuk murid, TP untuk guru</title>
+<meta name="description" content="Pilih subjek, terus mula. Latihan Tingkatan 1 hingga 5 untuk murid, cadangan TP dan PBD untuk guru, markah anak untuk ibu bapa. Bab 1 dan 2 percuma.">
 <link rel="canonical" href="https://naikgred.com/">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://naikgred.com/">
-<meta property="og:title" content="NaikGred: naik satu bab demi satu bab">
-<meta property="og:description" content="Murid berlatih sambil bermain. Guru dan ibu bapa nampak bab yang sudah dikuasai dan bab yang masih lemah.">
-<meta property="og:locale" content="ms_MY">
-<meta property="og:image" content="https://naikgred.com/aset/og-naikgred.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#FFFFFF">
-<link rel="icon" href="aset/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="aset/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<meta property="og:type" content="website"><meta property="og:url" content="https://naikgred.com/"><meta property="og:title" content="NaikGred: pilih subjek, terus mula"><meta property="og:description" content="Bab 1 dan 2 percuma untuk semua subjek, Tingkatan 1 hingga 5."><meta property="og:locale" content="ms_MY">
+<meta property="og:image" content="https://naikgred.com/aset/og-naikgred-ungu.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#6C35FF"><meta name="color-scheme" content="light">
+<link rel="icon" href="/aset/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/aset/apple-touch-icon.png"><link rel="manifest" href="/app.webmanifest"><meta name="apple-mobile-web-app-title" content="NaikGred">
+<link rel="stylesheet" href="/aset/fon/fon.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://naikgred.com/#org","name":"NaikGred","url":"https://naikgred.com/","logo":"https://naikgred.com/aset/apple-touch-icon.png","sameAs":["https://www.facebook.com/NaikGred","https://www.instagram.com/naikgred/"],"description":"NaikGred membina alat pembelajaran untuk guru dan ibu bapa di Malaysia. Sains, Matematik, Sejarah, English, Kimia, Fizik dan Biologi, Tingkatan 1 hingga 5."},{"@type":"WebSite","@id":"https://naikgred.com/#web","url":"https://naikgred.com/","name":"NaikGred","inLanguage":"ms","publisher":{"@id":"https://naikgred.com/#org"}}]}</script>
 <style>
-/* Susun atur: babak 3D tetap di belakang (desktop), panel kandungan skrol di depan; di telefon 3D hanya di hero. */
-:root{
-  --bg:#F3F6F4; --ink:#13201B; --mute:#56645E; --garis:#DCE4E0; --panel:rgba(255,255,255,.86);
-  --hijau:#0C6B5E; --hijau2:#14A38B; --emas:#E0A526; --meja:#E6ECE8;
-  --sains:#14A38B; --math:#2F6FD6; --sejarah:#C9822B; --english:#6B54D6; --kimia:#B8432F; --fizik:#2D4FA0; --biologi:#4F8A2B; --anak:#D9577E; --planner:#47605A;
-  --f-papar:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --f-data:"JetBrains Mono",ui-monospace,Consolas,monospace;
-}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0C1311; --ink:#EAF2EE; --mute:#97A7A0; --garis:#22302B; --panel:rgba(18,28,25,.86); --meja:#1A2522; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#0C1311; --ink:#EAF2EE; --mute:#97A7A0; --garis:#22302B; --panel:rgba(18,28,25,.86); --meja:#1A2522; color-scheme:dark}
-
-*{box-sizing:border-box}
+:root{--ungu:#6C35FF;--ungu2:#5423DB;--kuning:#FFC81E;--ink:#1B1640;--redup:#5A5578;--cair:#F4F1FF;--garis:#DDD5FB;--hijau:#00875F}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font:500 16px/1.45 Figtree,system-ui,sans-serif;color:var(--ink);background:var(--cair)}
+h1,h2,.b{font-family:"Baloo 2",Figtree,sans-serif;font-weight:800;line-height:1.08;letter-spacing:-.01em;text-wrap:balance}
+button,a{font:inherit;color:inherit;text-decoration:none;cursor:pointer}
+button{border:0;background:none;text-align:left}
+:focus-visible{outline:3px solid var(--kuning);outline-offset:2px}
+.app{max-width:480px;overflow-x:clip;min-height:100dvh;margin:auto;background:var(--cair);display:flex;flex-direction:column;position:relative}
+.skrin{display:none;flex:1;padding-bottom:104px}.skrin.on{display:block}
+.atas{background:var(--ungu);color:#fff;padding:18px 20px 30px;border-radius:0 0 28px 28px}
+.bar{display:flex;align-items:center;gap:10px;min-height:44px}
+.bar .nama{font-size:23px;flex:1}
+.bulat{width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.16);display:grid;place-items:center;flex:none}
+.atas h1{font-size:34px;margin-top:18px}.atas p{margin-top:8px;color:#EDE6FF}
+.isi{padding:20px}
+.kad{display:flex;align-items:center;gap:14px;width:100%;background:#fff;border:2px solid var(--ink);border-radius:20px;padding:14px;box-shadow:0 4px 0 var(--ink);margin-bottom:16px;min-height:88px}
+.kad:active,.sub:active,.cta:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.kad .b{font-size:21px;display:block}.kad small{font-size:14.5px;color:var(--redup);display:block;margin-top:2px}
+.kad>span:nth-child(2){flex:1}
+.ikon{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;flex:none}
+.kad.utama{background:var(--kuning)}.kad.utama small{color:#4A3B00}
+.cta{display:block;width:100%;text-align:center;background:var(--kuning);color:var(--ink);border:2px solid var(--ink);border-radius:18px;padding:14px;font:800 20px/1.2 "Baloo 2";box-shadow:0 4px 0 var(--ink)}
+.simpan{display:flex;gap:12px;align-items:center;background:#E9E1FF;border-radius:18px;padding:12px 14px;width:100%;font-size:14.5px}
+.simpan b{display:block;font-size:16px}.simpan span{flex:1}
+.fakta{display:flex;margin:4px 0 18px}.fakta div{flex:1;font-size:13.5px;color:var(--redup)}.fakta b{display:block;font:800 26px/1.1 "Baloo 2";color:var(--ungu)}
+.cip{display:flex;gap:8px;margin-top:16px}.cip button{flex:1;text-align:center;min-height:44px;border-radius:14px;background:rgba(255,255,255,.16);font-weight:700}
+.cip button.on{background:#fff;color:var(--ungu2)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.sub{padding:0;border:2px solid var(--ink);border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 4px 0 var(--ink);display:block;width:100%}
+.sub i{display:block;height:104px;background:var(--w) center/104px no-repeat;border-bottom:2px solid var(--ink)}
+.sub i img{display:block;height:104px;width:100%;object-fit:cover;object-position:50% 25%;mix-blend-mode:multiply}
+.sub>span{display:block;padding:8px 12px 11px}.sub .b{font-size:18px;display:block}.sub small{font-size:13.5px;color:var(--redup)}
+.baru{display:block;color:var(--hijau);font-size:13.5px;font-weight:700}
+.ting{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:10px 0 22px}
+.ting button{min-height:56px;border-radius:16px;border:2px solid var(--garis);background:#fff;text-align:center;font:800 20px "Baloo 2"}
+.ting button.on{background:var(--ungu);border-color:var(--ink);color:#fff}
+.ting button:disabled{opacity:.35}
+#tBab{margin-bottom:18px}
+.bab{display:flex;align-items:center;gap:12px;background:#fff;border-radius:16px;padding:12px 14px;margin-bottom:10px;width:100%;min-height:60px;border:2px solid var(--garis)}
+.bab em{font:800 18px "Baloo 2";width:36px;height:36px;border-radius:11px;background:#E9E1FF;color:var(--ungu2);display:grid;place-items:center;flex:none}
+.bab span{flex:1;font-weight:600}.bab small{font-weight:700;color:var(--hijau)}
+.harga{background:#fff;border:2px solid var(--ink);border-radius:20px;padding:18px;box-shadow:0 4px 0 var(--ink);margin-bottom:18px}
+.harga .b{font-size:20px}.harga strong{font:800 44px/1.05 "Baloo 2";color:var(--ungu)}.harga ul{list-style:none;padding:0;margin:10px 0 16px}
+.harga li{padding-left:26px;position:relative;margin:7px 0}.harga li:before{content:"";position:absolute;left:3px;top:5px;width:7px;height:12px;border:solid var(--hijau);border-width:0 3px 3px 0;transform:rotate(42deg)}
+.menu{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#fff;border-top:1px solid var(--garis);display:flex;padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
+.menu button{flex:1;text-align:center;font-size:13px;font-weight:600;color:var(--redup);min-height:54px;border-radius:14px}
+.menu svg{display:block;margin:0 auto 2px}.menu button.on{color:var(--ungu2);background:#EFE9FF;font-weight:700}
+.nota{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 16px;border-radius:14px;width:calc(100% - 40px);max-width:440px;font-size:15px;display:none}
+.nota.on{display:block}
+@media (prefers-reduced-motion:no-preference){.skrin.on{animation:m .22s ease-out}@keyframes m{from{transform:translateX(14px)}}}
 [hidden]{display:none!important}
-body{background:var(--bg);color:var(--ink);font-family:var(--f-papar);font-size:16px;line-height:1.55;overflow-x:hidden}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
-#dunia{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block;transition:opacity .5s}
-.latar2d{position:fixed;inset:0;z-index:0;pointer-events:none;
-  background:radial-gradient(60% 50% at 80% 20%,color-mix(in srgb,var(--hijau2) 22%,transparent),transparent 70%),
-             radial-gradient(50% 40% at 10% 90%,color-mix(in srgb,var(--emas) 14%,transparent),transparent 70%)}
-.ringan #dunia{display:none}
+.dua{display:block;text-align:center;padding:13px;margin-top:14px;font-weight:700;color:var(--ungu2);border-radius:14px;border:2px solid var(--garis);background:#fff}
+.pautan{display:block;text-align:center;margin-top:18px;min-height:44px;padding:10px;color:var(--ungu2);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.pilih{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 14px}.pilih label{font-size:14px;color:var(--redup);font-weight:600}
+select{width:100%;min-height:48px;margin-top:4px;border:2px solid var(--garis);border-radius:14px;background:#fff;color:var(--ink);font:600 16px Figtree,system-ui,sans-serif;padding:0 10px}
+.harga p{font-size:14px;color:var(--redup);margin-top:12px}.kaki{font-size:14px;color:var(--redup);text-align:center;line-height:2.1}.kaki a{text-decoration:underline;padding:8px 4px}
+@media (min-width:860px){.app{max-width:none}.atas{padding:26px max(48px,calc(50vw - 492px)) 44px}.atas h1{font-size:50px}.atas p{font-size:18px}.isi{padding:34px 48px;max-width:1080px;margin:auto}
+#utama .isi{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}#utama .kad{margin:0;flex-direction:column;align-items:flex-start;padding:24px;min-height:200px}#utama .simpan,#utama .pautan{grid-column:1/-1}
+.grid{grid-template-columns:repeat(4,1fr);gap:20px}.sub i,.sub i img{height:190px}.cip{max-width:440px}#ting .isi{max-width:640px}#harga .isi{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}#akaun .isi{max-width:640px}
+.menu{bottom:18px;max-width:460px;border:2px solid var(--ink);border-radius:22px;box-shadow:0 4px 0 var(--ink);padding:8px}.nota{bottom:112px}.skrin{padding-bottom:130px}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="logo" viewBox="0 0 64 64"><rect x="6" y="38" width="12" height="18" rx="4.5" fill="#B79CFF"/><rect x="22" y="27" width="12" height="29" rx="4.5" fill="#fff"/><path d="M38 20H32.6Q30 20 31.6 18L41.8 6Q44 3.4 46.2 6L56.4 18Q58 20 55.4 20H50V51.5Q50 56 45.5 56H42.5Q38 56 38 51.5Z" fill="#FFC81E"/></symbol>
+</defs></svg>
+<div class="app">
 
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-  background:color-mix(in srgb,var(--bg) 72%,transparent);border-bottom:1px solid var(--garis)}
-.kepala{max-width:1180px;margin:auto;display:flex;align-items:center;gap:10px;padding-block:10px;
-  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.logo{font-weight:800;font-size:20px;letter-spacing:-.02em;display:flex;align-items:center;gap:8px;margin-right:auto;color:var(--ink);text-decoration:none}
-.logo-ikon{flex:none;display:block}
-footer .logo{font-size:17px;margin-right:0}
-.tukar{display:flex;border:1px solid var(--garis);border-radius:999px;overflow:hidden}
-.tukar button{border:0;background:transparent;color:var(--mute);font:600 13px var(--f-papar);padding:6px 10px;cursor:pointer}
-.tukar button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
-.btn-ringan{border:1px solid var(--garis);background:transparent;color:var(--mute);font:600 13px var(--f-papar);padding:6px 10px;border-radius:999px;cursor:pointer}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--hijau);color:#fff;font-weight:800;text-decoration:none;border-radius:999px;padding:12px 20px;border:0;cursor:pointer;font-family:var(--f-papar);font-size:15px;transition:transform .2s;box-shadow:0 10px 26px -12px var(--hijau)}
-.btn:hover{transform:translateY(-2px)}
-.btn.kedua{background:transparent;color:var(--ink);border:1.5px solid var(--garis);box-shadow:none}
-.kepala .btn{padding:8px 14px;font-size:14px}
-:focus-visible{outline:3px solid var(--emas);outline-offset:2px}
+<section class="skrin on" id="utama">
+ <div class="atas"><div class="bar"><svg width="38" height="38"><use href="#logo"/></svg><span class="nama b">NaikGred</span><button class="bulat" id="bhs">EN</button></div>
+ <h1 data-t="u.h">Siapa yang guna hari ini?</h1><p data-t="u.p">Tekan satu. Terus mula, tak perlu daftar.</p></div>
+ <div class="isi">
+  <button class="kad utama" data-peranan="guru"><span class="ikon" style="background:#fff;color:#1B1640"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20l4-4 4 4M7.5 11.5l2.5-2.5 2 2 4-4"/></svg></span><span><span class="b" data-t="r.guru">Guru</span><small data-t="r.guruS">TP dicadangkan selepas murid jawab</small></span></button>
+  <button class="kad" data-peranan="murid"><span class="ikon" style="background:#E9E1FF"><svg width="30" height="30" viewBox="0 0 24 24" fill="#5423DB"><path d="M8 5.2v13.6a1 1 0 0 0 1.5.86l11-6.8a1 1 0 0 0 0-1.72l-11-6.8A1 1 0 0 0 8 5.2Z"/></svg></span><span><span class="b" data-t="r.murid">Murid</span><small data-t="r.muridS">Pilih subjek, terus mula</small></span></button>
+  <button class="kad" data-peranan="ibubapa"><span class="ikon" style="background:#E9E1FF;color:#5423DB"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="3.5"/><circle cx="17.5" cy="11" r="2.5"/><path d="M2.5 20c0-4 3-6.5 6.5-6.5 2 0 3.6.8 4.8 2M14 20c0-2.6 1.6-4 3.5-4s3.5 1.4 3.5 4"/></svg></span><span><span class="b" data-t="r.ibubapa">Ibu bapa</span><small data-t="r.ibubapaS">Nampak bab mana anak masih lemah</small></span></button>
+  <button class="simpan" id="simpan"><svg width="44" height="44" viewBox="-8 -8 80 80" style="background:var(--ungu);border-radius:12px"><use href="#logo" width="64" height="64"/></svg><span><b data-t="s.h">Simpan di telefon</b><span data-t="s.p">Buka macam apps lain, percuma</span></span></button>
+  <a class="pautan" href="/guru/" data-t="u.lanjut">Macam mana NaikGred berfungsi?</a>
+ </div>
+</section>
 
-main{position:relative;z-index:1}
-section{min-height:88vh;display:flex;align-items:center;padding-block:72px;
-  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.isi{max-width:1180px;width:100%;margin:auto}
-.panel{max-width:540px;background:var(--panel);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--garis);border-radius:24px;padding:28px;min-width:0}
-.kanan .panel{margin-left:auto}
-.label{font:700 12px var(--f-data);letter-spacing:.12em;text-transform:uppercase;color:var(--hijau2)}
-h1,h2{text-wrap:balance;letter-spacing:-.03em;margin:10px 0 0}
-h1{font-size:clamp(38px,6vw,68px);line-height:1.02;font-weight:800}
-h1 em{font-style:normal;background:linear-gradient(90deg,var(--hijau),var(--hijau2));-webkit-background-clip:text;background-clip:text;color:transparent}
-h2{font-size:clamp(28px,4vw,44px);line-height:1.08;font-weight:800}
-p{margin:14px 0 0;color:var(--mute);max-width:34em}
+<section class="skrin" id="subjek">
+ <div class="atas"><div class="bar"><button class="bulat" data-ke="utama" data-al="kembali"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><span class="nama b" id="tajukPeranan">Murid</span></div>
+ <h1 data-t="sb.h">Nak buat subjek apa?</h1><div class="cip"><button class="on" data-kump="a" data-t="sb.a">Tingkatan 1–3</button><button data-kump="b" data-t="sb.b">Tingkatan 4–5</button></div></div>
+ <div class="isi"><div class="grid" id="grid"></div></div>
+</section>
 
-.persona{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
-.persona button{border:1.5px solid var(--garis);background:var(--panel);color:var(--ink);font:700 14px var(--f-papar);padding:9px 14px;border-radius:999px;cursor:pointer;transition:all .2s}
-.persona button[aria-pressed="true"]{border-color:var(--hijau2);background:color-mix(in srgb,var(--hijau2) 16%,var(--panel))}
-.tindakan{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;align-items:center}
-.nota{font-size:13px;color:var(--mute);margin-top:12px}
-.pil{display:inline-block;font:700 12px var(--f-data);padding:5px 10px;border-radius:999px;background:color-mix(in srgb,var(--emas) 22%,transparent);color:var(--ink)}
+<section class="skrin" id="ting">
+ <div class="atas"><div class="bar"><button class="bulat" data-ke="subjek" data-al="kembali"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><span class="nama b" id="tSub"></span></div><h1 data-t="t.h">Tingkatan berapa?</h1></div>
+ <div class="isi"><div class="ting" id="tPilih"></div><h2 style="font-size:20px;margin-bottom:10px" data-t="t.mula">Mula di sini</h2><div id="tBab"></div><a class="cta" id="tMula"></a><a class="dua" id="tDua"></a></div>
+</section>
 
-.kira{display:grid;gap:16px;margin-top:22px}
-.kira label{display:flex;justify-content:space-between;font-weight:700;font-size:14px}
-.kira output{font-family:var(--f-data)}
-.kira input[type=range]{width:100%;accent-color:var(--hijau2)}
-.hasil{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
-.hasil div{border:1px solid var(--garis);border-radius:16px;padding:14px;min-width:0}
-.hasil b{display:block;font:700 30px var(--f-data);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.hasil .jimat{background:color-mix(in srgb,var(--hijau2) 14%,transparent);border-color:color-mix(in srgb,var(--hijau2) 40%,transparent)}
-.hasil small{color:var(--mute);font-size:13px}
+<section class="skrin" id="harga">
+ <div class="atas"><div class="bar"><svg width="38" height="38"><use href="#logo"/></svg><span class="nama b" data-t="m.harga">Harga</span></div><h1 data-t="h.h">Bab 1 dan 2 percuma</h1><p data-t="h.p">Semua subjek. Bayar bila nak bab seterusnya.</p></div>
+ <div class="isi">
+  <div class="harga"><div class="b" data-t="p.guru">Guru</div><strong id="hGuru"></strong> <span data-t="h.satu">setahun, satu subjek</span><ul id="hGuruL"></ul>
+   <div class="pilih"><label><span data-t="h.subjek">Subjek</span><select id="pSub"></select></label><label><span data-t="h.ting">Tingkatan</span><select id="pTing"><option value="rendah">1–3</option><option value="atas">4–5</option></select></label></div>
+   <a class="cta" id="beli" data-jejak="beli"></a><p data-t="h.fpx">Bayar melalui FPX (caj FPX RM1).</p></div>
+  <div class="harga"><div class="b" data-t="p.ibubapa">Ibu bapa</div><strong id="hAnak"></strong> <span data-t="h.tahun">setahun</span><ul id="hAnakL"></ul><a class="cta" id="daftarAnak" data-jejak="anak-landing" data-t="h.daftar">Daftar anak saya</a></div>
+ </div>
+</section>
 
-/* Senarai sebab (kenapa / murid) */
-.ciri{display:grid;gap:18px;margin:22px 0 0;padding:0;list-style:none}
-.ciri li{display:grid;grid-template-columns:42px minmax(0,1fr);gap:2px 14px;align-items:start}
-.ciri .ik{grid-row:1/3;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:color-mix(in srgb,var(--hijau2) 16%,transparent);color:var(--hijau2)}
-.ciri .ik svg{width:22px;height:22px}
-.ciri b{font-size:16px;line-height:1.3}
-.ciri span{color:var(--mute);font-size:14px;line-height:1.5}
-#murid .ciri .ik{background:color-mix(in srgb,var(--emas) 20%,transparent);color:var(--emas)}
-/* Cerita */
-.cerita p{color:var(--ink);opacity:.86}
-.cerita .tandatangan{display:flex;align-items:center;gap:12px;margin-top:20px}
-.cerita .tandatangan img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid var(--hijau2);background:#fff}
-.cerita .tandatangan b{display:block;font-size:15px}
-.cerita .tandatangan small{display:block;color:var(--mute);font-size:13px;line-height:1.4}
+<section class="skrin" id="akaun">
+ <div class="atas"><div class="bar"><svg width="38" height="38"><use href="#logo"/></svg><span class="nama b" data-t="m.akaun">Akaun</span></div><h1 data-t="a.h">Log masuk ikut peranan</h1></div>
+ <div class="isi">
+  <button class="kad" data-log="guru"><span class="ikon" style="background:#E9E1FF;color:#5423DB"><b>G</b></span><span><span class="b" data-t="p.guru">Guru</span><small data-t="a.guru">Kelas, TP dan laporan</small></span></button>
+  <div id="logSub" hidden><label style="font-weight:700"><span data-t="a.pilih">Subjek yang cikgu ajar</span><select id="aSub"></select></label><a class="cta" id="aGuru" style="margin:14px 0 20px" data-t="a.masuk" data-jejak="log-guru">Buka ruang guru</a></div>
+  <a class="kad" href="/anak/papan/" data-jejak="papan-anak"><span class="ikon" style="background:#E9E1FF;color:#5423DB"><b>I</b></span><span><span class="b" data-t="p.ibubapa">Ibu bapa</span><small data-t="a.ibubapa">Papan anak, semua subjek</small></span></a>
+  <a class="kad" href="https://wa.me/60106640353" target="_blank" rel="noopener"><span class="ikon" style="background:#D8F5EA;color:#00704F"><b>?</b></span><span><span class="b" data-t="a.tanya">Tanya kami</span><small>WhatsApp 010-664 0353</small></span></a>
+  <p class="kaki"><a href="/guru/" data-t="a.tentang">Tentang NaikGred</a> <a href="/planner/">Planner Guru 2027</a><br><a href="https://www.facebook.com/NaikGred" target="_blank" rel="noopener">Facebook</a> <a href="https://www.instagram.com/naikgred/" target="_blank" rel="noopener">Instagram</a> <a href="/anak/privasi.html" data-t="a.privasi">Privasi</a> <a href="/anak/terma.html" data-t="a.terma">Terma</a></p>
+ </div>
+</section>
 
-/* Laporan ibu bapa */
-.laporan{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;align-items:start;margin-top:20px}
-.laporan img{width:150px;border-radius:16px;border:1px solid var(--garis);box-shadow:0 20px 40px -24px #0006}
-.laporan ul{margin:0;padding:0;list-style:none;display:grid;gap:12px}
-.laporan li{display:grid;gap:2px}
-.laporan li b{font-size:15px}
-.laporan li span{color:var(--mute);font-size:14px}
-
-.angka{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px;max-width:380px}
-.angka div{min-width:0}
-.angka b{display:block;font:700 clamp(26px,4vw,40px) var(--f-data);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.angka small{color:var(--mute);font-size:13px;line-height:1.3;display:block}
-.hidup{display:inline-flex;align-items:center;gap:6px;font:700 11px var(--f-data);letter-spacing:.08em;color:var(--hijau2);text-transform:uppercase}
-.hidup::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--hijau2);box-shadow:0 0 0 0 var(--hijau2);animation:denyut 1.8s infinite}
-@keyframes denyut{70%{box-shadow:0 0 0 8px transparent}}
-.suara{display:grid;gap:12px;margin-top:22px}
-.suara blockquote{margin:0;border-left:3px solid var(--hijau2);padding:4px 0 4px 14px}
-.suara blockquote p{margin:0;color:var(--ink);font-size:15px}
-.suara cite{font-style:normal;font-size:13px;color:var(--mute)}
-
-/* Produk: senarai di kiri, pentas 3D di kanan */
-#produk{min-height:100vh}
-.produk-isi{max-width:1180px;width:100%;margin:auto}
-.senarai{display:grid;gap:10px;margin-top:22px;max-width:500px}
-.kad{--w:var(--sains);background:var(--panel);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--garis);border-radius:18px;min-width:0;position:relative;overflow:hidden;transition:border-color .25s,transform .25s}
-.kad::before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:var(--w)}
-.kad.aktif{border-color:var(--w)}
-.kad-kepala{all:unset;box-sizing:border-box;display:grid;grid-template-columns:56px minmax(0,1fr) auto auto;align-items:center;gap:2px 12px;width:100%;padding:12px 14px 12px 20px;cursor:pointer}
-.kad .muka{grid-row:1/4;grid-column:1;width:56px;height:56px;border-radius:14px;object-fit:cover;border:2px solid var(--w);background:#fff;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
-.kad .muka.ikon{display:grid;place-items:center;background:var(--w);color:#fff;font:800 22px var(--f-papar);letter-spacing:-.03em}
-.kad.aktif .muka,.kad:hover .muka{transform:scale(1.06) rotate(-3deg)}
-.kad-kepala:focus-visible{outline:3px solid var(--emas);outline-offset:-3px}
-.kad .jenis{grid-column:2/-1;font:700 11px var(--f-data);letter-spacing:.1em;text-transform:uppercase;color:var(--w)}
-.kad .t{margin:0;font-size:18px;font-weight:700;letter-spacing:-.02em}
-.kad .ringkas{grid-column:2;font-size:13px;color:var(--mute)}
-.kad .harga{grid-row:2;grid-column:3;font:700 17px var(--f-data);text-align:right;white-space:nowrap}
-.kad .harga small{font:500 11px var(--f-data);color:var(--mute);display:block}
-.kad .anak-panah{grid-row:2/4;grid-column:4;width:22px;height:22px;transition:transform .25s;color:var(--mute)}
-.kad.aktif .anak-panah{transform:rotate(180deg)}
-/* Kad kembang dengan animasi ketinggian (grid 0fr ke 1fr) */
-.kad-badan{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s cubic-bezier(.2,.8,.2,1)}
-.kad.aktif .kad-badan{grid-template-rows:1fr}
-.kad-dalam{min-height:0;overflow:hidden;visibility:hidden;transition:visibility .4s}
-.kad.aktif .kad-dalam{visibility:visible}
-.kad-isi{display:grid;gap:10px;padding:0 14px 16px 20px}
-.kad:hover{transform:translateY(-2px)}
-/* Video app sebenar dalam bingkai telefon (telefon & mod ringan; desktop 3D main video pada skrin telefon 3D) */
-.media{display:none;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:center}
-.telefon{position:relative;width:150px;aspect-ratio:360/780;border-radius:26px;padding:6px;background:linear-gradient(145deg,#26302c,#0d1210);box-shadow:0 24px 40px -22px #000a,inset 0 0 0 1px #ffffff1a}
-.telefon video{display:block;width:100%;height:100%;object-fit:cover;border-radius:20px;background:#fff}
-.media ol{margin:0;padding:0;list-style:none;display:grid;gap:12px;counter-reset:l}
-.media li{display:grid;grid-template-columns:24px 1fr;gap:8px;font-size:14px;font-weight:600;line-height:1.35;counter-increment:l}
-.media li::before{content:counter(l);display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--w);color:#fff;font:800 12px var(--f-data)}
-.media li.rakam{display:flex;align-items:center;gap:6px;font:600 11px var(--f-data);color:var(--mute);letter-spacing:.06em;text-transform:uppercase;counter-increment:none}
-.media li.rakam::before{content:"";width:7px;height:7px;border-radius:50%;background:#e5484d;animation:denyut 1.8s infinite}
-.ringan .media{display:grid}
-/* Muncul ketika skrol */
-.js-sedia .muncul{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
-.js-sedia .muncul.nampak{opacity:1;transform:none}
-header{transition:box-shadow .3s}
-.lepas header{box-shadow:0 8px 30px -18px #0006}
-.kad-badan .gbr{display:none}
-.kad-badan .pilih{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.kad-badan .btn{padding:11px 12px;font-size:14px;background:var(--w);box-shadow:none}
-.kad-badan .btn.kedua{background:transparent;color:var(--ink)}
-.kad-badan .pautan{font-size:13px;color:var(--mute)}
-.kad-badan .pautan a{color:inherit}
-.kad-badan small{color:var(--mute);font-size:12px}
-
-.peringkat{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
-.peringkat div{border:1px solid var(--garis);border-radius:16px;padding:16px;min-width:0;display:grid;gap:4px}
-.peringkat b{font:700 28px var(--f-data);display:block}
-.peringkat small.kemudian{color:var(--mute);font-size:13px}
-.peringkat .btn{margin-top:8px;padding:10px 12px;font-size:14px}
-.subjek{display:flex;align-items:center;gap:10px;margin-top:18px;font-weight:700;font-size:14px;flex-wrap:wrap}
-.subjek select{font:600 15px var(--f-papar);padding:8px 12px;border-radius:12px;border:1.5px solid var(--garis);background:var(--panel);color:var(--ink)}
-.detik{font-family:var(--f-data);font-weight:700;color:var(--hijau2)}
-
-footer{position:relative;z-index:1;border-top:1px solid var(--garis);background:var(--bg);padding-block:28px 110px;
-  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-footer .isi{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;font-size:14px;color:var(--mute)}
-footer a{color:inherit}
-footer .sosial{display:flex;gap:16px}
-footer .sosial a{display:inline-flex;align-items:center;gap:6px;text-decoration:none}
-footer .sosial a:hover{color:var(--ink)}
-footer code{font-family:var(--f-data);color:var(--ink);user-select:all}
-
-.bar-beli{position:fixed;left:0;right:0;bottom:0;z-index:25;background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--garis);
-  padding-block:10px calc(10px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.bar-beli .isi{display:flex;align-items:center;gap:12px;justify-content:space-between}
-.bar-beli span{font-size:14px;font-weight:600;min-width:0}
-.bar-beli span b{color:var(--hijau2)}
-.bar-beli .btn{white-space:nowrap;flex:none}
-@media (min-width:861px){.bar-beli{transform:translateY(110%);transition:transform .35s}.lepas .bar-beli{transform:none}}
-.petunjuk{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:5;font:600 12px var(--f-data);color:var(--mute);pointer-events:none}
-
-@media (max-width:860px){
-  .panel{background:color-mix(in srgb,var(--bg) 95%,transparent)}
-  section{min-height:auto;padding-block:40px}
-  .hero{min-height:auto;padding-top:34vh}
-  .ringan .hero{padding-top:40px}
-  .kanan .panel{margin-left:0}
-  .senarai{max-width:none}
-  .petunjuk{display:none}
-  #produk{min-height:auto}
-  .kad.aktif .kad-badan .gbr{display:block;width:100%;max-height:260px;object-fit:cover;object-position:top;border-radius:14px;border:1px solid var(--garis)}
-  .media{display:grid}
-}
-@media (max-width:380px){.media{grid-template-columns:128px minmax(0,1fr);gap:12px}.telefon{width:128px}.media li{font-size:13px}}
-@media (max-width:560px){
-  .angka{gap:8px}
-  .panel{padding:20px}
-  .btn-ringan,.kepala .btn{display:none}
-  .bar-beli span{font-size:13px}
-  .laporan{grid-template-columns:100px minmax(0,1fr);gap:14px}
-  .laporan img{width:100px}
-  .peringkat{grid-template-columns:1fr}
-}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.js-sedia .muncul{opacity:1;transform:none}}
-</style>
-<!-- schema NaikGred -->
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://naikgred.com/#org", "name": "NaikGred", "url": "https://naikgred.com/", "logo": "https://naikgred.com/aset/apple-touch-icon.png", "sameAs": ["https://www.facebook.com/NaikGred", "https://www.instagram.com/naikgred/"], "description": "NaikGred membina alat pembelajaran mengikut DSKP untuk guru dan ibu bapa di Malaysia. Sains, Matematik, Sejarah dan Bahasa Inggeris KSSM, Tingkatan 1 hingga 5."}, {"@type": "WebSite", "@id": "https://naikgred.com/#web", "url": "https://naikgred.com/", "name": "NaikGred", "inLanguage": "ms", "publisher": {"@id": "https://naikgred.com/#org"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Apa itu NaikGred?", "acceptedAnswer": {"@type": "Answer", "text": "NaikGred membina alat pembelajaran mengikut DSKP untuk guru dan ibu bapa di Malaysia. Murid menjawab soalan di telefon, kemudian TP dan ulasan PBD setiap murid dicadangkan secara automatik."}}, {"@type": "Question", "name": "Subjek apa yang ada?", "acceptedAnswer": {"@type": "Answer", "text": "Sains, Matematik, Sejarah, English, Kimia, Fizik dan Biologi KSSM, Tingkatan 1 hingga 5."}}, {"@type": "Question", "name": "Siapa yang menentukan TP murid?", "acceptedAnswer": {"@type": "Answer", "text": "TP dicadangkan oleh sistem berdasarkan jawapan murid. Guru menyemak dan mengesahkan TP sebelum dieksport."}}, {"@type": "Question", "name": "Boleh cuba percuma?", "acceptedAnswer": {"@type": "Answer", "text": "Boleh. Bab 1 dan Bab 2 percuma untuk semua subjek."}}, {"@type": "Question", "name": "Berapa harga untuk guru?", "acceptedAnswer": {"@type": "Answer", "text": "RM23 setahun bagi setiap subjek sehingga 31 Disember 2026. Mulai 2027, RM59 setahun."}}, {"@type": "Question", "name": "Berapa harga untuk ibu bapa?", "acceptedAnswer": {"@type": "Answer", "text": "Anak NaikGred RM32 setahun, kurang daripada RM3 sebulan. Ibu bapa nampak markah setiap bab, bab paling lemah dan satu tindakan untuk minggu itu."}}, {"@type": "Question", "name": "Bagaimana nak hubungi NaikGred?", "acceptedAnswer": {"@type": "Answer", "text": "WhatsApp 010-664 0353 atau e-mel belajarkilatofficial@gmail.com."}}]}]}</script>
-</head>
-<body>
-
-<div class="latar2d" aria-hidden="true"></div>
-<canvas id="dunia" aria-hidden="true"></canvas>
-
-<header>
-  <div class="kepala">
-    <a class="logo" href="#atas"><svg class="logo-ikon" viewBox="0 0 64 64" width="28" height="28" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0C6B5E"/><g transform="translate(9.6 9.6) scale(0.7)"><rect x="6" y="38" width="12" height="18" rx="4.5" fill="#3E9C89"/><rect x="22" y="27" width="12" height="29" rx="4.5" fill="#93E0CD"/><path d="M38 20 L32.6 20 Q30 20 31.6 18 L41.8 6 Q44 3.4 46.2 6 L56.4 18 Q58 20 55.4 20 L50 20 L50 51.5 Q50 56 45.5 56 L42.5 56 Q38 56 38 51.5 Z" fill="#FFC24D"/></g></svg>NaikGred</a>
-    <div class="tukar" role="group" aria-label="Bahasa">
-      <button id="bm" aria-pressed="true">BM</button>
-      <button id="en" aria-pressed="false">EN</button>
-    </div>
-    <button class="btn-ringan" id="ringan">Mod ringan</button>
-    <a class="btn" href="#produk" data-t="mula">Mula percuma</a>
-  </div>
-</header>
-
-<main>
-  <section class="hero" id="atas" data-kam="0">
-    <div class="isi">
-      <div class="panel">
-        <div class="persona" role="group" aria-label="Saya ialah">
-          <button data-p="guru" aria-pressed="true" data-t="p.guru">Guru</button>
-          <button data-p="ibubapa" aria-pressed="false" data-t="p.ibubapa">Ibu bapa</button>
-        </div>
-        <span class="pil" id="h-pil">Bab 1 &amp; 2 percuma, semua subjek</span>
-        <h1 id="h-tajuk">TP 40 murid.<br><em>Auto dijana selepas menjawab.</em></h1>
-        <p id="h-sub">Murid menjawab soalan di telefon. TP dan ulasan PBD setiap murid terisi secara automatik, sedia untuk dieksport.</p>
-        <div class="tindakan">
-          <a class="btn" id="h-cta" href="#produk">Pilih subjek, cuba percuma →</a>
-          <a class="btn kedua" href="#masa" id="h-dua">Kira masa anda</a>
-        </div>
-        <div class="nota" id="h-nota">TP dicadangkan, guru mengesahkan · Sains, Matematik, Sejarah, English, Kimia, Fizik, Biologi</div>
-      </div>
-    </div>
-  </section>
-
-  <section class="kanan" id="masa" data-kam="1" data-untuk="guru">
-    <div class="isi">
-      <div class="panel">
-        <div class="label" data-t="m.label">Masa yang hilang</div>
-        <h2 data-t="m.tajuk">Berapa jam anda habiskan untuk TP setiap penggal?</h2>
-        <div class="kira">
-          <label for="r-murid"><span data-t="m.murid">Bilangan murid</span><output id="o-murid">40</output></label>
-          <input type="range" id="r-murid" min="20" max="300" step="10" value="40">
-          <label for="r-bab"><span data-t="m.bab">Bab setiap penggal</span><output id="o-bab">4</output></label>
-          <input type="range" id="r-bab" min="1" max="8" step="1" value="4">
-          <div class="hasil">
-            <div><b id="j-manual">8</b><small data-t="m.manual">jam secara manual</small></div>
-            <div class="jimat"><b id="j-jimat">7</b><small data-t="m.jimat">jam dijimatkan dengan Jejak TP</small></div>
-          </div>
-        </div>
-        <a class="btn" href="#produk" style="margin-top:18px" data-jejak="kira-cuba" data-t="m.cta">Cuba percuma dengan satu kelas →</a>
-        <p class="nota" data-t="m.nota"></p>
-      </div>
-    </div>
-  </section>
-
-  <section class="kanan" id="laporan" data-kam="1" data-untuk="ibubapa" hidden>
-    <div class="isi">
-      <div class="panel">
-        <div class="label" data-t="l.label">Laporan anak</div>
-        <h2 data-t="l.tajuk">Anda nampak apa yang guru nampak.</h2>
-        <div class="laporan">
-          <img id="l-gbr" alt="Contoh laporan markah anak dalam Anak NaikGred" width="150" height="258">
-          <ul>
-            <li><b data-t="l.1">Markah setiap bab</b><span data-t="l.1s">Peratus dan label: Cemerlang, Baik, Sederhana atau Perlu bantuan.</span></li>
-            <li><b data-t="l.2">Bab paling lemah</b><span data-t="l.2s">Disusun dari yang paling perlu dibantu.</span></li>
-            <li><b data-t="l.3">Satu tindakan minggu ini</b><span data-t="l.3s">Contohnya: minta anak ulang Bab 5.</span></li>
-          </ul>
-        </div>
-        <p class="nota" data-t="l.nota">Contoh sebenar daripada app. Nama dan markah ialah data contoh.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="kenapa" data-kam="1">
-    <div class="isi">
-      <div class="panel">
-        <div class="label" id="k-label"></div>
-        <h2 id="k-tajuk"></h2>
-        <ul class="ciri" id="k-senarai"></ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="kanan" id="murid" data-kam="2">
-    <div class="isi">
-      <div class="panel">
-        <div class="label" id="u-label"></div>
-        <h2 id="u-tajuk"></h2>
-        <ul class="ciri" id="u-senarai"></ul>
-        <p class="nota" id="u-nota"></p>
-      </div>
-    </div>
-  </section>
-
-  <section id="cerita" data-kam="2">
-    <div class="isi">
-      <div class="panel cerita">
-        <div class="label" id="c-label"></div>
-        <h2 id="c-tajuk"></h2>
-        <p id="c-1"></p>
-        <p id="c-2"></p>
-        <p id="c-3"></p>
-        <div class="tandatangan"><img src="aset/muka-sains.webp" alt="" width="52" height="52" loading="lazy"><div><b id="c-nama"></b><small id="c-peranan"></small></div></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="kanan" id="bukti" data-kam="2">
-    <div class="isi">
-      <div class="panel">
-        <div class="label" data-t="b.label">Sudah digunakan di sekolah</div>
-        <h2 id="b-tajuk"></h2>
-        <div class="angka">
-          <div><b id="n-main">1,095</b><small data-t="b.main">murid sudah menjawab</small></div>
-          <div><b id="n-sekolah">80</b><small data-t="b.sekolah">sekolah sudah mendaftar</small></div>
-        </div>
-        <div class="suara" id="suara" hidden></div>
-        <p class="nota" id="b-nota" data-t="b.nota">Semua subjek Jejak TP, setakat 22 Oktober 2026.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="produk" data-kam="3">
-    <div class="produk-isi">
-      <div class="label" data-t="pr.label">Produk NaikGred</div>
-      <h2 id="pr-tajuk"></h2>
-      <div class="senarai" id="senarai"></div>
-    </div>
-  </section>
-
-  <section class="kanan" id="harga" data-kam="4" data-untuk="guru">
-    <div class="isi">
-      <div class="panel">
-        <div class="label" data-t="h.label">Harga perintis</div>
-        <h2 data-t="h.tajuk">RM23 setahun. Harga ini tamat 31 Disember.</h2>
-        <label class="subjek" for="h-subjek"><span data-t="h.subjek">Subjek</span>
-          <select id="h-subjek"></select>
-        </label>
-        <div class="peringkat">
-          <div><small data-t="h.rendah">Menengah rendah (T1–T3)</small><b>RM23</b><small class="kemudian" data-t="h.kemudian">RM59 mulai 2027</small><a class="btn" id="h-rendah" target="_blank" rel="noopener" data-t="h.langgan">Langgan</a></div>
-          <div><small data-t="h.atas">Menengah atas (T4–T5)</small><b>RM23</b><small class="kemudian" data-t="h.kemudian">RM59 mulai 2027</small><a class="btn" id="h-atas" target="_blank" rel="noopener" data-t="h.langgan">Langgan</a></div>
-        </div>
-        <p><span data-t="h.baki">Baki tempoh harga perintis:</span> <span class="detik" id="detik">—</span></p>
-        <div class="nota" data-t="h.nota"></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="kanan" id="harga-anak" data-kam="4" data-untuk="ibubapa" hidden>
-    <div class="isi">
-      <div class="panel">
-        <div class="label" data-t="ha.label">Harga awal</div>
-        <h2 data-t="ha.tajuk">RM32 setahun. Kurang daripada RM3 sebulan.</h2>
-        <label class="subjek" for="ha-subjek"><span data-t="ha.subjek">Subjek anak</span>
-          <select id="ha-subjek"></select>
-        </label>
-        <div class="tindakan">
-          <a class="btn" id="ha-cta" target="_blank" rel="noopener" data-t="ha.cta">Daftar anak saya</a>
-        </div>
-        <p><span data-t="ha.baki">Harga RM32 tamat dalam:</span> <span class="detik" id="detik2">—</span></p>
-        <div class="nota" data-t="ha.nota"></div>
-      </div>
-    </div>
-  </section>
-<section id="soalan-lazim" style="display:block;min-height:0;width:100%;max-width:860px;box-sizing:border-box;margin:0 auto;padding:48px 20px 24px;overflow-wrap:anywhere"><h2 style="font-size:clamp(26px,4vw,38px);margin:0 0 18px;color:var(--ink)">Soalan lazim</h2><details style="background:#fff;border:1px solid var(--garis);border-radius:14px;padding:14px 18px;margin-bottom:10px"><summary style="font-weight:700;cursor:pointer">Apa itu NaikGred?</summary><p style="margin:8px 0 0;color:var(--mute)">NaikGred membina alat pembelajaran mengikut DSKP untuk guru dan ibu bapa di Malaysia. Murid menjawab soalan di telefon, kemudian TP dan ulasan PBD setiap murid dicadangkan secara automatik.</p></details><details style="background:#fff;border:1px solid var(--garis);border-radius:14px;padding:14px 18px;margin-bottom:10px"><summary style="font-weight:700;cursor:pointer">Subjek apa yang ada?</summary><p style="margin:8px 0 0;color:var(--mute)">Sains, Matematik, Sejarah, English, Kimia, Fizik dan Biologi KSSM, Tingkatan 1 hingga 5.</p></details><details style="background:#fff;border:1px solid var(--garis);border-radius:14px;padding:14px 18px;margin-bottom:10px"><summary style="font-weight:700;cursor:pointer">Siapa yang menentukan TP murid?</summary><p style="margin:8px 0 0;color:var(--mute)">TP dicadangkan oleh sistem berdasarkan jawapan murid. Guru menyemak dan mengesahkan TP sebelum dieksport.</p></details><details style="background:#fff;border:1px solid var(--garis);border-radius:14px;padding:14px 18px;margin-bottom:10px"><summary style="font-weight:700;cursor:pointer">Boleh cuba percuma?</summary><p style="margin:8px 0 0;color:var(--mute)">Boleh. Bab 1 dan Bab 2 percuma untuk semua subjek.</p></details><details style="background:#fff;border:1px solid var(--garis);border-radius:14px;padding:14px 18px;margin-bottom:10px"><summary style="font-weight:700;cursor:pointer">Berapa harga untuk guru?</summary><p style="margin:8px 0 0;color:var(--mute)">RM23 setahun bagi setiap subjek sehingga 31 Disember 2026. Mulai 2027, RM59 setahun.</p></details><details style="background:#fff;border:1px solid var(--garis);border-radius:14px;padding:14px 18px;margin-bottom:10px"><summary style="font-weight:700;cursor:pointer">Berapa harga untuk ibu bapa?</summary><p style="margin:8px 0 0;color:var(--mute)">Anak NaikGred RM32 setahun, kurang daripada RM3 sebulan. Ibu bapa nampak markah setiap bab, bab paling lemah dan satu tindakan untuk minggu itu.</p></details><details style="background:#fff;border:1px solid var(--garis);border-radius:14px;padding:14px 18px;margin-bottom:10px"><summary style="font-weight:700;cursor:pointer">Bagaimana nak hubungi NaikGred?</summary><p style="margin:8px 0 0;color:var(--mute)">WhatsApp 010-664 0353 atau e-mel belajarkilatofficial@gmail.com.</p></details></section>
-</main>
-
-<footer>
-  <div class="isi">
-    <a class="logo" href="#atas" aria-label="NaikGred, kembali ke atas"><svg class="logo-ikon" viewBox="0 0 64 64" width="28" height="28" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0C6B5E"/><g transform="translate(9.6 9.6) scale(0.7)"><rect x="6" y="38" width="12" height="18" rx="4.5" fill="#3E9C89"/><rect x="22" y="27" width="12" height="29" rx="4.5" fill="#93E0CD"/><path d="M38 20 L32.6 20 Q30 20 31.6 18 L41.8 6 Q44 3.4 46.2 6 L56.4 18 Q58 20 55.4 20 L50 20 L50 51.5 Q50 56 45.5 56 L42.5 56 Q38 56 38 51.5 Z" fill="#FFC24D"/></g></svg>NaikGred</a>
-    <span><span data-t="f.wa">WhatsApp</span>: <a href="https://wa.me/60106640353" target="_blank" rel="noopener"><code>010-664 0353</code></a> · <a href="mailto:belajarkilatofficial@gmail.com">belajarkilatofficial@gmail.com</a></span>
-    <span class="sosial"><a href="https://www.facebook.com/NaikGred" target="_blank" rel="noopener" aria-label="NaikGred di Facebook"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.4c-.3 0-1.3-.1-2.5-.1-2.4 0-4.1 1.5-4.1 4.2v2.3H7.5V14h2.7v8z"/></svg>Facebook</a><a href="https://www.instagram.com/naikgred/" target="_blank" rel="noopener" aria-label="NaikGred di Instagram"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 7.2A4.8 4.8 0 1 0 12 16.8 4.8 4.8 0 0 0 12 7.2Zm0 7.9A3.1 3.1 0 1 1 12 8.9a3.1 3.1 0 0 1 0 6.2Zm6.1-8.1a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0ZM21.9 8.1c-.1-1.6-.4-3-1.6-4.2S17.5 2.3 15.9 2.2C14.3 2.1 9.7 2.1 8.1 2.2 6.5 2.3 5.1 2.6 3.9 3.8S2.3 6.5 2.2 8.1C2.1 9.7 2.1 14.3 2.2 15.9c.1 1.6.4 3 1.6 4.2s2.6 1.5 4.2 1.6c1.6.1 6.2.1 7.8 0 1.6-.1 3-.4 4.2-1.6s1.5-2.6 1.6-4.2c.1-1.6.1-6.2 0-7.8Zm-2 9.5a3.2 3.2 0 0 1-1.8 1.8c-1.3.5-4.3.4-5.7.4s-4.4.1-5.7-.4a3.2 3.2 0 0 1-1.8-1.8c-.5-1.3-.4-4.3-.4-5.7s-.1-4.4.4-5.7A3.2 3.2 0 0 1 6.3 4.5c1.3-.5 4.3-.4 5.7-.4s4.4-.1 5.7.4a3.2 3.2 0 0 1 1.8 1.8c.5 1.3.4 4.3.4 5.7s.1 4.4-.4 5.7Z"/></svg>Instagram</a></span>
-    <span><a href="anak/privasi.html" data-t="f.privasi">Privasi</a> · <a href="anak/terma.html" data-t="f.terma">Terma</a></span>
-  </div>
-</footer>
-
-<div class="bar-beli">
-  <div class="isi">
-    <span id="bar-teks"><b>Bab 1 &amp; 2 percuma</b> · RM23 sebelum 31 Dis</span>
-    <a class="btn" id="bar-cta" href="#produk" style="padding:10px 16px">Mula percuma</a>
-  </div>
-</div>
-<div class="petunjuk" id="petunjuk" hidden></div>
-
+<div class="nota" role="status" id="nota"></div>
+<nav class="menu" id="menu">
+ <button class="on" data-ke="utama"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 11l8-7 8 7v8.5a1 1 0 0 1-1 1h-4.5V15h-5v5.500H5a1 1 0 0 1-1-1z"/></svg><span data-t="m.utama">Utama</span></button>
+ <button data-ke="subjek"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="4" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="1.500"/></svg><span data-t="m.subjek">Subjek</span></button>
+ <button data-ke="harga"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 4h8l8.500 8.500-7.500 7.500L4 11.500z"/><circle cx="8.500" cy="8.500" r="1.300" fill="currentColor"/></svg><span data-t="m.harga">Harga</span></button>
+ <button data-ke="akaun"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4.500 20.500c.6-4 3.700-6 7.500-6s6.900 2 7.500 6"/></svg><span data-t="m.akaun">Akaun</span></button>
+</nav></div>
 <script>
-/* Tangkapan skrin (340 KB) dimuat tanpa menyekat paparan teks; kad & 3D dilukis semula bila siap */
-const gambarSedia = new Promise(ok => { const s = document.createElement("script"); s.src = "aset/web3d-gambar.js"; s.onload = s.onerror = ok; document.head.appendChild(s); });
-/* ---------- Pautan sebenar ke app ---------- */
-const APP = {sains:"https://jejaktpsains.naikgred.com", math:"https://jejaktpmath.naikgred.com", sejarah:"https://jejaktpsejarah.naikgred.com", english:"https://jejaktpenglish.naikgred.com", kimia:"https://jejaktpkimia.naikgred.com", fizik:"https://jejaktpfizik.naikgred.com", biologi:"https://jejaktpbiologi.naikgred.com"};
-/* Kod ?dari yang membawa pelawat ke laman ini diteruskan ke app, supaya sumber guru kekal tepat. */
-const DARI = (() => { const m = /[?&]dari=([^&#]*)/.exec(location.search); return m ? decodeURIComponent(m[1]).toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 30) : "web"; })();
-const pautan = {
-  cuba: k => `${APP[k]}/?daftar&dari=${DARI}`,
-  beli: (k, p) => `${APP[k]}/?cikgu&naik=${p}&dari=${DARI}`,
-  anak: k => `${APP[k]}/?keluarga=1&dari=${DARI}`,
-  landing: k => `${APP[k]}/landing.html?dari=${DARI}`,
-  planner: () => `https://naikgred.com/planner/?dari=${DARI}`,
-  anakLanding: () => `https://naikgred.com/anak/?dari=${DARI}`
-};
+"use strict";
+var T={ms:{"u.h":"Siapa yang guna hari ini?","u.p":"Tekan satu. Terus mula, tak perlu daftar.","u.lanjut":"Macam mana NaikGred berfungsi?",
+"r.murid":"Murid","r.muridS":"Pilih subjek, terus mula","r.guru":"Guru","r.guruS":"TP dicadangkan selepas murid jawab","r.ibubapa":"Ibu bapa","r.ibubapaS":"Nampak bab mana anak masih lemah",
+"p.murid":"Murid","p.guru":"Guru","p.ibubapa":"Ibu bapa","s.h":"Simpan di telefon","s.p":"Buka macam apps lain, percuma",
+"sb.h":"Nak buat subjek apa?","sb.a":"Tingkatan 1–3","sb.b":"Tingkatan 4–5",dk:"T1 ikut DK 2027",t45:"Tingkatan 4 dan 5",
+"t.h":"Tingkatan berapa?","t.mula":"Mula di sini",bab:"Bab",percuma:"Percuma",mula:"Mula Bab 1",demo:"Lihat kelas contoh",kelas:"Daftar kelas saya",anak:"Daftar anak saya",kod:"Ada kod kelas?",cuba:"Cuba Bab 1 dulu",
+"h.h":"Bab 1 dan 2 percuma","h.p":"Semua subjek. Bayar bila nak bab seterusnya.","h.satu":"setahun, satu subjek","h.tahun":"setahun","h.subjek":"Subjek","h.ting":"Tingkatan","h.fpx":"Bayar melalui FPX (caj FPX RM1).","h.daftar":"Daftar anak saya",langgan:"Langgan",
+hg:["TP dan ulasan PBD sedia dieksport","Guru semak dan sahkan TP"],hgA:["Harga untuk Tingkatan 1–3 atau 4–5","Pelanggan baharu bayar RM59 mulai 1 Januari 2027","Langgan sebelum itu, kekal RM23 selagi disambung dalam 30 hari selepas tamat"],hgB:["Harga untuk Tingkatan 1–3 atau 4–5"],
+ha:["Markah setiap bab","Bab paling lemah dan apa nak buat minggu ini"],haA:["RM59 mulai 1 Januari 2027"],
+"a.h":"Log masuk ikut peranan","a.guru":"Kelas, TP dan laporan","a.ibubapa":"Papan anak, semua subjek","a.tanya":"Tanya kami","a.pilih":"Subjek yang cikgu ajar","a.masuk":"Buka ruang guru","a.tentang":"Tentang NaikGred","a.privasi":"Privasi","a.terma":"Terma",
+"m.utama":"Utama","m.subjek":"Subjek","m.harga":"Harga","m.akaun":"Akaun",kembali:"Kembali",
+ios:"Tekan butang Kongsi, kemudian pilih “Add to Home Screen”.",droid:"Buka menu pelayar (⋮), kemudian pilih “Tambah ke skrin utama”.",siap:"Siap. Ikon NaikGred ada di telefon.",
+S:["Sains","Matematik","Sejarah","English","Kimia","Fizik","Biologi"]},
+en:{"u.h":"Who is using this today?","u.p":"Tap one. Start right away, no sign-up.","u.lanjut":"How does NaikGred work?",
+"r.murid":"Student","r.muridS":"Pick a subject and start","r.guru":"Teacher","r.guruS":"TP suggested once students answer","r.ibubapa":"Parent","r.ibubapaS":"See which chapters need work",
+"p.murid":"Student","p.guru":"Teacher","p.ibubapa":"Parent","s.h":"Save to your phone","s.p":"Opens like any other app, free",
+"sb.h":"Which subject?","sb.a":"Form 1–3","sb.b":"Form 4–5",dk:"Form 1 follows DK 2027",t45:"Form 4 and 5",
+"t.h":"Which form?","t.mula":"Start here",bab:"Chapter",percuma:"Free",mula:"Start Chapter 1",demo:"See a sample class",kelas:"Set up my class",anak:"Register my child",kod:"Have a class code?",cuba:"Try Chapter 1 first",
+"h.h":"Chapters 1 and 2 are free","h.p":"Every subject. Pay when you want the next chapters.","h.satu":"a year, one subject","h.tahun":"a year","h.subjek":"Subject","h.ting":"Form","h.fpx":"Pay by FPX (RM1 FPX fee).","h.daftar":"Register my child",langgan:"Subscribe for",
+hg:["TP and PBD comments ready to export","The teacher checks and confirms each TP"],hgA:["Price covers Form 1–3 or Form 4–5","New subscribers pay RM59 from 1 January 2027","Subscribe before then and stay on RM23 if you renew within 30 days of expiry"],hgB:["Price covers Form 1–3 or Form 4–5"],
+ha:["Marks for every chapter","The weakest chapter and what to do this week"],haA:["RM59 from 1 January 2027"],
+"a.h":"Log in by role","a.guru":"Classes, TP and reports","a.ibubapa":"Your child's board, every subject","a.tanya":"Ask us","a.pilih":"Subject you teach","a.masuk":"Open teacher area","a.tentang":"About NaikGred","a.privasi":"Privacy","a.terma":"Terms",
+"m.utama":"Home","m.subjek":"Subjects","m.harga":"Price","m.akaun":"Account",kembali:"Back",
+ios:"Tap the Share button, then choose “Add to Home Screen”.",droid:"Open the browser menu (⋮), then choose “Add to Home screen”.",siap:"Done. The NaikGred icon is on your phone.",
+S:["Science","Mathematics","History","English","Chemistry","Physics","Biology"]}};
+var S=[["sains","t","#BFEFE4",[1,2,3,4,5]],["math","m","#CFE0FF",[1,2,3,4,5]],["sejarah","s","#FFE2B8",[1,2,3,4,5]],["english","e","#E0D6FF",[1,2,3,4,5]],["kimia","k","#FFD3C9",[4,5]],["fizik","f","#CCD9FF",[4,5]],["biologi","b","#D8F0C4",[4,5]]];
+/* Kod ?dari yang membawa pelawat ke sini diteruskan ke app supaya sumber guru kekal tepat. */
+var DARI=(function(){var m=/[?&]dari=([^&#]*)/.exec(location.search);try{return m?decodeURIComponent(m[1]).toLowerCase().replace(/[^a-z0-9-]/g,"").slice(0,30)||"web":"web"}catch(e){return "web"}})();
+var LEPAS=Date.now()>=Date.parse("2027-01-01T00:00:00+08:00");   /* harga bertukar sendiri pada 1 Jan 2027 */
+var $=function(i){return document.getElementById(i)},ambil=function(k){try{return localStorage.getItem(k)}catch(e){return null}},simpan=function(k,v){try{localStorage.setItem(k,v)}catch(e){}};
+var bhs=ambil("ng-bahasa")==="en"?"en":"ms",peranan=ambil("ng-peranan")||"murid",kump="a",iS=0,ting=1;
+if(["murid","guru","ibubapa"].indexOf(peranan)<0)peranan="murid";
+function app(k,q){return "https://jejaktp"+k+".naikgred.com/?"+q+"&dari="+DARI}
+function babId(n){return S[iS][1]+ting+"b"+(ting===1?20+n:n)}   /* Tingkatan 1: set KP2027 bermula b21 */
 
-/* ---------- Kandungan dwibahasa ---------- */
-const T = {
-  ms: {
-    ringan:"Mod ringan", ringanOff:"Mod 3D", mula:"Mula percuma", tatal:"Tatal untuk meneroka ↓",
-    "p.guru":"Guru","p.ibubapa":"Ibu bapa",
-    hero:{
-      guru:{pil:"Bab 1 & 2 percuma, semua subjek",h:"TP 40 murid.<br><em>Auto dijana selepas menjawab.</em>",s:"Murid menjawab soalan di telefon. TP dan ulasan PBD setiap murid terisi secara automatik, sedia untuk dieksport.",cta:"Pilih subjek, cuba percuma",dua:"Kira masa anda",nota:"TP dicadangkan, guru mengesahkan · Sains, Matematik, Sejarah, English, Kimia, Fizik, Biologi"},
-      ibubapa:{pil:"RM32 setahun · harga awal",h:"Tahu markah sebenar anak.<br><em>Setiap bab.</em>",s:"Anak menjawab soalan mengikut sukatan pelajaran sekolah. Anda nampak markah dan bab yang perlu dibantu, terus dari telefon.",cta:"Daftar anak saya",dua:"Lihat contoh laporan",nota:"Sains, Matematik, Sejarah, English (T1–5) serta Kimia, Fizik, Biologi (T4–5)"}
-    },
-    "m.label":"Masa yang hilang","m.tajuk":"Berapa jam anda habiskan untuk TP setiap penggal?","m.murid":"Bilangan murid","m.bab":"Bab setiap penggal",
-    "m.manual":"jam secara manual","m.jimat":"jam dijimatkan dengan Jejak TP","m.cta":"Cuba percuma dengan satu kelas →",
-    "m.nota":"Anggaran kasar: 3 minit setiap murid setiap bab untuk menentukan TP dan menulis ulasan, berbanding kira-kira 30 saat untuk menyemak TP yang dicadangkan.",
-    "l.label":"Laporan anak","l.tajuk":"Anda nampak apa yang guru nampak.","l.1":"Markah setiap bab","l.1s":"Peratus dan label: Cemerlang, Baik, Sederhana atau Perlu bantuan.",
-    "l.2":"Bab paling lemah","l.2s":"Disusun bermula dengan bab yang paling perlu dibantu.","l.3":"Satu tindakan minggu ini","l.3s":"Contohnya: minta anak mengulang Bab 5.","l.nota":"Tangkapan skrin sebenar daripada app. Nama dan markah ialah data contoh.",
-    kenapa:{
-      guru:{label:"Kenapa guru memilih Jejak TP",h:"PBD yang adil, tanpa berjam-jam mengisi TP.",items:[
-        ["bukti","TP berdasarkan bukti, bukan anggaran","Setiap TP dicadangkan daripada jawapan sebenar murid. Rekod percubaan tersimpan sebagai bukti apabila PBD dipantau."],
-        ["masa","Jimat berjam-jam setiap penggal","Tiada lagi menanda dan mengisi TP murid satu demi satu. Guru hanya menyemak, mengesahkan dan mengeksport ke SPPB."],
-        ["bantu","Nampak murid yang perlu dibantu","Murid yang belum mencuba dan bab yang masih lemah kelihatan serta-merta, jadi intervensi boleh dibuat lebih awal."]]},
-      ibubapa:{label:"Kenapa ibu bapa memilih Anak NaikGred",h:"Tahu keadaan sebenar anak, sebelum keputusan peperiksaan keluar.",items:[
-        ["mata","Bukan sekadar “dah faham”","Anda nampak markah sebenar setiap bab, terus daripada jawapan anak sendiri."],
-        ["sasar","Tahu bab mana yang perlu dibantu","Bab paling lemah dipaparkan dahulu, bersama satu tindakan mudah untuk minggu ini."],
-        ["dompet","Lebih murah daripada tuisyen","RM32 setahun untuk empat subjek, kurang daripada RM3 sebulan. Anak berlatih di rumah pada bila-bila masa."]]}
-    },
-    murid:{label:"Kebaikan untuk murid",h:"Murid yang kerap berlatih lebih bersedia untuk peperiksaan.",items:[
-      ["mentol","Faham sebabnya, bukan menghafal jawapan","Setiap jawapan, sama ada betul atau salah, diikuti penjelasan ringkas."],
-      ["ulang","Ulang sehingga menguasai","Hentian boleh dicuba semula. TP dan markah diambil daripada percubaan terbaik, jadi murid tidak takut mencuba."],
-      ["buku","Latihan sama dengan yang diajar di kelas","Soalan disusun mengikut DSKP dan buku teks KSSM, lengkap dengan rajah, Tingkatan 1 hingga 5."],
-      ["api","Seronok, jadi mereka mahu berlatih lagi","Kombo, mata, bintang dan kad baharu menjadikan latihan seperti bermain permainan."]],
-      nota:"Latihan mengingat semula secara kerap ialah antara kaedah belajar yang paling berkesan menurut kajian pendidikan."},
-    cerita:{label:"Cerita kami",h:"Dibina oleh Cikgu Nani, seorang guru Sains, untuk guru dan murid.",
-      p:["Jejak TP bermula di bilik darjah Cikgu Nani, seorang guru Sains sekolah menengah. Setiap penggal, beliau menghabiskan berjam-jam menentukan TP dan menulis ulasan PBD untuk lebih 100 murid, satu demi satu.",
-         "Jadi Cikgu Nani menyusun soalan mengikut DSKP dalam bentuk permainan. Murid berlatih di telefon, dan TP terisi dengan sendirinya berdasarkan jawapan mereka.",
-         "Sebelum dikongsi, app ini diuji dahulu dengan murid kelasnya sendiri. Kini ia digunakan oleh guru di seluruh Malaysia, untuk Sains, Matematik, Sejarah dan English."],
-      nama:"Cikgu Nani",peranan:"Guru Sains"},
-    "b.label":"Sudah digunakan di sekolah", bTajuk:{guru:"Guru sebenar. Murid sebenar. Bukan demo.",ibubapa:"Soalan yang sama digunakan oleh guru di sekolah."},
-    "b.main":"murid sudah menjawab","b.sekolah":"sekolah sudah mendaftar","b.hidup":"Angka hidup","b.nota":"Semua subjek Jejak TP, setakat 22 Oktober 2026.","b.notaHidup":"Dikemas kini setiap kali halaman dibuka.",
-    "pr.label":"Produk NaikGred", prTajuk:{guru:"Pilih subjek. Bab 1 dan 2 percuma.",ibubapa:"Anak NaikGred untuk ibu bapa."},
-    cuba:"Cuba Bab 1 & 2 percuma", langgan:"Langgan", rendah:"T1–T3", atas:"T4–T5", landing:"Lihat butiran penuh", setahun:"setahun", percuma:"Percuma",
-    pilihAnak:"Pilih subjek anak untuk mendaftar:", contohLaporan:"Lihat contoh laporan", muatPlanner:"Muat turun Planner percuma",
-    notaBayar:"Bayar melalui FPX (caj FPX RM1). Daftar atau log masuk dahulu, kemudian halaman bayaran terbuka dengan sendirinya.", kemudian:"mulai 2027",
-    rakam:"Rakaman sebenar app", langkah:{subjek:["Murid menjawab di telefon, seperti bermain permainan","Lulus hentian, TP dijana secara automatik","Guru menyemak, kemudian eksport ke SPPB"], anak:["Anak bermain di telefon","Markah setiap bab terus dipaparkan kepada anda","Bab paling lemah ditunjukkan dahulu"]},
-    produk:{
-      sains:{j:"Jejak TP",t:"Sains",d:"T1–T5 · rajah dan soalan ikut DSKP"},
-      math:{j:"Jejak TP",t:"Matematik",d:"T1–T5 · 53 bab, jalan kira ditunjukkan"},
-      sejarah:{j:"Jejak TP",t:"Sejarah",d:"T1–T5 · 49 bab, soalan sumber dan peristiwa"},
-      english:{j:"Jejak TP",t:"English",d:"Form 1–5 · reading, grammar, listening"},
-      kimia:{j:"Jejak TP",t:"Kimia",d:"T4–T5 · 13 bab, jadual data eksperimen"},
-      fizik:{j:"Jejak TP",t:"Fizik",d:"T4–T5 · 13 bab, graf dan pengiraan"},
-      biologi:{j:"Jejak TP",t:"Biologi",d:"T4–T5 · 28 bab, rajah dan graf eksperimen"},
-      anak:{j:"Ibu bapa",t:"Anak NaikGred",d:"Markah anak setiap bab, dalam telefon anda"},
-      planner:{j:"Percuma",t:"Planner Guru 2027",d:"Takwim KPM 2027 (Kumpulan B), nama anda di kulit"}
-    },
-    "h.label":"Harga perintis","h.tajuk":"RM23 setahun. Harga ini tamat 31 Disember.","h.subjek":"Subjek","h.rendah":"Menengah rendah (T1–T3)","h.atas":"Menengah atas (T4–T5)","h.langgan":"Langgan",
-    "h.kemudian":"RM59 mulai 2027","h.baki":"Baki tempoh harga perintis:","h.nota":"Langgan sebelum 31 Disember dan harga anda kekal RM23 setiap tahun, selagi langganan disambung dalam tempoh 30 hari selepas tamat. Mulai 1 Januari 2027, pelanggan baharu membayar RM59 setiap peringkat. Bayar melalui FPX (caj FPX RM1). Belum pasti? Cuba Bab 1 dan 2 percuma dahulu.",
-    "ha.label":"Harga awal","ha.tajuk":"RM32 setahun. Kurang daripada RM3 sebulan.","ha.subjek":"Subjek anak","ha.cta":"Daftar anak saya","ha.baki":"Harga RM32 tamat dalam:","ha.nota":"Harga biasa RM59 setahun mulai 1 Januari 2027.",
-    "f.wa":"WhatsApp","f.privasi":"Privasi","f.terma":"Terma", hari:"hari",
-    bar:{guru:["<b>Bab 1 & 2 percuma</b> · RM23 sebelum 31 Dis","Mula percuma"],ibubapa:["<b>Anak NaikGred</b> · RM32 setahun","Daftar anak"]},
-    subjek:{sains:"Sains",math:"Matematik",sejarah:"Sejarah",english:"English",kimia:"Kimia",fizik:"Fizik",biologi:"Biologi"}
-  },
-  en: {
-    ringan:"Lite mode", ringanOff:"3D mode", mula:"Start free", tatal:"Scroll to explore ↓",
-    "p.guru":"Teacher","p.ibubapa":"Parent",
-    hero:{
-      guru:{pil:"Chapters 1 & 2 free, every subject",h:"TP for 40 students.<br><em>Auto-generated after answering.</em>",s:"Students answer questions on their phones. Each student's TP and PBD comment fill in automatically, ready to export.",cta:"Pick a subject, try free",dua:"Count your hours",nota:"TP suggested, teacher confirms · Science, Maths, History, English, Chemistry, Physics, Biology"},
-      ibubapa:{pil:"RM32 a year · early price",h:"Know your child's real marks.<br><em>Every chapter.</em>",s:"Your child answers questions that follow the school syllabus. You see the marks and the chapters that need help, right on your phone.",cta:"Register my child",dua:"See a sample report",nota:"Science, Maths, History, English (F1–5) plus Chemistry, Physics, Biology (F4–5)"}
-    },
-    "m.label":"Lost time","m.tajuk":"How many hours do you spend on TP each term?","m.murid":"Number of students","m.bab":"Chapters per term",
-    "m.manual":"hours by hand","m.jimat":"hours saved with Jejak TP","m.cta":"Try free with one class →",
-    "m.nota":"Rough estimate: 3 minutes per student per chapter to decide TP and write a comment, against about 30 seconds to check a suggested TP.",
-    "l.label":"Your child's report","l.tajuk":"You see what the teacher sees.","l.1":"Marks for every chapter","l.1s":"A percentage and a label: Excellent, Good, Fair or Needs help.",
-    "l.2":"Weakest chapters first","l.2s":"Sorted from the chapter that needs the most help.","l.3":"One action this week","l.3s":"For example: ask your child to redo Chapter 5.","l.nota":"Real screenshot from the app (in Malay). The name and marks are sample data.",
-    kenapa:{
-      guru:{label:"Why teachers choose Jejak TP",h:"Fair PBD, without hours of filling in TP.",items:[
-        ["bukti","TP based on evidence, not guesswork","Every TP is suggested from each student's real answers. Attempt records are kept as evidence when PBD is reviewed."],
-        ["masa","Save hours every term","No more marking and filling in TP student by student. Teachers just check, confirm and export to SPPB."],
-        ["bantu","See who needs help","Students who have not tried yet and weak chapters show up straight away, so you can step in earlier."]]},
-      ibubapa:{label:"Why parents choose Anak NaikGred",h:"Know where your child really stands, before exam results come out.",items:[
-        ["mata","More than “I understand already”","You see real marks for every chapter, straight from your child's own answers."],
-        ["sasar","Know which chapter needs help","The weakest chapters appear first, with one simple action for this week."],
-        ["dompet","Cheaper than tuition","RM32 a year for four subjects, under RM3 a month. Your child practises at home, any time."]]}
-    },
-    murid:{label:"What students gain",h:"Students who practise often are better prepared for exams.",items:[
-      ["mentol","Understand why, not memorise answers","Every answer, right or wrong, is followed by a short explanation."],
-      ["ulang","Repeat until mastered","Stops can be retried. TP and marks come from the best attempt, so students are not afraid to try."],
-      ["buku","Practice that matches the classroom","Questions follow the DSKP and KSSM textbooks, with diagrams, Form 1 to 5."],
-      ["api","Fun, so they want to practise more","Combos, points, stars and new cards make practice feel like a game."]],
-      nota:"Frequent retrieval practice is one of the most effective ways to learn, according to education research."},
-    cerita:{label:"Our story",h:"Built by Cikgu Nani, a Science teacher, for teachers and students.",
-      p:["Jejak TP started in the classroom of Cikgu (Teacher) Nani, a secondary school Science teacher. Every term she spent hours deciding TP and writing PBD comments for more than 100 students, one by one.",
-         "So Cikgu Nani arranged DSKP-aligned questions as a game. Students practise on their phones, and TP fills in by itself from their answers.",
-         "Before it was shared, the app was tested with her own students first. Today teachers across Malaysia use it for Science, Maths, History and English."],
-      nama:"Cikgu Nani",peranan:"Science teacher"},
-    "b.label":"Already used in schools", bTajuk:{guru:"Real teachers. Real students. Not a demo.",ibubapa:"The same questions teachers use in school."},
-    "b.main":"students have answered","b.sekolah":"schools signed up","b.hidup":"Live numbers","b.nota":"All Jejak TP subjects, as of 22 October 2026.","b.notaHidup":"Updated every time this page opens.",
-    "pr.label":"NaikGred products", prTajuk:{guru:"Pick a subject. Chapters 1 and 2 are free.",ibubapa:"Anak NaikGred for parents."},
-    cuba:"Try Chapters 1 & 2 free", langgan:"Subscribe", rendah:"F1–F3", atas:"F4–F5", landing:"See full details", setahun:"a year", percuma:"Free",
-    pilihAnak:"Pick your child's subject to register:", contohLaporan:"See a sample report", muatPlanner:"Download the free Planner",
-    notaBayar:"Pay by FPX (RM1 FPX fee). Sign up or log in first, then the payment page opens by itself.", kemudian:"from 2027",
-    rakam:"Real app recording (in Malay)", langkah:{subjek:["Students answer on their phones, like a game","Pass a stop and TP is generated automatically","Teacher checks, then exports to SPPB"], anak:["Your child plays on the phone","Marks for every chapter appear for you","Weakest chapters are shown first"]},
-    produk:{
-      sains:{j:"Jejak TP",t:"Science",d:"F1–F5 · diagrams and DSKP-aligned questions"},
-      math:{j:"Jejak TP",t:"Maths",d:"F1–F5 · 53 chapters, working shown"},
-      sejarah:{j:"Jejak TP",t:"History",d:"F1–F5 · 49 chapters, sources and events"},
-      english:{j:"Jejak TP",t:"English",d:"Form 1–5 · reading, grammar, listening"},
-      kimia:{j:"Jejak TP",t:"Chemistry",d:"Form 4–5 · 13 chapters, experiment data tables"},
-      fizik:{j:"Jejak TP",t:"Physics",d:"Form 4–5 · 13 chapters, graphs and calculations"},
-      biologi:{j:"Jejak TP",t:"Biology",d:"Form 4–5 · 28 chapters, diagrams and experiment graphs"},
-      anak:{j:"Parents",t:"Anak NaikGred",d:"Your child's marks per chapter, on your phone"},
-      planner:{j:"Free",t:"Teacher Planner 2027",d:"KPM 2027 calendar (Group B), your name on the cover"}
-    },
-    "h.label":"Founding price","h.tajuk":"RM23 a year. This price ends 31 December.","h.subjek":"Subject","h.rendah":"Lower secondary (F1–F3)","h.atas":"Upper secondary (F4–F5)","h.langgan":"Subscribe",
-    "h.kemudian":"RM59 from 2027","h.baki":"Founding price ends in:","h.nota":"Subscribe before 31 December and your price stays RM23 every year, as long as you renew within 30 days of expiry. From 1 January 2027, new subscribers pay RM59 per level. Pay by FPX (RM1 FPX fee). Not sure yet? Try Chapters 1 and 2 free first.",
-    "ha.label":"Early price","ha.tajuk":"RM32 a year. Under RM3 a month.","ha.subjek":"Your child's subject","ha.cta":"Register my child","ha.baki":"The RM32 price ends in:","ha.nota":"Regular price RM59 a year from 1 January 2027.",
-    "f.wa":"WhatsApp","f.privasi":"Privacy","f.terma":"Terms", hari:"days",
-    bar:{guru:["<b>Chapters 1 & 2 free</b> · RM23 before 31 Dec","Start free"],ibubapa:["<b>Anak NaikGred</b> · RM32 a year","Register child"]},
-    subjek:{sains:"Science",math:"Maths",sejarah:"History",english:"English",kimia:"Chemistry",fizik:"Physics",biologi:"Biology"}
-  }
-};
-/* Ayat guru sebenar (dengan izin). Kosong = bahagian ini tidak dipaparkan. Format: {ms:"…", en:"…", nama:"Cikgu …, SMK …"} */
-const SUARA = [
-  {ms:"Interaktif, soalan yang banyak sesuai untuk latih tubi dan murid suka kerana paparan Jejak TP jelas dan tidak terlalu padat.",
-   en:"Interactive, plenty of questions for drilling, and students like it because the Jejak TP display is clear and not cluttered.",
-   nama:"Guru Sains, sekolah menengah", namaen:"Science teacher, secondary school"},
-  {ms:"Penggunaan PIN dapat membantu murid daripada meniru … guru boleh menilai pencapaian pelajar setiap individu selepas ujian dilaksanakan.",
-   en:"The PIN stops students from copying. Teachers can assess each student's achievement after the test.",
-   nama:"Guru Sains, sekolah menengah", namaen:"Science teacher, secondary school"}
-];
-const SUSUN = {guru:["sains","math","sejarah","english","kimia","fizik","biologi","planner","anak"], ibubapa:["anak"]};
-const SUBJEK = ["sains","math","sejarah","english","kimia","fizik","biologi"];
-/* Kimia hanya menengah atas (T4–T5): tiada peringkat rendah */
-const HANYA_ATAS = ["kimia","fizik","biologi"];
-const HARGA = {anak:["RM32","RM59"], planner:null};
-const WARNA = k => getComputedStyle(document.documentElement).getPropertyValue("--"+k).trim();
-
-let bahasa = "ms", persona = "guru", kadAktif = "sains";
-try { bahasa = localStorage.getItem("ng-bahasa") || "ms"; persona = localStorage.getItem("ng-persona") || "guru"; } catch (e) {}
-if (!SUSUN[persona]) persona = "guru";
-
-const $ = id => document.getElementById(id);
-const IKON = {
-  bukti:'<path d="M9 12l2 2 4-4"/><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/>',
-  masa:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
-  bantu:'<circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.8 5.5-4.8s4.9 1.8 5.5 4.8"/><path d="M17 8v6M14 11h6"/>',
-  mata:'<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/>',
-  sasar:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/>',
-  dompet:'<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 14.5h2"/>',
-  mentol:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
-  ulang:'<path d="M4 12a8 8 0 0 1 13.7-5.7L20 8.5"/><path d="M20 4v4.5h-4.5"/><path d="M20 12a8 8 0 0 1-13.7 5.7L4 15.5"/><path d="M4 20v-4.5h4.5"/>',
-  buku:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/>',
-  api:'<path d="M12 22c4 0 7-2.8 7-6.8 0-3.6-2.4-5.8-4-8.2-.7 1.8-1.8 2.8-3 3.2.4-3.2-.8-6.2-3-8.2.2 3.4-4 6.4-4 11.4C5 19.2 8 22 12 22z"/>'
-};
-const senaraiCiri = xs => xs.map(([ik, t, d]) => `<li><span class="ik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IKON[ik]}</svg></span><b>${t}</b><span>${d}</span></li>`).join("");
-const PANAH = `<svg class="anak-panah" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>`;
-
-const VIDEO = ["sains","math","sejarah","english","kimia","fizik","biologi","anak"];
-const MUKA = {sains:"aset/muka-sains.webp", math:"aset/muka-math.webp", sejarah:"aset/muka-sejarah.webp", english:"aset/muka-english.webp", kimia:"aset/muka-kimia.webp", fizik:"aset/muka-fizik.webp", biologi:"aset/muka-biologi.webp", anak:"aset/muka-anak.webp", planner:"aset/muka-planner.webp"};
-const mukaKad = k => MUKA[k] ? `<img class="muka" src="${MUKA[k]}" alt="" width="56" height="56" loading="lazy" decoding="async">` : `<span class="muka ikon" aria-hidden="true">Aa</span>`;
-function mediaKad(k, L) {
-  const lk = L.langkah[k === "anak" ? "anak" : "subjek"];
-  return `<div class="media"><div class="telefon"><video data-k="${k}" muted loop playsinline preload="none" poster="aset/video/demo-${k}.jpg" aria-label="${L.rakam}: ${L.produk[k].t}"><source src="aset/video/demo-${k}.mp4" type="video/mp4"></video></div>
-    <ol>${lk.map(x => `<li>${x}</li>`).join("")}<li class="rakam">${L.rakam}</li></ol></div>`;
-}
-function badanKad(k, L) {
-  const gbr = VIDEO.includes(k) ? mediaKad(k, L) : window.GAMBAR && GAMBAR[k] ? `<img class="gbr" src="${GAMBAR[k]}" alt="" loading="lazy">` : "";
-  if (k === "planner") return `${gbr}<a class="btn" data-jejak="planner" href="${pautan.planner()}" target="_blank" rel="noopener">${L.muatPlanner} →</a>`;
-  if (k === "anak") return `${gbr}<small>${L.pilihAnak}</small><div class="pilih">${SUBJEK.map(s => `<a class="btn" data-jejak="anak-${s}" href="${pautan.anak(s)}" target="_blank" rel="noopener">${L.subjek[s]}</a>`).join("")}</div>
-    <span class="pautan"><a data-jejak="anak-contoh" href="${pautan.anakLanding()}" target="_blank" rel="noopener">${L.contohLaporan} ↗</a></span>`;
-  return `${gbr}<div class="pilih">${HANYA_ATAS.includes(k) ? "" : `
-      <a class="btn" data-jejak="beli-${k}-rendah" href="${pautan.beli(k, "rendah")}" target="_blank" rel="noopener">${L.langgan} ${L.rendah}</a>`}
-      <a class="btn" data-jejak="beli-${k}-atas" href="${pautan.beli(k, "atas")}" target="_blank" rel="noopener">${L.langgan} ${L.atas}</a></div>
-    <a class="btn kedua" data-jejak="cuba-${k}" href="${pautan.cuba(k)}" target="_blank" rel="noopener">${L.cuba} →</a>
-    <small>${L.notaBayar}</small>
-    <span class="pautan"><a data-jejak="landing-${k}" href="${pautan.landing(k)}" target="_blank" rel="noopener">${L.landing} ↗</a></span>`;
-}
-
-function lukis() {
-  const L = T[bahasa];
-  document.documentElement.lang = bahasa;
-  document.querySelectorAll("[data-t]").forEach(el => { const v = L[el.dataset.t]; if (typeof v === "string") el.textContent = v; });
-  $("ringan").textContent = document.body.classList.contains("ringan") ? L.ringanOff : L.ringan;
-  $("petunjuk").textContent = L.tatal;
-  $("bm").setAttribute("aria-pressed", bahasa === "ms"); $("en").setAttribute("aria-pressed", bahasa === "en");
-  document.querySelectorAll(".persona button").forEach(b => b.setAttribute("aria-pressed", b.dataset.p === persona));
-  document.querySelectorAll("[data-untuk]").forEach(s => { s.hidden = s.dataset.untuk !== persona; });
-
-  const h = L.hero[persona];
-  $("h-pil").textContent = h.pil; $("h-tajuk").innerHTML = h.h; $("h-sub").textContent = h.s;
-  $("h-cta").textContent = h.cta + " →";
-  $("h-cta").href = persona === "guru" ? "#produk" : "#harga-anak";
-  $("h-cta").dataset.jejak = persona === "guru" ? "hero-cuba" : "hero-anak";
-  $("h-dua").textContent = h.dua; $("h-dua").href = persona === "guru" ? "#masa" : "#laporan";
-  $("h-nota").textContent = h.nota;
-  $("b-tajuk").textContent = L.bTajuk[persona];
-  const K = L.kenapa[persona];
-  $("k-label").textContent = K.label; $("k-tajuk").textContent = K.h; $("k-senarai").innerHTML = senaraiCiri(K.items);
-  $("u-label").textContent = L.murid.label; $("u-tajuk").textContent = L.murid.h; $("u-senarai").innerHTML = senaraiCiri(L.murid.items); $("u-nota").textContent = L.murid.nota;
-  $("c-label").textContent = L.cerita.label; $("c-tajuk").textContent = L.cerita.h;
-  L.cerita.p.forEach((t, i) => $("c-" + (i + 1)).textContent = t);
-  $("c-nama").textContent = L.cerita.nama; $("c-peranan").textContent = L.cerita.peranan;
-  $("pr-tajuk").textContent = L.prTajuk[persona];
-  $("bar-teks").innerHTML = L.bar[persona][0];
-  $("bar-cta").textContent = L.bar[persona][1];
-  $("bar-cta").href = persona === "guru" ? "#produk" : "#harga-anak";
-  $("l-gbr").src = window.GAMBAR ? GAMBAR.anak : "";
-
-  /* Senarai produk ikut persona */
-  if (!SUSUN[persona].includes(kadAktif)) kadAktif = SUSUN[persona][0];
-  $("senarai").innerHTML = SUSUN[persona].map(k => {
-    const p = L.produk[k], hg = k in HARGA ? HARGA[k] : ["RM23", "RM59"];
-    const harga = hg ? `${hg[0]}<small>${hg[1]} ${L.kemudian}</small>` : L.percuma;
-    return `<article class="kad${k === kadAktif ? " aktif" : ""}" data-k="${k}" style="--w:var(--${k})">
-      <button class="kad-kepala" aria-expanded="${k === kadAktif}">
-        ${mukaKad(k)}<span class="jenis">${p.j}</span><span class="t">${p.t}</span><span class="harga">${harga}</span>${PANAH}<span class="ringkas">${p.d}</span>
-      </button>
-      <div class="kad-badan"><div class="kad-dalam"><div class="kad-isi">${badanKad(k, L)}</div></div></div></article>`;
-  }).join("");
-  $("senarai").querySelectorAll(".kad-kepala").forEach(b => b.onclick = () => bukaKad(b.parentElement.dataset.k, true));
-  /* Tetikus atas kad: pratonton buku; keluar senarai: kembali kepada kad yang dibuka */
-  $("senarai").querySelectorAll(".kad").forEach(kd => kd.onmouseenter = () => window.pilihBuku && pilihBuku(kd.dataset.k));
-  $("senarai").onmouseleave = () => window.pilihBuku && pilihBuku(kadAktif);
-  window.pilihBuku && pilihBuku(kadAktif);
-  $("senarai").querySelectorAll(".media video").forEach(v => pemerhatiVideo.observe(v));
-  semakVideo();
-
-  /* Pilihan subjek di bahagian harga */
-  [["h-subjek", kemasHarga], ["ha-subjek", kemasHargaAnak]].forEach(([id, fn]) => {
-    const s = $(id), lama = s.value || "sains";
-    s.innerHTML = SUBJEK.map(k => `<option value="${k}">${L.subjek[k]}</option>`).join("");
-    s.value = lama; s.onchange = fn; fn();
-  });
-  detik();
-}
-/* Video kad: main hanya bila kad dibuka DAN kelihatan; selain itu berhenti (jimat data & bateri) */
-const KURANG_GERAK = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const kelihatan = new Set();
-const pemerhatiVideo = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? kelihatan.add(e.target) : kelihatan.delete(e.target)); semakVideo(); }, {threshold: .35});
-function semakVideo() {
-  document.querySelectorAll(".media video").forEach(v => {
-    if (KURANG_GERAK) { v.controls = true; return; }
-    const main = kelihatan.has(v) && v.closest(".kad").classList.contains("aktif") && getComputedStyle(v.closest(".media")).display !== "none";
-    if (main && v.paused) { v.play().catch(() => {}); jejak("video-" + v.dataset.k); }
-    else if (!main && !v.paused) v.pause();
-  });
-}
-/* Peralihan lembut bila tukar bahasa/persona (View Transitions API jika ada) */
-const peralihan = fn => document.startViewTransition && !KURANG_GERAK ? document.startViewTransition(fn) : fn();
-/* Angka naik dari nilai semasa bila kelihatan; jika belum kelihatan, ditangguh sehingga panel muncul */
-function kiraNaik(el, nilai) {
-  if (KURANG_GERAK) { el.textContent = nilai.toLocaleString("ms-MY"); return; }
-  if (!el.dataset.sudahNaik && el.getBoundingClientRect().top > innerHeight) { el.dataset.akan = nilai; return; }
-  const mula = performance.now(), dari = +(el.textContent.replace(/\D/g, "")) || 0;
-  (function langkah(t) { const p = Math.min(1, (t - mula) / 1200), e = 1 - Math.pow(1 - p, 3);
-    el.textContent = Math.round(dari + (nilai - dari) * e).toLocaleString("ms-MY"); if (p < 1) requestAnimationFrame(langkah); })(mula);
-  el.dataset.sudahNaik = 1;
-}
-function bukaKad(k, olehPelawat) {
-  const kd = document.querySelector(`.kad[data-k="${k}"]`); if (!kd) return;
-  const sudah = kd.classList.contains("aktif");
-  document.querySelectorAll(".kad").forEach(x => { const on = x === kd && !(sudah && olehPelawat); x.classList.toggle("aktif", on); x.querySelector(".kad-kepala").setAttribute("aria-expanded", on); });
-  kadAktif = k;
-  window.pilihBuku && pilihBuku(k);
-  semakVideo();
-  if (olehPelawat) jejak("kad-" + k);
-}
-function kemasHarga() {
-  const k = $("h-subjek").value;
-  $("h-rendah").href = pautan.beli(k, "rendah"); $("h-rendah").dataset.jejak = `beli-${k}-rendah`;
-  $("h-atas").href = pautan.beli(k, "atas"); $("h-atas").dataset.jejak = `beli-${k}-atas`;
-  $("h-rendah").parentElement.hidden = HANYA_ATAS.includes(k);
-}
-function kemasHargaAnak() { const k = $("ha-subjek").value; $("ha-cta").href = pautan.anak(k); $("ha-cta").dataset.jejak = `anak-${k}`; }
-function simpan(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
-$("bm").onclick = () => { bahasa = "ms"; simpan("ng-bahasa", "ms"); peralihan(lukis); window.labelBuku && labelBuku(); };
-$("en").onclick = () => { bahasa = "en"; simpan("ng-bahasa", "en"); peralihan(lukis); window.labelBuku && labelBuku(); jejak("bahasa-en"); };
-document.querySelectorAll(".persona button").forEach(b => b.onclick = () => { persona = b.dataset.p; simpan("ng-persona", persona); peralihan(lukis); jejak("persona-" + persona); });
-
-function kira() {
-  const m = +$("r-murid").value, b = +$("r-bab").value;
-  $("o-murid").value = m; $("o-bab").value = b;
-  const manual = m * b * 3 / 60, semak = m * b * .5 / 60;
-  $("j-manual").textContent = Math.round(manual); $("j-jimat").textContent = Math.round(manual - semak);
-  window.tinggiTP && tinggiTP(m);
-}
-$("r-murid").oninput = kira; $("r-bab").oninput = kira;
-function detik() {
-  const hari = Math.max(0, Math.ceil((new Date("2027-01-01T00:00:00+08:00") - Date.now()) / 864e5)) + " " + T[bahasa].hari;
-  $("detik").textContent = hari; $("detik2").textContent = hari;
-}
-
-/* ---------- Penjejak dan angka hidup (hanya di naikgred.com) ---------- */
-const DI_LAMAN = /(^|\.)naikgred\.com$/.test(location.hostname);
-const AWAN = {url:"https://cqokowzzgseuvhcgpktj.supabase.co",kunci:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNxb2tvd3p6Z3NldXZoY2dwa3RqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODY5NzE5MDgsImV4cCI6MjEwMjU0NzkwOH0.AjFtow8RscN0KpIrWNrHCQu-cztcjd_ojTKZyY5GTg8"};
-const MJ = {url:"https://noaeagitwklnpmyhhhtn.supabase.co",kunci:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5vYWVhZ2l0d2tsbnBteWhoaHRuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTAxNTU4MDEsImV4cCI6MjEwNTczMTgwMX0.Z7ltdqSgxAlVVSlzDuPvUnFdpStY5UWHbdOqXS8BtB0"};
-const BOT = navigator.webdriver || /bot|crawl|spider|slurp|facebookexternalhit|meta-externalagent|facebookcatalog|headlesschrome|lighthouse/i.test(navigator.userAgent || "");
+/* ---------- Statistik ---------- */
+var DI_LAMAN=/(^|\.)naikgred\.com$/.test(location.hostname);
+var AWAN={url:"https://cqokowzzgseuvhcgpktj.supabase.co",kunci:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNxb2tvd3p6Z3NldXZoY2dwa3RqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODY5NzE5MDgsImV4cCI6MjEwMjU0NzkwOH0.AjFtow8RscN0KpIrWNrHCQu-cztcjd_ojTKZyY5GTg8"};
+var BOT=navigator.webdriver||/bot|crawl|spider|slurp|facebookexternalhit|meta-externalagent|facebookcatalog|headlesschrome|lighthouse/i.test(navigator.userAgent||"");
 function rujuk() { try { const ua = navigator.userAgent || "", r = document.referrer || ""; let a = "", h = "";
   if (/FBAN|FBAV|FB_IAB/.test(ua)) a = "facebook"; else if (/Instagram/.test(ua)) a = "instagram"; else if (/Barcelona/.test(ua)) a = "threads";
   else if (/musical_ly|BytedanceWebview|TikTok/i.test(ua)) a = "tiktok"; else if (/Telegram/i.test(ua)) a = "telegram"; else if (/\bLine\//.test(ua)) a = "line";
   if (r) { try { const u = new URL(r); h = (u.protocol === "android-app:" ? "android-app:" : "") + u.hostname.replace(/^www\./, ""); } catch (x) {} }
   return (h || "langsung") + (a ? "|app-" + a : ""); } catch (e) { return ""; } }
-function ping(jenis, nota) {
-  if (!DI_LAMAN || BOT) return;
-  try {
-    let p = localStorage.getItem("cn-peranti");
-    if (!p || !/^[a-z0-9]{8}$/.test(p)) { p = Math.random().toString(36).slice(2, 10).replace(/[^a-z0-9]/g, "0").padEnd(8, "0"); localStorage.setItem("cn-peranti", p); }
-    fetch(AWAN.url + "/rest/v1/rpc/lo_ping", {method: "POST", keepalive: true, headers: {apikey: AWAN.kunci, Authorization: "Bearer " + AWAN.kunci, "Content-Type": "application/json"},
-      body: JSON.stringify({p_jenis: jenis, p_peranti: p, p_nota: nota || "", p_rujuk: /-lawat$/.test(jenis) ? rujuk() : ""})}).catch(() => {});
-  } catch (e) {}
-}
-/* Satu klik setiap jenis setiap sesi, nota bermula 'web3d-' supaya laman baharu dapat dibezakan. */
-function jejak(n) { try { if (sessionStorage.getItem("ng3-" + n)) return; sessionStorage.setItem("ng3-" + n, "1"); } catch (e) {} ping("utama-klik", "web3d-" + n); }
-try { if (!sessionStorage.getItem("ng-lawat")) { sessionStorage.setItem("ng-lawat", "1"); ping("utama-lawat", DARI === "web" ? "" : DARI); } } catch (e) {}
-document.addEventListener("click", e => { const a = e.target.closest && e.target.closest("[data-jejak]"); if (a) jejak(a.dataset.jejak); });
-if (DI_LAMAN && !BOT) { const s = document.createElement("script"); s.src = "https://naikgred.com/aset/piksel.js"; s.defer = true; document.head.appendChild(s);  const s2 = document.createElement("script"); s2.src = "https://naikgred.com/aset/analitik.js"; s2.defer = true; document.head.appendChild(s2); }
+function ping(jenis,nota){if(!DI_LAMAN||BOT)return;try{var p=ambil("cn-peranti");
+ if(!p||!/^[a-z0-9]{8}$/.test(p)){p=Math.random().toString(36).slice(2,10).replace(/[^a-z0-9]/g,"0").padEnd(8,"0");simpan("cn-peranti",p)}
+ fetch(AWAN.url+"/rest/v1/rpc/lo_ping",{method:"POST",keepalive:true,headers:{apikey:AWAN.kunci,Authorization:"Bearer "+AWAN.kunci,"Content-Type":"application/json"},body:JSON.stringify({p_jenis:jenis,p_peranti:p,p_nota:nota||"",p_rujuk:/-lawat$/.test(jenis)?rujuk():""})}).catch(function(){})}catch(e){}}
+function jejak(n){try{if(sessionStorage.getItem("ng4-"+n))return;sessionStorage.setItem("ng4-"+n,"1")}catch(e){}ping("utama-klik","ungu-"+n)}
+try{if(!sessionStorage.getItem("ng-lawat")){sessionStorage.setItem("ng-lawat","1");ping("utama-lawat",DARI==="web"?"":DARI)}}catch(e){}
+/* Penjejak iklan dan analitik hanya untuk orang dewasa: dimuat selepas guru/ibu bapa dipilih atau harga dibuka, tidak untuk murid. */
+var dewasa=false;function muatPenjejak(){if(dewasa||!DI_LAMAN||BOT)return;dewasa=true;["piksel","analitik"].forEach(function(f){var s=document.createElement("script");s.src="/aset/"+f+".js";document.head.appendChild(s)})}
+if(ambil("ng-peranan")&&peranan!=="murid")muatPenjejak();
 
-function angkaHidup() {
-  if (!DI_LAMAN) return;
-  const ambil = (c, fn) => fetch(c.url + "/rest/v1/rpc/" + fn, {method: "POST", headers: {apikey: c.kunci, Authorization: "Bearer " + c.kunci, "Content-Type": "application/json"}, body: "{}"}).then(r => r.ok ? r.json() : null).catch(() => null);
-  Promise.all([ambil(AWAN, "lo_statistik_awam"), ambil(MJ, "mj_statistik_awam"), ambil(AWAN, "ng_sekolah_awam"), ambil(MJ, "ng_sekolah_awam")]).then(([s, m, sa, sb]) => {
-    if (!s || !(s.bermain_semua >= 1)) return;
-    const f = n => n.toLocaleString("ms-MY");
-    kiraNaik($("n-main"), s.bermain_semua + (m && m.semua ? m.semua : 0));
-    /* Sekolah unik merentas semua subjek: kedua-dua pangkalan data memulangkan cincang nama sekolah */
-    if (Array.isArray(sa)) kiraNaik($("n-sekolah"), new Set(sa.concat(Array.isArray(sb) ? sb : [])).size);
-    $("b-nota").textContent = T[bahasa]["b.notaHidup"];
-  });
-}
+/* ---------- Lukis ---------- */
+function senarai(id,a){$(id).innerHTML=a.map(function(x){return "<li>"+x+"</li>"}).join("")}
+function pautan(a,href,teks,j){a.href=href;a.textContent=teks;a.dataset.jejak=j}
+function lukis(){var L=T[bhs],k=S[iS][0];document.documentElement.lang=bhs;
+ document.querySelectorAll("[data-t]").forEach(function(e){e.textContent=L[e.dataset.t]});
+ document.querySelectorAll("[data-al]").forEach(function(e){e.setAttribute("aria-label",L[e.dataset.al])});
+ $("bhs").textContent=bhs==="ms"?"EN":"BM";$("bhs").setAttribute("aria-label",bhs==="ms"?"Switch to English":"Tukar ke Bahasa Melayu");
+ $("tajukPeranan").textContent=L["p."+peranan];
+ document.querySelectorAll("[data-kump]").forEach(function(x){var on=x.dataset.kump===kump;x.classList.toggle("on",on);x.setAttribute("aria-pressed",on)});
+ $("grid").innerHTML=S.map(function(s,i){return kump==="a"&&s[3][0]!==1?"":'<button class="sub" style="--w:'+s[2]+'" data-sub="'+i+'"><i><img src="/aset/muka-'+s[0]+'.webp" alt="" width="160" height="160"></i><span><span class="b">'+L.S[i]+'</span>'+(kump==="a"?'<span class="baru">'+L.dk+'</span>':'<small>'+L.t45+'</small>')+'</span></button>'}).join("");
+ $("tSub").textContent=L.S[iS];
+ $("tPilih").innerHTML=[1,2,3,4,5].map(function(t){var on=t===ting;return '<button '+(S[iS][3].indexOf(t)<0?"disabled ":"")+(on?'class="on" ':"")+'aria-pressed="'+on+'" data-ting="'+t+'" aria-label="'+(bhs==="ms"?"Tingkatan ":"Form ")+t+'">'+t+'</button>'}).join("");
+ $("tBab").innerHTML=[1,2].map(function(n){return '<a class="bab" data-jejak="bab-'+k+'" href="'+app(k,"main&bab="+babId(n))+'"><em>'+n+'</em><span>'+L.bab+' '+n+'</span><small>'+L.percuma+'</small></a>'}).join("");
+ if(peranan==="guru"){pautan($("tMula"),app(k,"daftar"),L.kelas,"daftar-"+k);pautan($("tDua"),app(k,"demo=cikgu&bab="+babId(1)),L.demo,"demo-"+k)}
+ else if(peranan==="ibubapa"){pautan($("tMula"),app(k,"keluarga=1"),L.anak,"anak-"+k);pautan($("tDua"),app(k,"main&bab="+babId(1)),L.cuba,"cuba-"+k)}
+ else{pautan($("tMula"),app(k,"main&bab="+babId(1)),L.mula,"mula-"+k);pautan($("tDua"),"https://jejaktp"+k+".naikgred.com/?dari="+DARI,L.kod,"kod-"+k)}
+ var hg=LEPAS?"RM59":"RM23";$("hGuru").textContent=hg;$("hAnak").textContent=LEPAS?"RM59":"RM32";
+ senarai("hGuruL",L.hg.concat(LEPAS?L.hgB:L.hgA));senarai("hAnakL",L.ha.concat(LEPAS?[]:L.haA));
+ ["pSub","aSub"].forEach(function(id){var v=$(id).value||k;$(id).innerHTML=S.map(function(s,i){return '<option value="'+s[0]+'">'+L.S[i]+'</option>'}).join("");$(id).value=v});
+ $("daftarAnak").href="/anak/?dari="+DARI;kemasBeli()}
+function kemasBeli(){var k=$("pSub").value,atas=["kimia","fizik","biologi"].indexOf(k)>=0;$("pTing").options[0].disabled=atas;if(atas)$("pTing").value="atas";
+ pautan($("beli"),app(k,"cikgu&naik="+$("pTing").value),T[bhs].langgan+" "+(LEPAS?"RM59":"RM23"),"beli-"+k+"-"+$("pTing").value);$("aGuru").href=app($("aSub").value,"cikgu")}
+$("pSub").onchange=$("pTing").onchange=$("aSub").onchange=kemasBeli;
 
-function suara() {
-  const el = $("suara"); if (!SUARA.length) { el.hidden = true; return; }
-  el.hidden = false;
-  el.innerHTML = SUARA.map(s => `<blockquote><p>“${s[bahasa] || s.ms}”</p><cite>${(bahasa==="en"&&s.namaen)||s.nama}</cite></blockquote>`).join("");
-}
+/* ---------- Navigasi: butang Kembali telefon berfungsi macam apps ---------- */
+var SKRIN=["utama","subjek","ting","harga","akaun"];
+function papar(id){if(SKRIN.indexOf(id)<0)id="utama";document.querySelectorAll(".skrin").forEach(function(x){x.classList.toggle("on",x.id===id)});
+ var m=id==="ting"?"subjek":id;document.querySelectorAll("#menu button").forEach(function(b){var on=b.dataset.ke===m;b.classList.toggle("on",on);if(on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
+ if(id==="harga")muatPenjejak();scrollTo(0,0)}
+function ke(id){if((history.state||{}).id!==id)history.pushState({id:id,iS:iS,ting:ting,kump:kump},"",id==="utama"?location.pathname+location.search:"#"+id);papar(id)}
+addEventListener("popstate",function(e){var s=e.state;if(s&&s.id){iS=s.iS;ting=s.ting;kump=s.kump;lukis();papar(s.id)}else mulaHash()});
+/* Pautan lama ke bahagian laman panjang kini berada di /guru/. */
+function mulaHash(){var h=location.hash.slice(1);if(/^(masa|laporan|kenapa|murid|cerita|bukti|soalan-lazim)$/.test(h)){location.replace("/guru/"+location.search+"#"+h);return}
+ var id={produk:"subjek","harga-anak":"harga"}[h]||h;if(SKRIN.indexOf(id)<0)id="utama";history.replaceState({id:id,iS:iS,ting:ting,kump:kump},"");papar(id)}
+var jam;function nota(t){$("nota").textContent=t;$("nota").classList.add("on");clearTimeout(jam);jam=setTimeout(function(){$("nota").classList.remove("on")},6000)}
+document.addEventListener("click",function(e){var j=e.target.closest("[data-jejak]");if(j)jejak(j.dataset.jejak);var b=e.target.closest("button");if(!b)return;var d=b.dataset;
+ if(d.peranan){peranan=d.peranan;simpan("ng-peranan",peranan);if(peranan!=="murid")muatPenjejak();jejak("peranan-"+peranan);lukis();ke("subjek")}
+ if(d.kump){kump=d.kump;lukis()}
+ if(d.sub){iS=+d.sub;ting=kump==="a"?1:4;lukis();ke("ting")}
+ if(d.ting){ting=+d.ting;lukis()}
+ if(d.log){var x=$("logSub");x.hidden=!x.hidden}
+ if(d.ke)ke(d.ke)});
+$("bhs").onclick=function(){bhs=bhs==="ms"?"en":"ms";simpan("ng-bahasa",bhs);lukis()};
 
-/* Mod ringan */
-let ringan = false;
-try { ringan = localStorage.getItem("ng-ringan") === "1"; } catch (e) {}
-const lemah = (navigator.connection && navigator.connection.saveData) || (navigator.deviceMemory && navigator.deviceMemory <= 2) || matchMedia("(prefers-reduced-motion: reduce)").matches;
-if (lemah) ringan = true;
-document.body.classList.toggle("ringan", ringan);
-$("ringan").onclick = () => { ringan = !ringan; simpan("ng-ringan", ringan ? "1" : "0"); document.body.classList.toggle("ringan", ringan); lukis(); jejak(ringan ? "ringan" : "3d"); if (!ringan) mula3D(); };
-
-const lepasHero = () => document.body.classList.toggle("lepas", scrollY > innerHeight * .6);
-addEventListener("scroll", lepasHero, {passive: true}); lepasHero();
-lukis(); kira(); suara(); angkaHidup();
-gambarSedia.then(lukis);
-
-/* Panel dan tajuk muncul perlahan ketika diskrol; angka yang tertangguh mula naik bila kelihatan */
-if (!KURANG_GERAK && "IntersectionObserver" in window) {
-  document.documentElement.classList.add("js-sedia");
-  const io = new IntersectionObserver(es => es.forEach(e => {
-    if (!e.isIntersecting) return;
-    e.target.classList.add("nampak"); io.unobserve(e.target);
-    e.target.querySelectorAll("[data-akan]").forEach(el => { const v = +el.dataset.akan; delete el.dataset.akan; el.dataset.sudahNaik = 1; kiraNaik(el, v); });
-  }), {threshold: .15});
-  document.querySelectorAll("main .panel, .produk-isi > .label, .produk-isi > h2, .senarai").forEach(el => { el.classList.add("muncul"); io.observe(el); });
-  document.querySelector("#atas .panel").classList.add("nampak");
-}
-
-/* ---------- Dunia 3D ---------- */
-let sudah3D = false;
-const muatGambar = src => new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = src; });
-
-function bentukBulat(w, h, r) {
-  const s = new THREE.Shape(), x = -w / 2, y = -h / 2;
-  s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r);
-  s.lineTo(x + w, y + h - r); s.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
-  s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r);
-  s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y);
-  return s;
-}
-function tekstur(cv, r) {
-  const t = new THREE.CanvasTexture(cv);
-  t.encoding = THREE.sRGBEncoding; t.anisotropy = r.capabilities.getMaxAnisotropy();
-  return t;
-}
-
-/* Telefon (atau helaian kertas untuk planner) dengan tangkapan skrin app sebenar */
-function telefon3D(img, r, kertas) {
-  const g = new THREE.Group();
-  const nisbah = img ? img.height / img.width : 2;
-  const w = .62, h = Math.min(1.34, w * nisbah + (kertas ? 0 : .08));
-  const badan = new THREE.Mesh(
-    new THREE.ExtrudeGeometry(bentukBulat(w, h, kertas ? .02 : .09), {depth: kertas ? .008 : .045, bevelEnabled: !kertas, bevelThickness: .014, bevelSize: .014, bevelSegments: 4, curveSegments: 12}),
-    kertas ? new THREE.MeshStandardMaterial({color: 0xfbfaf6, roughness: .9})
-           : new THREE.MeshPhysicalMaterial({color: 0x141a18, roughness: .32, metalness: .55, clearcoat: 1, clearcoatRoughness: .2}));
-  badan.geometry.center(); badan.castShadow = true; g.add(badan);
-  const cv = document.createElement("canvas"); cv.width = 400; cv.height = Math.round(400 * (h - .05) / (w - .05));
-  const x = cv.getContext("2d");
-  x.save(); x.beginPath();
-  const rad = kertas ? 6 : 34;
-  x.moveTo(rad, 0); x.arcTo(cv.width, 0, cv.width, cv.height, rad); x.arcTo(cv.width, cv.height, 0, cv.height, rad); x.arcTo(0, cv.height, 0, 0, rad); x.arcTo(0, 0, cv.width, 0, rad); x.closePath(); x.clip();
-  x.fillStyle = "#fff"; x.fillRect(0, 0, cv.width, cv.height);
-  if (img) { const s = cv.width / img.width; x.drawImage(img, 0, 0, cv.width, img.height * s); }
-  x.restore();
-  const skrin = new THREE.Mesh(new THREE.PlaneGeometry(w - .05, h - .05), new THREE.MeshBasicMaterial({map: tekstur(cv, r), transparent: true, toneMapped: false}));
-  skrin.position.z = (kertas ? .005 : .037); g.add(skrin);
-  /* Telefon tinggi (video) dikecilkan sedikit supaya ketinggian di skrin hampir sama dengan telefon tangkapan skrin */
-  g.userData.skrin = skrin; g.userData.nisbah = (h - .05) / (w - .05); g.userData.skala = 1.45 * Math.min(1, 1.32 / h);
-  if (!kertas) {
-    const kilat = new THREE.Mesh(new THREE.PlaneGeometry(w - .05, h - .05), new THREE.MeshPhysicalMaterial({color: 0xffffff, transparent: true, opacity: .06, roughness: .05, clearcoat: 1}));
-    kilat.position.z = .039; g.add(kilat);
-  }
-  return g;
-}
-
-/* Kulit buku: kecerunan, ikon subjek, tajuk, label emas */
-/* Ilustrasi panel kulit (aset/kulit-*.jpg); sebelum dimuat, ikon garis dilukis sebagai ganti */
-const GAMBAR_KULIT = {};
-["sains","math","sejarah","english","kimia","fizik","biologi","anak","planner"].forEach(k => {
-  const im = new Image(); im.decoding = "async";
-  im.onload = () => window.semulaKulit && semulaKulit(k);
-  im.src = "aset/kulit-" + k + ".jpg"; GAMBAR_KULIT[k] = im;
-});
-function lukisPanel(x, im) {
-  const X = 82, Y = 116, W = 366, H = 262, R = 14;
-  const bulat = () => { x.beginPath(); x.roundRect ? x.roundRect(X, Y, W, H, R) : x.rect(X, Y, W, H); };
-  x.save(); x.shadowColor = "rgba(0,0,0,.28)"; x.shadowBlur = 14; x.shadowOffsetY = 4; x.fillStyle = "#F4EFE2"; bulat(); x.fill(); x.restore();
-  x.save(); bulat(); x.clip();
-  const r = Math.max(W / im.naturalWidth, H / im.naturalHeight), w = im.naturalWidth * r, h = im.naturalHeight * r;
-  x.drawImage(im, X + (W - w) / 2, Y + (H - h) / 2, w, h);
-  x.restore();
-  x.strokeStyle = "rgba(255,255,255,.55)"; x.lineWidth = 2; bulat(); x.stroke();
-}
-function lukisIkon(x, k, cx, cy) {
-  x.save(); x.translate(cx, cy); x.strokeStyle = "rgba(255,255,255,.92)"; x.fillStyle = "rgba(255,255,255,.92)"; x.lineWidth = 9; x.lineCap = "round"; x.lineJoin = "round";
-  if (k === "sains") {
-    for (let i = 0; i < 3; i++) { x.save(); x.rotate(i * Math.PI / 3); x.beginPath(); x.ellipse(0, 0, 92, 34, 0, 0, Math.PI * 2); x.stroke(); x.restore(); }
-    x.beginPath(); x.arc(0, 0, 15, 0, Math.PI * 2); x.fill();
-  } else if (k === "math") {
-    x.font = "800 150px 'Plus Jakarta Sans', sans-serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText("π", -18, 0);
-    x.font = "700 52px 'JetBrains Mono', monospace"; x.fillText("²", 62, -46);
-  } else if (k === "sejarah") {
-    x.beginPath(); x.moveTo(-80, -52); x.lineTo(0, -92); x.lineTo(80, -52); x.closePath(); x.stroke();
-    [-56, -19, 19, 56].forEach(px => { x.beginPath(); x.moveTo(px, -40); x.lineTo(px, 52); x.stroke(); });
-    x.beginPath(); x.moveTo(-92, 70); x.lineTo(92, 70); x.stroke();
-  } else if (k === "english") {
-    x.font = "800 140px 'Plus Jakarta Sans', sans-serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText("Aa", 0, 4);
-  } else if (k === "kimia") {
-    x.beginPath(); x.moveTo(-26, -92); x.lineTo(26, -92); x.moveTo(-18, -92); x.lineTo(-18, -30); x.lineTo(-84, 74); x.lineTo(84, 74); x.lineTo(18, -30); x.lineTo(18, -92); x.stroke();
-    x.beginPath(); x.moveTo(-58, 32); x.lineTo(58, 32); x.stroke();
-    [[-20, 52, 9], [22, 46, 7], [0, 6, 6]].forEach(([px, py, pr]) => { x.beginPath(); x.arc(px, py, pr, 0, Math.PI * 2); x.fill(); });
-  } else if (k === "fizik") {
-    x.beginPath(); x.moveTo(-60, -92); x.lineTo(60, -92); x.moveTo(0, -92); x.lineTo(34, 20); x.stroke();
-    x.beginPath(); x.arc(40, 40, 22, 0, Math.PI * 2); x.fill();
-    x.beginPath(); x.moveTo(-90, 80); x.bezierCurveTo(-70, 40, -50, 40, -30, 80); x.bezierCurveTo(-10, 120, 10, 120, 30, 80); x.bezierCurveTo(50, 40, 70, 40, 90, 80); x.stroke();
-  } else if (k === "biologi") {
-    x.beginPath(); x.moveTo(0, 86); x.bezierCurveTo(-96, 30, -80, -70, 0, -96); x.bezierCurveTo(80, -70, 96, 30, 0, 86); x.closePath(); x.stroke();
-    x.beginPath(); x.moveTo(0, 100); x.lineTo(0, -70); [-40, 0, 40].forEach(py => { x.moveTo(0, py); x.lineTo(-38, py - 28); x.moveTo(0, py); x.lineTo(38, py - 28); }); x.stroke();
-  } else if (k === "anak") {
-    x.beginPath(); x.moveTo(0, 70); x.bezierCurveTo(-110, -10, -60, -100, 0, -46); x.bezierCurveTo(60, -100, 110, -10, 0, 70); x.fill();
-    x.fillStyle = "rgba(0,0,0,.18)"; x.font = "800 42px 'Plus Jakarta Sans', sans-serif"; x.textAlign = "center"; x.fillText("A+", 0, 4);
-  } else {
-    x.beginPath(); x.roundRect ? x.roundRect(-86, -70, 172, 150, 18) : x.rect(-86, -70, 172, 150); x.stroke();
-    x.beginPath(); x.moveTo(-86, -28); x.lineTo(86, -28); x.stroke();
-    [-44, 44].forEach(px => { x.beginPath(); x.moveTo(px, -92); x.lineTo(px, -54); x.stroke(); });
-    for (let r = 0; r < 2; r++) for (let c = 0; c < 4; c++) { x.beginPath(); x.arc(-54 + c * 36, 6 + r * 38, 7, 0, Math.PI * 2); x.fill(); }
-  }
-  x.restore();
-}
-function kulitBuku(k, r) {
-  /* Dilukis 2x (1024x1408) supaya tulisan tidak bergerigi; koordinat kekal 512x704 */
-  const cv = document.createElement("canvas"); cv.width = 1024; cv.height = 1408; const x = cv.getContext("2d"); x.scale(2, 2);
-  const p = T[bahasa].produk[k], w = WARNA(k), hg = k in HARGA ? HARGA[k] : ["RM23"];
-  x.fillStyle = w; x.fillRect(0, 0, 512, 704);
-  const g = x.createLinearGradient(0, 0, 512, 704); g.addColorStop(0, "rgba(255,255,255,.14)"); g.addColorStop(.55, "rgba(255,255,255,0)"); g.addColorStop(1, "rgba(0,0,0,.2)");
-  x.fillStyle = g; x.fillRect(0, 0, 512, 704);
-  /* Tenunan kain kulit keras: garis halus melintang dan menegak */
-  x.lineWidth = .5;
-  for (let i = 0; i < 704; i += 1.5) { x.strokeStyle = `rgba(${i % 3 ? "0,0,0" : "255,255,255"},${.025 + Math.random() * .03})`; x.beginPath(); x.moveTo(0, i); x.lineTo(512, i + Math.random() - .5); x.stroke(); }
-  for (let i = 0; i < 512; i += 1.5) { x.strokeStyle = `rgba(${i % 3 ? "255,255,255" : "0,0,0"},${.018 + Math.random() * .025})`; x.beginPath(); x.moveTo(i, 0); x.lineTo(i + Math.random() - .5, 704); x.stroke(); }
-  for (let i = 0; i < 5000; i++) { x.fillStyle = Math.random() < .5 ? "rgba(255,255,255,.04)" : "rgba(0,0,0,.05)"; x.fillRect(Math.random() * 512, Math.random() * 704, 1, 1); }
-  /* Haus di tepi: bucu dan sisi sedikit pudar */
-  const v = x.createRadialGradient(256, 352, 260, 256, 352, 470); v.addColorStop(0, "rgba(0,0,0,0)"); v.addColorStop(1, "rgba(0,0,0,.22)");
-  x.fillStyle = v; x.fillRect(0, 0, 512, 704);
-  for (let i = 0; i < 260; i++) { const s = Math.random() * 4, tepi = Math.random() < .5; x.fillStyle = `rgba(255,255,255,${.05 + Math.random() * .08})`;
-    x.fillRect(tepi ? (Math.random() < .5 ? Math.random() * 5 : 507 + Math.random() * 5) : Math.random() * 512, tepi ? Math.random() * 704 : (Math.random() < .5 ? Math.random() * 5 : 699 + Math.random() * 5), s, s); }
-  /* Alur engsel kulit keras */
-  x.fillStyle = "rgba(0,0,0,.14)"; x.fillRect(0, 0, 26, 704);
-  x.fillStyle = "rgba(0,0,0,.22)"; x.fillRect(26, 0, 2, 704);
-  x.fillStyle = "rgba(255,255,255,.14)"; x.fillRect(29, 0, 2, 704);
-  /* Bingkai timbul (emboss) */
-  x.strokeStyle = "rgba(0,0,0,.18)"; x.lineWidth = 2; x.strokeRect(59, 31, 426, 644);
-  x.strokeStyle = "rgba(255,255,255,.3)"; x.lineWidth = 1.5; x.strokeRect(58, 30, 426, 644);
-  /* Label kerajang emas */
-  x.font = "700 21px 'JetBrains Mono', monospace"; const lbl = p.j.toUpperCase(), lw = x.measureText(lbl).width + 32;
-  const emas = x.createLinearGradient(82, 62, 82 + lw, 102); emas.addColorStop(0, "#C99A3A"); emas.addColorStop(.35, "#F4DB8E"); emas.addColorStop(.6, "#D9AE4E"); emas.addColorStop(1, "#B8862C");
-  x.fillStyle = emas; x.beginPath(); x.roundRect ? x.roundRect(82, 62, lw, 40, 20) : x.rect(82, 62, lw, 40); x.fill();
-  x.fillStyle = "#2B2205"; x.fillText(lbl, 98, 89);
-  const gk = GAMBAR_KULIT[k];
-  if (gk && gk.complete && gk.naturalWidth) lukisPanel(x, gk); else lukisIkon(x, k, 271, 255);
-  x.fillStyle = "#fff"; x.font = "800 56px 'Plus Jakarta Sans', sans-serif";
-  const kata = p.t.split(" "), baris = []; let b = "";
-  kata.forEach(wd => { const c = b ? b + " " + wd : wd; if (x.measureText(c).width > 370) { baris.push(b); b = wd; } else b = c; }); baris.push(b);
-  let y = 470 - (baris.length - 1) * 30;
-  x.shadowColor = "rgba(0,0,0,.25)"; x.shadowBlur = 12; x.shadowOffsetY = 3;
-  baris.forEach(l => { x.fillText(l, 82, y); y += 62; });
-  x.shadowColor = "transparent";
-  const sub = {anak: bahasa === "ms" ? "Untuk ibu bapa" : "For parents", planner: bahasa === "ms" ? "Edisi 2027" : "2027 edition", kimia: bahasa === "ms" ? "Tingkatan 4–5" : "Form 4–5", fizik: bahasa === "ms" ? "Tingkatan 4–5" : "Form 4–5", biologi: bahasa === "ms" ? "Tingkatan 4–5" : "Form 4–5"}[k] || (bahasa === "ms" ? "Tingkatan 1–5" : "Form 1–5");
-  x.font = "600 26px 'Plus Jakarta Sans', sans-serif"; x.fillStyle = "rgba(255,255,255,.85)"; x.fillText(sub, 82, y + 2);
-  x.font = "800 24px 'Plus Jakarta Sans', sans-serif"; x.fillStyle = "rgba(255,255,255,.9)"; x.fillText("NaikGred", 82, 644);
-  x.font = "700 24px 'JetBrains Mono', monospace"; x.textAlign = "right";
-  x.fillText(hg ? hg[0] : T[bahasa].percuma, 456, 644);
-  return tekstur(cv, r);
-}
-/* Tulang buku untuk rak: tajuk menegak (baca atas ke bawah), label emas, tingkatan.
-   Dipetakan pada separuh silinder tulang: kiri kanvas = kulit belakang, kanan = kulit depan. */
-function kulitTulang(k, r) {
-  const cv = document.createElement("canvas"); cv.width = 320; cv.height = 1408; const x = cv.getContext("2d"); x.scale(2, 2);
-  const p = T[bahasa].produk[k], w = WARNA(k);
-  x.fillStyle = w; x.fillRect(0, 0, 160, 704);
-  const g = x.createLinearGradient(0, 0, 0, 704); g.addColorStop(0, "rgba(255,255,255,.1)"); g.addColorStop(1, "rgba(0,0,0,.18)");
-  x.fillStyle = g; x.fillRect(0, 0, 160, 704);
-  for (let i = 0; i < 1800; i++) { x.fillStyle = Math.random() < .5 ? "rgba(255,255,255,.05)" : "rgba(0,0,0,.06)"; x.fillRect(Math.random() * 160, Math.random() * 704, 1, 1); }
-  const emas = x.createLinearGradient(0, 0, 160, 0); emas.addColorStop(0, "#B8862C"); emas.addColorStop(.45, "#F4DB8E"); emas.addColorStop(1, "#B8862C");
-  /* Jalur kerajang emas atas dan bawah */
-  x.fillStyle = emas; [34, 42, 654, 662].forEach(y => x.fillRect(14, y, 132, y === 34 || y === 662 ? 3 : 1.5));
-  /* Label JEJAK TP */
-  x.font = "700 13px 'JetBrains Mono', monospace"; x.textAlign = "center";
-  const lbl = p.j.toUpperCase(), lw = Math.min(124, x.measureText(lbl).width + 18);
-  x.beginPath(); x.roundRect ? x.roundRect(80 - lw / 2, 62, lw, 26, 13) : x.rect(80 - lw / 2, 62, lw, 26); x.fill();
-  x.fillStyle = "#2B2205"; x.fillText(lbl, 80, 80);
-  /* Tajuk menegak, dikecilkan jika terlalu panjang */
-  x.save(); x.translate(80, 350); x.rotate(Math.PI / 2);
-  let fs = 50; x.font = `800 ${fs}px 'Plus Jakarta Sans', sans-serif`;
-  while (x.measureText(p.t).width > 430 && fs > 26) { fs -= 2; x.font = `800 ${fs}px 'Plus Jakarta Sans', sans-serif`; }
-  x.fillStyle = "#fff"; x.textAlign = "center"; x.textBaseline = "middle";
-  x.shadowColor = "rgba(0,0,0,.25)"; x.shadowBlur = 8; x.shadowOffsetY = 2; x.fillText(p.t, 0, 2);
-  x.restore();
-  /* Tingkatan dan jenama di kaki */
-  const atas = HANYA_ATAS.includes(k), ting = bahasa === "ms" ? (atas ? "T4–5" : "T1–5") : (atas ? "F4–5" : "F1–5");
-  x.textAlign = "center"; x.fillStyle = "rgba(255,255,255,.92)";
-  x.font = "700 20px 'JetBrains Mono', monospace"; x.fillText(ting, 80, 606);
-  x.font = "800 14px 'Plus Jakarta Sans', sans-serif"; x.fillStyle = "rgba(255,255,255,.8)"; x.fillText("NaikGred", 80, 634);
-  return tekstur(cv, r);
-}
-function teksturHalaman(r) {
-  /* Hujung halaman: helaian nipis dengan ketebalan tidak sekata */
-  const cv = document.createElement("canvas"); cv.width = 64; cv.height = 1024; const x = cv.getContext("2d");
-  x.fillStyle = "#F4EFE2"; x.fillRect(0, 0, 64, 1024);
-  for (let y = 0; y < 1024; y += 2 + Math.random() * 2) { x.fillStyle = `rgba(120,100,70,${.08 + Math.random() * .14})`; x.fillRect(0, y, 64, .8); }
-  const s = x.createLinearGradient(0, 0, 64, 0); s.addColorStop(0, "rgba(0,0,0,.06)"); s.addColorStop(.5, "rgba(0,0,0,0)"); s.addColorStop(1, "rgba(0,0,0,.06)");
-  x.fillStyle = s; x.fillRect(0, 0, 64, 1024);
-  const t = tekstur(cv, r); t.wrapS = t.wrapT = THREE.RepeatWrapping; return t;
-}
-/* Butiran permukaan kain (bump + kekasaran) dikongsi semua kulit buku */
-let butiranKain = null;
-function teksturButiran(r) {
-  if (butiranKain) return butiranKain;
-  const cv = document.createElement("canvas"); cv.width = cv.height = 256; const x = cv.getContext("2d");
-  x.fillStyle = "#808080"; x.fillRect(0, 0, 256, 256);
-  for (let i = 0; i < 256; i += 2) { x.fillStyle = `rgba(255,255,255,${.06 + Math.random() * .06})`; x.fillRect(0, i, 256, 1); x.fillStyle = `rgba(0,0,0,${.05 + Math.random() * .06})`; x.fillRect(i, 0, 1, 256); }
-  for (let i = 0; i < 3000; i++) { const c = Math.random() * 255 | 0; x.fillStyle = `rgba(${c},${c},${c},.25)`; x.fillRect(Math.random() * 256, Math.random() * 256, 1, 1); }
-  butiranKain = new THREE.CanvasTexture(cv); butiranKain.wrapS = butiranKain.wrapT = THREE.RepeatWrapping; butiranKain.repeat.set(3, 4);
-  butiranKain.anisotropy = r.capabilities.getMaxAnisotropy();
-  return butiranKain;
-}
-/* Papan kulit keras dengan bucu bulat; muka depan dan dalam ialah satah nipis di atasnya */
-function papanKulit(W, H, KL, kulitMat, mukaMat, dalamMat) {
-  const g = new THREE.Group(), b = .006;
-  const papan = new THREE.Mesh(new THREE.ExtrudeGeometry(bentukBulat(W - 2 * b, H - 2 * b, .03), {depth: KL - 2 * b, bevelEnabled: true, bevelThickness: b, bevelSize: b, bevelSegments: 3, curveSegments: 8}), kulitMat);
-  papan.geometry.center(); papan.castShadow = true; papan.receiveShadow = true; g.add(papan);
-  const muka = new THREE.Mesh(new THREE.PlaneGeometry(W - .024, H - .024), mukaMat);
-  muka.position.z = KL / 2 + .0004; muka.receiveShadow = true; g.add(muka);
-  const dalam = new THREE.Mesh(new THREE.PlaneGeometry(W - .024, H - .024), dalamMat);
-  dalam.position.z = -KL / 2 - .0004; dalam.rotation.y = Math.PI; dalam.receiveShadow = true; g.add(dalam);
-  return g;
-}
-
-let bayangTapak = null;
-function bukuBaru(k, r, halaman, img, TB = .16) {
-  const W = 1, H = 1.38, KL = .028, warna = new THREE.Color(WARNA(k));
-  const akar = new THREE.Group();
-  /* Kulit keras berlapis kain: kekasaran sederhana, salutan tipis, butiran timbul */
-  const butir = teksturButiran(r);
-  const kulitMat = new THREE.MeshPhysicalMaterial({color: warna.clone().multiplyScalar(.9), roughness: .62, roughnessMap: butir, bumpMap: butir, bumpScale: .0025, clearcoat: .18, clearcoatRoughness: .55});
-  const muka = new THREE.MeshPhysicalMaterial({map: kulitBuku(k, r), roughness: .55, roughnessMap: butir, bumpMap: butir, bumpScale: .0025, clearcoat: .22, clearcoatRoughness: .45});
-  const dalam = new THREE.MeshStandardMaterial({color: 0xF1EBDD, roughness: .92});
-  const hal = new THREE.MeshStandardMaterial({map: halaman, roughness: .95});
-  const krim = new THREE.MeshStandardMaterial({color: 0xF4EFE2, roughness: .95});
-  /* Blok halaman: sedikit lebih kecil daripada kulit, seperti buku sebenar */
-  const blok = new THREE.Mesh(new THREE.BoxGeometry(W - .045, H - .05, TB), [hal, krim, hal, hal, krim, krim]);
-  blok.position.x = .012; blok.castShadow = true; blok.receiveShadow = true; akar.add(blok);
-  /* Kulit belakang */
-  const bel = papanKulit(W, H, KL, kulitMat, dalam, kulitMat);
-  bel.position.z = -(TB / 2 + KL / 2); akar.add(bel);
-  /* Tulang buku melengkung */
-  const R = TB / 2 + KL;
-  const tulangMat = new THREE.MeshPhysicalMaterial({map: kulitTulang(k, r), roughness: .6, roughnessMap: butir, bumpMap: butir, bumpScale: .0025, clearcoat: .18, clearcoatRoughness: .55, side: THREE.DoubleSide});
-  const tulang = new THREE.Mesh(new THREE.CylinderGeometry(R, R, H - .004, 28, 1, true, Math.PI, Math.PI), tulangMat);
-  tulang.position.x = -W / 2; tulang.castShadow = true; akar.add(tulang);
-  /* Kulit depan pada engsel */
-  const engsel = new THREE.Group(); engsel.position.set(-W / 2, 0, TB / 2 + KL / 2); akar.add(engsel);
-  const dep = papanKulit(W, H, KL, kulitMat, muka, dalam);
-  dep.position.x = W / 2; engsel.add(dep);
-  /* Reben penanda */
-  const reben = new THREE.Mesh(new THREE.BoxGeometry(.06, .32, .006), new THREE.MeshStandardMaterial({color: 0xC8323C, roughness: .6}));
-  reben.position.set(.22, -H / 2 - .12, .02); akar.add(reben);
-  /* Skrin app yang naik keluar */
-  const skrin = telefon3D(img, r, k === "planner");
-  skrin.scale.setScalar(.001); akar.add(skrin);
-  /* Bayang sentuhan di tapak buku supaya buku "duduk" di atas meja */
-  if (!bayangTapak) { const cv = document.createElement("canvas"); cv.width = 128; cv.height = 64; const x = cv.getContext("2d");
-    const g = x.createRadialGradient(64, 32, 4, 64, 32, 62); g.addColorStop(0, "rgba(0,0,0,1)"); g.addColorStop(.45, "rgba(0,0,0,.55)"); g.addColorStop(1, "rgba(0,0,0,0)");
-    x.setTransform(1, 0, 0, .5, 0, 16); x.fillStyle = g; x.fillRect(0, -32, 128, 128); bayangTapak = new THREE.CanvasTexture(cv); }
-  const bayang = new THREE.Mesh(new THREE.PlaneGeometry(W + .35, TB + KL * 2 + .5), new THREE.MeshBasicMaterial({map: bayangTapak, transparent: true, opacity: .5, depthWrite: false, toneMapped: false}));
-  bayang.rotation.x = -Math.PI / 2; bayang.position.set(.02, -H / 2 + .004, 0); bayang.renderOrder = 1; akar.add(bayang);
-  akar.userData = {engsel, skrin, muka, tulangMat, bayang, buka: 0, H, TB: TB + 2 * KL, R};
-  return akar;
-}
-
-const muatSkrip = src => new Promise((ok, gagal) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = gagal; document.head.appendChild(s); });
-async function mula3D() {
-  if (sudah3D || ringan) return;
-  sudah3D = true;
-  /* Three.js dimuat hanya bila 3D digunakan; mod ringan tidak memuat apa-apa */
-  if (!window.THREE) { try { await muatSkrip("aset/three.min.js"); } catch (e) { document.body.classList.add("ringan"); sudah3D = false; return; } }
-  const kanvas = $("dunia");
-  let r;
-  try { r = new THREE.WebGLRenderer({canvas: kanvas, antialias: true, alpha: true, powerPreference: "low-power"}); } catch (e) { document.body.classList.add("ringan"); sudah3D = false; return; }
-  try { await Promise.all([document.fonts.load("800 56px 'Plus Jakarta Sans'"), document.fonts.load("600 26px 'Plus Jakarta Sans'"), document.fonts.load("700 21px 'JetBrains Mono'")]); } catch (e) {}
-  await gambarSedia;
-  const kunci = ["sains", "math", "sejarah", "english", "kimia", "fizik", "biologi", "anak", "planner"];
-  const img = {}; await Promise.all(kunci.concat("soalan").map(async k => { img[k] = VIDEO.includes(k) ? await muatGambar(`aset/video/demo-${k}.jpg`) : window.GAMBAR ? await muatGambar(GAMBAR[k]) : null; }));
-
-  const telefon = innerWidth < 760;
-  r.setPixelRatio(Math.min(devicePixelRatio, telefon ? 1.5 : 2));
-  r.outputEncoding = THREE.sRGBEncoding; r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.08;
-  r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap;
-  const babak = new THREE.Scene();
-  const kam = new THREE.PerspectiveCamera(38, 1, .1, 100);
-
-  /* Studio maya untuk pantulan: kotak gelap dengan tiga panel cahaya lembut */
-  const pm = new THREE.PMREMGenerator(r), bilik = new THREE.Scene();
-  bilik.add(new THREE.Mesh(new THREE.BoxGeometry(24, 24, 24), new THREE.MeshBasicMaterial({color: 0x3a403d, side: THREE.BackSide})));
-  [[10, 5, [0, 10, 5], 3.2], [5, 7, [-10, 4, 3], 1.4], [5, 7, [10, 5, -3], 1.9], [12, 3, [0, 2, -11], .8]].forEach(([w, h, p, n]) => {
-    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({color: new THREE.Color(n, n * .97, n * .92), side: THREE.DoubleSide}));
-    m.position.set(...p); m.lookAt(0, 0, 0); bilik.add(m);
-  });
-  babak.environment = pm.fromScene(bilik, .04).texture; pm.dispose();
-
-  babak.add(new THREE.HemisphereLight(0xffffff, 0xB9C6C0, .32));
-  const utama = new THREE.DirectionalLight(0xFFF1DC, 1.0);
-  utama.position.set(4, 8, 6); utama.castShadow = true; utama.shadow.mapSize.set(telefon ? 1024 : 2048, telefon ? 1024 : 2048);
-  utama.shadow.radius = 6; utama.shadow.bias = -.0004;
-  Object.assign(utama.shadow.camera, {left: -7, right: 7, top: 7, bottom: -7}); babak.add(utama);
-  const isi = new THREE.DirectionalLight(0xD8E8FF, .35); isi.position.set(-6, 3, 3); babak.add(isi);
-  const tepi = new THREE.DirectionalLight(0xffffff, .45); tepi.position.set(0, 5, -7); babak.add(tepi);
-
-  const c = k => new THREE.Color(WARNA(k));
-
-  /* Meja dengan bucu lembut */
-  /* Permukaan meja: urat halus supaya tidak nampak plastik rata */
-  const cvM = document.createElement("canvas"); cvM.width = 1024; cvM.height = 512; const xm = cvM.getContext("2d");
-  xm.fillStyle = "#fff"; xm.fillRect(0, 0, 1024, 512);
-  /* Urat berkala (gelombang penuh setiap 1024px) supaya tiada garis sambungan bila berulang */
-  for (let i = 0; i < 120; i++) { const y = Math.random() * 512, f = 1 + (i % 3), ph = Math.random() * 6.28; xm.strokeStyle = `rgba(0,0,0,${.01 + Math.random() * .018})`; xm.lineWidth = .5 + Math.random() * 1.5;
-    xm.beginPath(); for (let px = 0; px <= 1024; px += 16) xm.lineTo(px, y + Math.sin(px / 1024 * 6.2832 * f + ph) * 5); xm.stroke(); }
-  for (let i = 0; i < 9000; i++) { xm.fillStyle = `rgba(0,0,0,${Math.random() * .04})`; xm.fillRect(Math.random() * 1024, Math.random() * 512, 1, 1); }
-  const teksMeja = tekstur(cvM, r); teksMeja.wrapS = teksMeja.wrapT = THREE.RepeatWrapping; teksMeja.repeat.set(.12, .12);
-  const mejaMat = new THREE.MeshStandardMaterial({color: c("meja"), map: teksMeja, roughness: .72, envMapIntensity: .6});
-  const meja = new THREE.Mesh(new THREE.ExtrudeGeometry(bentukBulat(10, 5.6, .5), {depth: .3, bevelEnabled: true, bevelThickness: .05, bevelSize: .05, bevelSegments: 3}), mejaMat);
-  meja.rotation.x = -Math.PI / 2; meja.position.y = -.35; meja.receiveShadow = true; babak.add(meja);
-
-  /* Telefon murid di atas meja: skrin soalan sebenar */
-  const tel = telefon3D(img.soalan, r, false);
-  tel.rotation.set(-Math.PI / 2, 0, .38); tel.position.set(-2.0, .06, 1.0); babak.add(tel);
-
-  /* Lajur TP: setiap lajur seorang murid */
-  const warnaTP = [null, "#B9C4BF", "#9DB3D9", "#E0A526", "#14A38B", "#0C6B5E", "#5B4BD6"];
-  const lajur = [];
-  [5, 4, 6, 3, 4, 5, 2, 6, 4, 5].forEach((tp, i) => {
-    const m = new THREE.Mesh(new THREE.CylinderGeometry(.11, .11, 1, 28), new THREE.MeshPhysicalMaterial({color: warnaTP[tp], roughness: .35, clearcoat: .6}));
-    m.position.set(.5 + (i % 5) * .36, 0, .5 + Math.floor(i / 5) * .42); m.scale.y = .01; m.castShadow = true;
-    m.userData = {tp, mula: i * .18}; babak.add(m); lajur.push(m);
-  });
-  let skalaTP = 1;
-  window.tinggiTP = n => { skalaTP = .6 + Math.min(n, 300) / 300 * .9; };
-  tinggiTP(+$("r-murid").value);
-
-  /* Rak: subjek berdiri dengan tulang buku ke depan, dua kumpulan dipisah penyendal
-     (Teras T1–T5 | Sains Tulen T4–T5). Anak NaikGred = telefon di atas dok; Planner = buku terbaring.
-     Subjek baharu cukup ditambah dalam RAK; rak memanjang tanpa mengecilkan buku. */
-  const halaman = teksturHalaman(r);
-  const buku = {};
-  const RAK = [["sains", "math", "sejarah", "english"], ["kimia", "fizik", "biologi"]];
-  const S = 1.22, TBR = .24, JARAK = .035, PENYENDAL = .07, RUANG = .06;
-  const tebal = (TBR + .056) * S, bilBuku = RAK.flat().length;
-  const panjang = bilBuku * tebal + (bilBuku - RAK.length) * JARAK + (RAK.length + 1) * PENYENDAL + RAK.length * 2 * RUANG;
-  const X0 = -.25, ZR = -1.75, TAPAK = .07, kayu = new THREE.MeshStandardMaterial({color: 0xD9C4A4, roughness: .7});
-  const logam = new THREE.MeshPhysicalMaterial({color: 0x2F3A36, roughness: .4, metalness: .35, clearcoat: .5});
-  const dalamBuku = 1 * S, depanBuku = ZR + dalamBuku / 2 + .158 * S;
-  const papan = new THREE.Mesh(new THREE.ExtrudeGeometry(bentukBulat(panjang + .3, dalamBuku + .45, .06), {depth: TAPAK, bevelEnabled: true, bevelThickness: .012, bevelSize: .012, bevelSegments: 2}), kayu);
-  papan.rotation.x = -Math.PI / 2; papan.position.set(X0, 0, ZR + .1); papan.castShadow = papan.receiveShadow = true; babak.add(papan);
-  let xk = X0 - panjang / 2, iBuku = 0;
-  const penyendal = () => {
-    const m = new THREE.Mesh(new THREE.ExtrudeGeometry(bentukBulat(dalamBuku * .78, 1.05, .08), {depth: PENYENDAL, bevelEnabled: true, bevelThickness: .008, bevelSize: .008, bevelSegments: 2}), logam);
-    m.geometry.center(); m.rotation.y = Math.PI / 2; m.position.set(xk + PENYENDAL / 2, TAPAK + .525, ZR + .05); m.castShadow = m.receiveShadow = true; babak.add(m);
-    xk += PENYENDAL;
-  };
-  penyendal();
-  RAK.forEach((kump, gi) => {
-    xk += RUANG;
-    kump.forEach((k, j) => {
-      const b = bukuBaru(k, r, halaman, img[k], TBR); b.scale.setScalar(S);
-      b.position.set(xk + tebal / 2, TAPAK + .69 * S, ZR); b.rotation.y = Math.PI / 2;
-      Object.assign(b.userData, {jenis: "rak", asal: b.position.clone(), rotAsal: Math.PI / 2, i: iBuku++, k,
-        fokusP: new THREE.Vector3(b.position.x, b.position.y + .25, ZR + 1.5)});
-      babak.add(b); buku[k] = b;
-      xk += tebal + (j < kump.length - 1 ? JARAK : 0);
-    });
-    xk += RUANG; penyendal();
-  });
-
-  /* Planner Guru: buku terbaring di meja, sebelah kiri rak */
-  {
-    const b = bukuBaru("planner", r, halaman, img.planner);
-    const u = b.userData, rotZ = .24;
-    b.position.set(X0 - panjang / 2 - 1.1, u.TB / 2 + .002, -1.2); b.rotation.set(-Math.PI / 2, 0, rotZ);
-    u.bayang.visible = false;
-    Object.assign(u, {jenis: "planner", asal: b.position.clone(), rotZ, i: iBuku++, k: "planner", tinggi: .69 + .2,
-      fokusP: new THREE.Vector3(b.position.x, .9, -1.2 + .9)});
-    babak.add(b); buku.planner = b;
-  }
-
-  /* Anak NaikGred: telefon ibu bapa berdiri di atas dok, sebelah kanan rak */
-  {
-    const xa = X0 + panjang / 2 + 1.0, za = -1.45, rotA = -.3;
-    const dok = new THREE.Mesh(new THREE.ExtrudeGeometry(bentukBulat(.62, .34, .06), {depth: .16, bevelEnabled: true, bevelThickness: .02, bevelSize: .02, bevelSegments: 3}),
-      new THREE.MeshPhysicalMaterial({color: c("anak"), roughness: .45, clearcoat: .4}));
-    dok.geometry.center(); dok.rotation.set(-Math.PI / 2, 0, -rotA); dok.position.set(xa, .1, za); dok.castShadow = dok.receiveShadow = true; babak.add(dok);
-    const akar = new THREE.Group(), tl = telefon3D(img.anak, r, false), skala = 1.1;
-    tl.rotation.x = -.16; akar.add(tl);
-    const tinggi = (tl.userData.nisbah * .57 + .1) * skala;
-    akar.position.set(xa, .2 + tinggi / 2, za); akar.rotation.y = rotA; akar.scale.setScalar(skala);
-    Object.assign(akar.userData, {jenis: "tel", skrin: tl, buka: 0, asal: akar.position.clone(), rotAsal: rotA, skala, i: iBuku++, k: "anak",
-      fokusP: new THREE.Vector3(xa, akar.position.y + .3, za + .8)});
-    babak.add(akar); buku.anak = akar;
-  }
-  /* Video app sebenar pada skrin telefon 3D: dimuat hanya bila buku itu dibuka */
-  const bucu = {};
-  function videoBuku(k) {
-    const u = buku[k].userData; if (u.vid) return u.vid;
-    const v = document.createElement("video");
-    Object.assign(v, {muted: true, loop: true, playsInline: true, preload: "auto", src: `aset/video/demo-${k}.mp4`});
-    const m = u.skrin.userData.skrin, rv = 780 / 360, rp = u.skrin.userData.nisbah;
-    const t = new THREE.VideoTexture(v); t.encoding = THREE.sRGBEncoding; t.minFilter = THREE.LinearFilter;
-    if (rp > rv) { t.repeat.x = rv / rp; t.offset.x = (1 - t.repeat.x) / 2; } else { t.repeat.y = rp / rv; t.offset.y = (1 - t.repeat.y) / 2; }
-    const kb = rp.toFixed(2);
-    if (!bucu[kb]) { const cv = document.createElement("canvas"); cv.width = 200; cv.height = Math.round(200 * rp); const x = cv.getContext("2d");
-      x.fillStyle = "#000"; x.fillRect(0, 0, cv.width, cv.height); x.fillStyle = "#fff"; x.beginPath();
-      x.roundRect ? x.roundRect(0, 0, cv.width, cv.height, 17) : x.rect(0, 0, cv.width, cv.height); x.fill(); bucu[kb] = new THREE.CanvasTexture(cv); }
-    /* Tukar ke video hanya selepas bingkai pertama siap, supaya tiada kelipan hitam */
-    v.addEventListener("playing", () => { m.material.map = t; m.material.alphaMap = bucu[kb]; m.material.needsUpdate = true; }, {once: true});
-    return u.vid = v;
-  }
-  window.semulaKulit = k => {
-    if (!buku[k] || !buku[k].userData.muka) return;
-    const u = buku[k].userData, m = u.muka; m.map.dispose(); m.map = kulitBuku(k, r); m.needsUpdate = true;
-    if (u.tulangMat) { u.tulangMat.map.dispose(); u.tulangMat.map = kulitTulang(k, r); u.tulangMat.needsUpdate = true; }
-  };
-  window.labelBuku = () => kunci.forEach(semulaKulit);
-  let bukuAktif = kadAktif;
-  window.pilihBuku = k => { bukuAktif = k; };
-
-  /* Klik buku dalam 3D */
-  const sinar = new THREE.Raycaster(), titik = new THREE.Vector2();
-  addEventListener("click", e => {
-    if (e.target.closest("a,button,input,.panel,.kad,header,.bar-beli")) return;
-    titik.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
-    sinar.setFromCamera(titik, kam);
-    const kena = sinar.intersectObjects(Object.values(buku), true)[0];
-    if (!kena) return;
-    let o = kena.object; while (o && !o.userData.k) o = o.parent;
-    if (o && SUSUN[persona].includes(o.userData.k)) { if (kadAktif !== o.userData.k || !document.querySelector(".kad.aktif")) bukaKad(o.userData.k, false); jejak("buku-" + o.userData.k); }
-  });
-
-  /* Habuk kapur */
-  const n = telefon ? 120 : 240, pos = new Float32Array(n * 3);
-  for (let i = 0; i < n; i++) { pos[i*3] = (Math.random() - .5) * 14; pos[i*3+1] = Math.random() * 6; pos[i*3+2] = (Math.random() - .5) * 10; }
-  const gHabuk = new THREE.BufferGeometry(); gHabuk.setAttribute("position", new THREE.BufferAttribute(pos, 3));
-  const habuk = new THREE.Points(gHabuk, new THREE.PointsMaterial({color: c("hijau2"), size: .04, transparent: true, opacity: .5}));
-  babak.add(habuk);
-
-  /* Laluan kamera: satu titik setiap bahagian */
-  const lebar = () => innerWidth >= 860;
-  const KAM = () => lebar() ? [
-    {p:[ 0, 4.3, 10.4], l:[ 0, .5, -.9], o:.24},
-    {p:[ 3.6, 2.4, 3.9], l:[ 2.8, .5, .5]},
-    {p:[ 1.4, 3.4, 7.2], l:[ .6, .7, -.6], o:.22},
-    {p:[ 0, 2.1, 4.9],   l:[ 0, 1.1, -1.9]},
-    {p:[ 3.2, 1.7, 2.6], l:[ 1.7, 1.0, -1.8]},
-  ] : [
-    {p:[-.25, 6.4, 11.6], l:[-.25, -1.5, -1.5]},
-    {p:[ 1.7, 3.4, 4.8], l:[ 1.2, 1.5, .4]},
-    {p:[ 0, 7.4, 5.4],   l:[ 0, 1.2, -.2]},
-    {p:[ 0, 2.8, 6.6],   l:[ 0, 2.0, -1.9]},
-    {p:[ 1.2, 2.4, 4.4], l:[ 0, 1.7, -1.8]},
-  ];
-  /* Kemajuan skrol antara bahagian yang kelihatan sahaja (persona menyorok sebahagian) */
-  function kemajuan() {
-    const vis = [...document.querySelectorAll("[data-kam]")].filter(b => !b.hidden), tengah = innerHeight / 2;
-    const pusat = vis.map(b => { const r = b.getBoundingClientRect(); return r.top + r.height / 2; });
-    const kam = i => +vis[i].dataset.kam;
-    if (pusat[0] >= tengah) return [0, 0, 0, 0];
-    for (let i = 1; i < vis.length; i++) if (pusat[i] >= tengah) return [kam(i-1), kam(i), (tengah - pusat[i-1]) / (pusat[i] - pusat[i-1]), i - 1 + (tengah - pusat[i-1]) / (pusat[i] - pusat[i-1])];
-    return [kam(vis.length-1), kam(vis.length-1), 0, vis.length - 1];
-  }
-  const lancar = t => t * t * (3 - 2 * t);
-  let anjak = 0, fokus = 0;
-  const kp = new THREE.Vector3(), kl = new THREE.Vector3(), sasP = new THREE.Vector3(), sasL = new THREE.Vector3(), tmp = new THREE.Vector3();
-  const tetikus = {x: 0, y: 0};
-  addEventListener("pointermove", e => { tetikus.x = e.clientX / innerWidth - .5; tetikus.y = e.clientY / innerHeight - .5; });
-
-  function saiz() { r.setSize(innerWidth, innerHeight, false); kam.aspect = innerWidth / innerHeight; kam.updateProjectionMatrix(); }
-  addEventListener("resize", saiz); saiz();
-
-  function tema() { mejaMat.color = c("meja"); habuk.material.color = c("hijau2"); }
-  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", tema);
-  new MutationObserver(tema).observe(document.documentElement, {attributes: true, attributeFilter: ["data-theme"]});
-
-  const jam = new THREE.Clock(); let mulaKitar = 0, pertama = true, legap = 1;
-  const secProduk = $("produk");
-  function bingkai() {
-    if (ringan) { sudah3D = false; r.dispose(); return; }
-    requestAnimationFrame(bingkai);
-    if (document.hidden) return;
-    const t = jam.getElapsedTime();
-    const k = KAM(), [a, b, fk, pr] = kemajuan(), f = lancar(Math.min(1, Math.max(0, fk)));
-    /* Telefon: 3D hanya di hero, kemudian pudar dan berhenti melukis untuk jimat bateri */
-    const sasLegap = (!lebar() && pr > .55) ? 0 : 1;
-    if (sasLegap !== legap) { legap = sasLegap; kanvas.style.opacity = legap; }
-    if (!legap && kanvas.style.opacity === "0" && !pertama) return;
-    sasP.set(...k[a].p).lerp(tmp.set(...k[b].p), f);
-    sasL.set(...k[a].l).lerp(tmp.set(...k[b].l), f);
-    sasP.x += tetikus.x * .5; sasP.y -= tetikus.y * .3;
-
-    /* Di bahagian produk: buku bagi kad yang dipilih terbuka */
-    /* Senarai produk panjang: kira "di produk" bila bahagian itu merentasi tengah skrin, bukan titik tengahnya sahaja */
-    const rp = secProduk.getBoundingClientRect();
-    const diProduk = !secProduk.hidden && rp.top < innerHeight * .6 && rp.bottom > innerHeight * .4;
-    const aktifSah = diProduk && document.querySelector(".kad.aktif, .kad:hover") ? bukuAktif : null;
-    if (aktifSah && lebar()) { const f = buku[aktifSah].userData.fokusP; sasP.set(f.x - 1.2, 2.5, f.z + 6.6); sasL.set(f.x - 1.95, 1.35, f.z - .9); }
-    /* Anjakan pandangan: hero desktop ditolak ke kanan supaya tidak terlindung panel */
-    const sasAnjak = aktifSah ? 0 : (k[a].o || 0) * (1 - f) + (k[b].o || 0) * f;
-    if (pertama) { kp.copy(sasP); kl.copy(sasL); anjak = sasAnjak; pertama = false; }
-    anjak += (sasAnjak - anjak) * .06;
-    kam.setViewOffset(innerWidth, innerHeight, -anjak * innerWidth, 0, innerWidth, innerHeight);
-    fokus += ((aktifSah ? 1 : 0) - fokus) * .07;
-    kp.lerp(sasP, .06); kl.lerp(sasL, .06);
-    kam.position.copy(kp); kam.lookAt(kl);
-
-    /* Lajur TP tumbuh berkitar */
-    const masa = t - mulaKitar;
-    lajur.forEach(m => {
-      const s = Math.min(1, Math.max(0, (masa - m.userData.mula) / .6));
-      const h = m.userData.tp * .17 * skalaTP * lancar(s);
-      m.scale.y += (Math.max(.01, h) - m.scale.y) * .2; m.position.y = m.scale.y / 2;
-    });
-    if (masa > 6) mulaKitar = t;
-    tel.position.y = .06 + Math.sin(t * 1.4) * .015;
-
-    /* Buku: buka kulit, angkat skrin app */
-    kunci.forEach(kk => {
-      const bk = buku[kk], u = bk.userData, aktif = kk === aktifSah;
-      u.buka += ((aktif ? 1 : 0) - u.buka) * .07;
-      const e = lancar(Math.min(1, u.buka)), alun = Math.sin(t * 1.1 + u.i) * .035, goyang = Math.sin(t * .8) * .04 * e;
-      /* Buku rehat diam; yang dipilih ditarik keluar dari rak, berpusing menunjukkan kulit dan terbuka */
-      if (u.jenis === "rak") {
-        bk.position.set(u.asal.x, u.asal.y + (alun + .25) * e, u.asal.z + 1.5 * e);
-        bk.rotation.y = u.rotAsal * (1 - e) + goyang;
-        u.bayang.material.opacity = .5 * (1 - e);
-      } else if (u.jenis === "planner") {
-        bk.position.set(u.asal.x, u.asal.y + (u.tinggi - u.asal.y + alun) * e, u.asal.z + .9 * e);
-        bk.rotation.set(-Math.PI / 2 * (1 - e) - .06 * e, goyang, u.rotZ * (1 - e));
-      } else {
-        bk.position.set(u.asal.x, u.asal.y + (alun + .3) * e, u.asal.z + .8 * e);
-        bk.rotation.y = u.rotAsal * (1 - e) + goyang;
-        bk.scale.setScalar(u.skala * (1 + .2 * e));
-      }
-      if (u.jenis !== "tel") {
-        u.engsel.rotation.y = -2.25 * e;
-        const s = Math.max(.001, e);
-        u.skrin.scale.setScalar(s * u.skrin.userData.skala);
-        u.skrin.position.set(.22 * e, .55 * e, .42 * e + .02);
-        u.skrin.rotation.set(-.12 * e, -.15 * e, .04 * Math.sin(t * 1.3) * e);
-        u.skrin.visible = e > .02;
-      }
-      if (VIDEO.includes(kk)) {
-        const main = aktif && e > .3 && lebar() && !KURANG_GERAK;
-        if (main) { const v = videoBuku(kk); if (v.paused) { v.play().catch(() => {}); jejak("video3d-" + kk); } }
-        else if (u.vid && !u.vid.paused) u.vid.pause();
-      }
-    });
-    habuk.rotation.y = t * .015;
-    r.render(babak, kam);
-  }
-  bingkai();
-  $("petunjuk").hidden = false;
-  addEventListener("scroll", () => { if (scrollY > 80) $("petunjuk").hidden = true; }, {passive: true});
-}
-if (ringan) $("petunjuk").hidden = true;
-mula3D();
-</script>
-
-</body>
-</html>
+/* ---------- Simpan di telefon ---------- */
+var pasang=null;addEventListener("beforeinstallprompt",function(e){e.preventDefault();pasang=e});
+addEventListener("appinstalled",function(){$("simpan").hidden=true;nota(T[bhs].siap);jejak("dipasang")});
+if(matchMedia("(display-mode: standalone)").matches||navigator.standalone)$("simpan").hidden=true;
+$("simpan").onclick=function(){jejak("simpan");if(pasang){pasang.prompt();pasang=null}else nota(T[bhs][/iPhone|iPad|iPod/.test(navigator.userAgent)?"ios":"droid"])};
+lukis();mulaHash();
+</script></body></html>

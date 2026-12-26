@@ -2,7 +2,8 @@
 
 Laman web naikgred.com. Diterbitkan melalui GitHub Pages.
 
-- `/` laman utama NaikGred, senarai produk
+- `/` laman utama gaya apps (ungu, sejak 26 Dis 2026): peranan, subjek, tingkatan, harga, akaun
+- `/guru/` laman panjang lama untuk guru dan ibu bapa, dengan soalan lazim
 
 Landing page setiap produk diselenggara dalam repo masing-masing, bukan di sini:
 - Jejak TP Sains → repo `cikgunani`, live di jejaktpsains.naikgred.com
